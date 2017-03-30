@@ -1,5 +1,5 @@
-Epoxy Models
+* Epoxy Models
 
-Epoxy Controller
+* Epoxy Controller
 
-Epoxy Adapter
+* Epoxy Adapter
