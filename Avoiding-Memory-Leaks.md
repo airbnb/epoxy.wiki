@@ -38,6 +38,12 @@ Another option is to clear the reference to your adapter and create a new one ea
 A final option is to create a RecyclerView subclass that removes its adapter when it is detached from the window.
 
 ```java
-TODO
-
+class MyRecyclerView extends RecyclerView {
+  @Override protected void onDetachedFromWindow() {
+    super.onDetachedFromWindow();
+    if (getAdapter() != null) {
+        setAdapter(null);
+    }
+  }
+}
 ```
