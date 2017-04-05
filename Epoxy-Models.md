@@ -3,7 +3,7 @@
 * [Specifying Layouts](#specifying-layouts)
 * [Generating Models via Annotations](#annotations)
 * [Using View Holders](#view-holders)
-* [Programmatic View Creation](*programmatic-views)
+* [Programmatic Views](*programmatic-views)
 * [Click Listeners](#click-listeners)
 * [Grouping Models](#grouping-models)
 * [Hiding Models](#hiding-models)
