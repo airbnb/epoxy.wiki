@@ -5,6 +5,10 @@
 
 ## Overview
 
+`EpoxyAdapter` was the original tool provided by Epoxy to manage models. It is very flexible and doesn't force any usage patterns, but this can make it confusing to understand and error prone.
+
+[EpoxyController](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller) was made to address all of these issues and should be used in most cases instead of EpoxyAdapter. You may still want to use EpoxyAdapter if you need extreme control over model changes (maybe for performance or animation reasons), or if EpoxyController doesn't suit your needs for some reason.
+
 ## <a name="models-list"/>Modifying the Models List
 
 Subclasses of `EpoxyAdapter` have access to the `models` field, a `List<EpoxyModel<?>>` which specifies what models to show and in what order. The list starts off empty, and subclasses should add models to this list, and otherwise modify it as they see fit, in order to build their view.
@@ -59,7 +63,7 @@ Once the models list is modified and the changes notified, `EpoxyAdapter` will r
 
 To enable [diffing](https://github.com/airbnb/epoxy/wiki/Diffing), call `enableDiffing()` in the constructor of your EpoxyAdapter subclass. Then simply call `notifyModelsChanged()` after modifying your models list to let the diffing algorithm figure out what changed. This will dispatch the appropriate calls to insert, remove, change, or move your models, batching as necessary.
 
-For this to work you must leave stable ids set to `true` (this is [the default](#model-ids)) as well as implement `hashCode()` and `equals` on your models to completely define the state of the model. This is used to detect when data on a model is changed.
+For this to work you must leave stable ids set to `true` (this is [the default](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#model-ids)) as well as implement `hashCode()` and `equals` on your models to completely define the state of the model. This is used to detect when data on a model is changed.
 
 You may mix usage of normal notify calls, such as `notifyItemInserted()`, along with `notifyModelsChanged()` when you know specifically what changed, as that will be more efficient than relying on the diffing algorithm.
 
