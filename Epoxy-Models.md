@@ -6,6 +6,7 @@
 * [Programmatic View Creation](*programmatic-view-creation)
 * [Click Listeners](#click-listeners)
 * [Grouping Models](#grouping-models)
+* [Hiding Models](*hiding-models)
 
 Epoxy uses `EpoxyModel` objects to to know which views to display and how to bind data to them. You should subclass `EpoxyModel` to specify what layout your model uses and how to bind data to that view.
 
