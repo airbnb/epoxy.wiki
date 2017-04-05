@@ -1,13 +1,15 @@
+* [Overview]
 * [Model IDs](#model-ids)
 * [Binding Models](#binding-models)
 * [Specifying Layouts](#specifying-layouts)
 * [Generating Models via Annotations](#annotations)
 * [Using View Holders](#view-holders)
-* [Programmatic Views](*programmatic-views)
+* [Programmatic Views](#programmatic-views)
 * [Click Listeners](#click-listeners)
 * [Grouping Models](#grouping-models)
 * [Hiding Models](#hiding-models)
 
+## Overview
 Epoxy uses `EpoxyModel` objects to to know which views to display and how to bind data to them. You should subclass `EpoxyModel` to specify what layout your model uses and how to bind data to that view.
 
 For example, the `PhotoModel` from the [Basic Usage](https://github.com/airbnb/epoxy#basic-usage) example might look like this:
