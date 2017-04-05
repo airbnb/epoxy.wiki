@@ -1,15 +1,15 @@
 * [Model IDs](#model-ids)
 * [Binding Models](#binding-models)
 * [Specifying Layouts](#specifying-layouts)
-* [Using View Holders](#view-holders)
 * [Generating Models via Annotations](#annotations)
+* [Using View Holders](#view-holders)
 * [Programmatic View Creation](*programmatic-view-creation)
 * [Click Listeners](#click-listeners)
 * [Grouping Models](#grouping-models)
 
-The `EpoxyAdapter` uses a list of `EpoxyModels` to know which views to display and in what order. You should subclass `EpoxyModel` to specify what layout your model uses and how to bind data to that view.
+Epoxy uses `EpoxyModel` objects to to know which views to display and how to bind data to them. You should subclass `EpoxyModel` to specify what layout your model uses and how to bind data to that view.
 
-For example, the `PhotoModel` in the above example could be created like so
+For example, the `PhotoModel` from the [Basic Usage](https://github.com/airbnb/epoxy#basic-usage) example might look like this:
 
 ```java
 public class PhotoModel extends EpoxyModel<PhotoView> {
