@@ -78,11 +78,8 @@ When the view is recycled, `EpoxyAdapter` will call `EpoxyModel#unbind(View)`, g
 
 Since RecyclerView reuses views when possible, a view may be bound multiple times, without `unbind` necessarily being called in between. You should make sure that your usage of `EpoxyModel#bind(View)` completely updates the view according to the data in your model.
 
+### Payloads
 If the recycler view provided a non empty list of payloads with `onBindViewHolder(ViewHolder holder, int position, List<Object> payloads)`, then `EpoxyModel#bind(View, List<Object>)` will be called instead so that the model can be optimized to rebind according to what changed. This can help you prevent unnecessary layout changes if only part of the view changed.
-
-
-
-
 
 ## Specifying Layouts
 
@@ -136,7 +133,7 @@ Annotate fields in your model with `EpoxyAttribute` to have a getter and setter 
 3. toString
 4. reset (resets each annotated field to its default value)
 
-This is especially useful when using [automatic diffing](#diffing) so you don't have to manually write a `hashCode` implementation.
+This is especially useful when using [automatic diffing](https://github.com/airbnb/epoxy/wiki/Diffing) so you don't have to manually write a `hashCode` implementation.
 
 The setters return the model so that they can be chained in a builder style.
 
@@ -165,7 +162,7 @@ A model class annotated with `@EpoxyModelClass` will always have a subclass gene
 
 ## <a name="view-holders"/>Using View Holders
 
-The basic usage of [Epoxy Models](#epoxy-models) describes how views are bound to a model. This works well if you use custom views, but for simpler views it can be more convenient to use the traditional view holder pattern.
+The [overview](#overview) describes how views are bound to a model. This works well if you use custom views, but for simpler views it can be more convenient to use the traditional view holder pattern.
 
 To get started, first create a view holder class that extends `EpoxyHolder`.
 
