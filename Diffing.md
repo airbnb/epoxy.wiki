@@ -8,7 +8,7 @@ Tracking all of these changes manually is difficult and adds significant overhea
 ### Tracking model state
 Epoxy calls `equals` and `hashCode` on each model to determine the current state of that model and to determine when a model has changed. It is important for each model to correctly implement these methods in order for diffing to work.
 
-To avoid the manual overhead and boilerplate of implementing `equals` and `hashCode` on all your models, Epoxy [generates model subclasses](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#annotations) to do it for you.
+Epoxy [generates model subclasses](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#annotations) for you to avoid the overhead of implementing `equals` and `hashCode` manually.
 
 ### Best Practices
 When using diffing there are a few performance pitfalls to be aware of.
