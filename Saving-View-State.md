@@ -10,14 +10,14 @@ To save the state across separate adapter instances you must call `onSaveInstanc
 Since a view's state is associated with its model id, the model _must_ have a constant id across adapter instances. This means you should manually set an id on models that are using saved state. This is done for you automatically in `EpoxyController` for `AutoModel` annotated models.
 
 ### With Model Groups
-If you have a view inside of an [EpoxyModelGroup](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#grouping-models) that you would like to save, you must set the `inflatedId` xml attribute on that model's viewstub. For example, in the sample app we have a horizontal recycler nested inside a model group and we want to save the scroll position so we set an id like so:
+If you have a view inside of an [EpoxyModelGroup](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#grouping-models) that you would like to save, you must set the `inflatedId` xml attribute on that model's viewstub. For example, in the sample app we have a horizontal recycler nested inside a model group and we want to save the scroll position, so we set an id like so:
 ```xml
 <ViewStub
         android:layout_width="match_parent"
         android:layout_height="120dp"
         android:inflatedId="@+id/recycler_view" />
+```
 
 Without this the view won't have an id to associate its saved state with.
-```
 ### With multiple RecyclerViews
 Saved state does not work properly if you set the same adapter on multiple RecyclerViews. In that case, any model ids that exist in multiple RecyclerViews would cause state for those models to be shared across RecyclerViews.
