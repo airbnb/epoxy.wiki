@@ -1,3 +1,4 @@
+* [Home] (https://github.com/airbnb/epoxy/wiki)
 * [Epoxy Models](https://github.com/airbnb/epoxy/wiki/Epoxy-Models)
 * [Epoxy Controller](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller)
 * [Epoxy Adapter](https://github.com/airbnb/epoxy/wiki/Epoxy-Adapter)
