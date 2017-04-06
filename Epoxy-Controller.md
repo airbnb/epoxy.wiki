@@ -1,25 +1,29 @@
 * [Philosophy](#philosophy)
-* [Automatic Diffing](#diffing)
-* [Auto Models](#automodel)
+* [Automatic Diffing](#automatic-diffing)
+* [Auto Models](#auto-models)
 * [Typed Controllers](#typed-controllers)
-* [Debug Logs](#debug)
+* [Debug Logs](#debug-logs)
 * [Filtering Duplicates](#filtering-duplicates)
+* [Interceptors](#interceptors)
+* [Swallowed Exceptions](#swallowed-exceptions)
 
 ## Philosophy
 
-## <a name="diffing"/>Automatic Diffing
+## Automatic Diffing
 
-## <a name="automodel"/>Auto Models
+## Auto Models
 
 ### Usage with Kotlin
 
+## Typed Controllers
 
-## <a name="typed-controllers"/>Typed Controllers
+## Debug Logs
 
-## <a name="debug"/>Debug Logs
+## Filtering Duplicates
 
-##
-## <a name="filtering-duplicates"/>Filtering Duplicates
+## Interceptors
+
+## Swallowed Exceptions
 
 
 
