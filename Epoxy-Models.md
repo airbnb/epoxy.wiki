@@ -6,6 +6,7 @@
 * [Using View Holders](#view-holders)
 * [Programmatic Views](#programmatic-views)
 * [Click Listeners](#click-listeners)
+* [Change Payloads](#change-payloads)
 * [Grouping Models](#grouping-models)
 * [Hiding Models](#hiding-models)
 
@@ -243,6 +244,7 @@ public abstract class ButtonModel extends EpoxyModelWithHolder<ButtonHolder> {
 ```
 ## Programmatic Views
 ## Click Listeners
+## Change Payloads
 ## Grouping Models
 
 ## Hiding Models
