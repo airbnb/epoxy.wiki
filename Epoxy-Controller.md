@@ -21,7 +21,7 @@ A normal EpoxyController does not dictate where the data used to build its model
 The `TypedEpoxyController` aims to fix this by removing boilerplate around data flow and encouraging `buildModels` to be a pure function. Subclasses of `TypedEpoxyController` are assigned a data type, and `setData` is called to pass an object of that type whenever models should be rebuilt. Finally, the `buildModels` method is called with that data object.
 
 For example:
-```
+```java
 class PhotoController extends TypedEpoxyController<List<Photo>> {
     @Override
     protected void buildModels(List<Photo> photos) {
@@ -35,6 +35,7 @@ To use this we call `photoController.setData(photos)` whenever the photo data ch
 Also available are  `Typed2EpoxyController`, `Typed3EpoxyController`, and `Typed4EpoxyController` - each one having a different number of type parameters. These are useful if your data is represented by more than one object.
 
 For example:
+```java
 class PhotoController extends Typed2EpoxyController<List<Photo>, Boolean> {
 
     @Override
@@ -42,12 +43,13 @@ class PhotoController extends Typed2EpoxyController<List<Photo>, Boolean> {
     // Build photo models plus a loading indicator if needed
     }
 }
+```
 
 In this case we can call `photoController.setData(photos, isLoadingMore)` to have the state include whether more photos are being loaded. Unfortunately, primitives are not allowable types so we must use `Boolean` instead of `boolean`. Another downside is that by default the method signature of `setData` shows generic parameter names (data1, data2, etc) which are unclear.
 
 To fix this we can override `setData` to provide clarity.
 
-```
+```java
 @Override
 public void setData(List<Photo> photos, Boolean loadingMore) {
     super.setData(wishlists, Predicates.notNull(loadingMore));
