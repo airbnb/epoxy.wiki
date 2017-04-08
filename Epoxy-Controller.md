@@ -36,7 +36,7 @@ The auto model fields are created for you automatically; a new instance is creat
 
 ### Inner Class Usage
 
-AutoModel annotations do not work on fields in inner classes (note: static nested classes _do_ work). If you want to use an EpoxyController as a nested class (so that it can access data in its parent class) then you must handle all ids manually. A nice pattern to use is this:
+AutoModel annotations do not work on fields in inner classes (_static_ nested classes work fine). If you want to use an EpoxyController as a nested class (so that it can access data in its parent class) then you must handle all ids manually. A nice pattern to use is this:
 ```
 @Override
 protected void buildModels(){
