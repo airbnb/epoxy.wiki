@@ -16,6 +16,45 @@
 ### Usage with Kotlin
 
 ## Typed Controllers
+A normal EpoxyController does not dictate where the data used to build its models comes from. This makes it flexible, but can also require extra overhead in passing and storing data, or encourage bad architectural patterns.
+
+The `TypedEpoxyController` aims to fix this by removing boilerplate around data flow and encouraging `buildModels` to be a pure function. Subclasses of `TypedEpoxyController` are assigned a data type, and `setData` is called to pass an object of that type whenever models should be rebuilt. Finally, the `buildModels` method is called with that data object.
+
+For example:
+```
+class PhotoController extends TypedEpoxyController<List<Photo>> {
+    @Override
+    protected void buildModels(List<Photo> photos) {
+      ... // do model building working here
+    }
+}
+```
+
+To use this we call `photoController.setData(photos)` whenever the photo data changes and we want models to be rebuilt. Ideally the `buildModels(List<Photo>)` implementation is written in such a way that it depends only on the `photos` input and has no side effects other than adding models. This way it is extremely predictable, readable, and testable.
+
+Also available are  `Typed2EpoxyController`, `Typed3EpoxyController`, and `Typed4EpoxyController` - each one having a different number of type parameters. These are useful if your data is represented by more than one object.
+
+For example:
+class PhotoController extends Typed2EpoxyController<List<Photo>, Boolean> {
+
+    @Override
+    protected void buildModels(List<Photo> photo, Boolean loadingMore) {
+    // Build photo models plus a loading indicator if needed
+    }
+}
+
+In this case we can call `photoController.setData(photos, isLoadingMore)` to have the state include whether more photos are being loaded. Unfortunately, primitives are not allowable types so we must use `Boolean` instead of `boolean`. Another downside is that by default the method signature of `setData` shows generic parameter names (data1, data2, etc) which are unclear.
+
+To fix this we can override `setData` to provide clarity.
+
+```
+@Override
+public void setData(List<Photo> photos, Boolean loadingMore) {
+    super.setData(wishlists, Predicates.notNull(loadingMore));
+}
+```
+
+This gives callers information about what the `Boolean` parameter represents and protects against a null value.
 
 ## Debug Logs
 Call `setDebugLoggingEnabled(true)` to enable printing debug messages to Logcat. The tag will be the name of your controller class.
