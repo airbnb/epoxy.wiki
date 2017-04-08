@@ -22,6 +22,13 @@
 ## Filtering Duplicates
 
 ## Interceptors
+In general it is not possible to modify EpoxyModels after they are added to a controller in `buildModels`. The one exception is if an `Interceptor` is used. Interceptors are run after `buildModels` is called, but before the models are diffed and set on the adapter. At that time, each interceptor's `intercept` method is called with the list of models added during `buildModels`, and the interceptor is free to modify the list, and each model in the list, however it likes.
+
+This can be useful for cases where the models must be acted upon in aggregate, such as toggling dividers. Another useful case is modifying models for an A/B experiment.
+
+Add interceptors with `addInterceptor`. Interceptors are run in the order they are added, with each subsequent interceptor receiving the modified list produced by the previous interceptor.
+
+It is an error for interceptors to modify the list, or any models in it, after the `intercept` method has returned
 
 ## Swallowed Exceptions
 If Epoxy encounters a recoverable error it will call `onExceptionSwallowed` with the exception and then continue on as best as possible. A common case for this might be when a duplicate is found when `setFilterDuplicates` is enabled.
