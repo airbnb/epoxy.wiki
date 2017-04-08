@@ -18,6 +18,12 @@
 ## Typed Controllers
 
 ## Debug Logs
+Call `setDebugLoggingEnabled(true)` to enable printing debug messages to Logcat. The tag will be the name of your controller class.
+
+These debug messages will include:
+* **Diffing results**, saying what item changes were detected and notified. Checking this is useful for validating that your data changes are having the expected recycler view updates. Discrepancies may indicate incorrect set up with your model state, problems with model ids, or other general bugs in your `buildModels` implementation.
+
+* **Timing** output to report how much time it took to build and diff models. This can be useful to profile performance and keep an eye on regressions or slowdowns.
 
 ## Filtering Duplicates
 By default the diffing algorithm will throw an error if an id is used on more than one model. This follows the RecyclerView stable id contract which EpoxyController requires to work properly. However, in complicated controllers it can be hard to guarantee there are no stable id regressions, and if there are we should recover gracefully in production.
