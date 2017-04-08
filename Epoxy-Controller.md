@@ -12,8 +12,60 @@
 ## Automatic Diffing
 
 ## Auto Models
+If you have models that always exist in the adapter (like a header or loader) you can mark them as a field with an @AutoModel annotation to have Epoxy automatically create the model for you and assign a unique id. This id will be stable across different adapter instances so it can be used to save model state across rotation. 
+
+For example:
+
+@AutoModel HeaderModel_ header;
+@AutoModel LoaderModel_ loader;
+
+@Override
+protected void buildModels(){
+    header
+        .title(..)
+        .subtitle(...)
+        .addTo(this);
+
+    ...
+
+    loader
+        .addIf(isLoading);
+}
+
+The auto model fields are created for you automatically, and a new instance is created before every buildModels call. You should never assign a value manually to an auto model field, or otherwise modify them outside of the `buildModels` method. Also, keep in mind that since the model is always recreated you cannot use == to compare a field value with a model on the adapter (eg in an onBind callback)  
+
+### Nested Class Usage
+
+If you want to use an EpoxyController as a nested class so it has access to data in its parent class then you can't use @AutoModel since the code generation needed to support it doesn't work with nested classes. In this case a nice pattern to use is to just create the model and assign a stable id manually.
+
+@Override
+protected void buildModels(){
+    new HeaderModel_()
+        id("header")
+        .title(..)
+        .subtitle(...)
+        .addTo(this);
+
+    ...
+
+    new LoaderModel_()
+        .id("loader")
+        .addIf(isLoading);
+}
+
+This does basically the same thing as @AutoModel, but in general we prefer to use auto models so we don't have to worry about id collisions or worry about assigning unique ids. In simple controllers that are not nested you may still like to use this approach.
 
 ### Usage with Kotlin
+Since auto model fields are assigned dynamically at runtime they need to be declared as `AutoModel lateinit var header: HeaderModel_` in Kotlin.
+
+Additionally, since the generated model types (eg HeaderModel_) don't yet exist during the controller's annotation processing, you must enable `correctErrorTypes` so the annotation processor can get partial information about the automodel field.
+
+Use `apply plugin: 'kotlin-kapt'` in your build.gradle file, and set
+```
+kapt {
+    correctErrorTypes = true
+}
+```
 
 ## Typed Controllers
 A normal EpoxyController does not dictate where the data used to build its models comes from. This makes it flexible, but can also require extra overhead in passing and storing data, or encourage bad architectural patterns.
