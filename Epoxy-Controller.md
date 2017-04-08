@@ -15,7 +15,7 @@
 If you have models that always exist in the adapter (like a header or loader) you can mark them as a field with an @AutoModel annotation to have Epoxy automatically create the model for you and assign a unique id. This id will be stable across different adapter instances so it can be used to save model state across rotation. 
 
 For example:
-
+```java
 @AutoModel HeaderModel_ header;
 @AutoModel LoaderModel_ loader;
 
@@ -31,7 +31,7 @@ protected void buildModels(){
     loader
         .addIf(isLoading);
 }
-
+```
 The auto model fields are created for you automatically, and a new instance is created before every buildModels call. You should never assign a value manually to an auto model field, or otherwise modify them outside of the `buildModels` method. Also, keep in mind that since the model is always recreated you cannot use == to compare a field value with a model on the adapter (eg in an onBind callback)  
 
 ### Nested Class Usage
