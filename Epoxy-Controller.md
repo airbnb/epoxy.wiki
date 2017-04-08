@@ -52,7 +52,7 @@ To fix this we can override `setData` to provide clarity.
 ```java
 @Override
 public void setData(List<Photo> photos, Boolean loadingMore) {
-    super.setData(wishlists, Predicates.notNull(loadingMore));
+    super.setData(photos, Predicates.notNull(loadingMore));
 }
 ```
 
