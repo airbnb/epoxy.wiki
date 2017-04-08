@@ -36,8 +36,8 @@ The auto model fields are created for you automatically; a new instance is creat
 
 ### Nested Class Usage
 
-If you want to use an EpoxyController as a nested class so it has access to data in its parent class then you can't use @AutoModel since the code generation needed to support it doesn't work with nested classes. In this case a nice pattern to use is to just create the model and assign a stable id manually.
-
+AutoModel annotations do not work on fields in nested classes. If you want to use an EpoxyController as a nested class then you must handle all ids manually. A nice pattern to use is this:
+```
 @Override
 protected void buildModels(){
     new HeaderModel_()
@@ -52,7 +52,7 @@ protected void buildModels(){
         .id("loader")
         .addIf(isLoading);
 }
-
+```
 This does basically the same thing as @AutoModel, but in general we prefer to use auto models so we don't have to worry about id collisions or worry about assigning unique ids. In simple controllers that are not nested you may still like to use this approach.
 
 ### Usage with Kotlin
