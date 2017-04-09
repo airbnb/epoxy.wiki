@@ -1,5 +1,6 @@
 * [Philosophy](#philosophy)
 * [Usage](#usage)
+* [Validations](*validations)
 * [AutoModels](#automodels)
 * [Typed Controllers](#typed-controllers)
 * [Debug Logs](#debug-logs)
@@ -10,11 +11,11 @@
 ## Philosophy
 
 ## Usage
-To use EpoxyController, simply create a subclass and implement the `buildModels` method. The goal of this method is to build the [EpoxyModels](https://github.com/airbnb/epoxy/wiki/Epoxy-Models) that represent the current state of your data at the time the method is called. To build the models, your implementation should create new instances of EpoxyModels (or use [AutoModels](#auto-models), set the appropriate data on them, and then add them in the order they should be displayed in the RecyclerView. They can be added either by calling `EpoxyController#add(EpoxyModel)` or `EpoxyModel#addTo(EpoxyController)`.
+To use EpoxyController, simply create a subclass and implement the `buildModels` method. The goal of this method is to build the [EpoxyModels](https://github.com/airbnb/epoxy/wiki/Epoxy-Models) that represent the current state of your data at the time the method is called. To build the models, your implementation should create new instances of EpoxyModels (or use [AutoModels](#auto-models)), set the appropriate data on them, and then add them in the order they should be displayed in the RecyclerView. They can be added either by calling `EpoxyController#add(EpoxyModel)` or `EpoxyModel#addTo(EpoxyController)`.
 
 To use your controller, create a new instance and call `getAdapter()` to get the backing adapter to set on your RecyclerView. Then, call `requestModelBuild` on your controller to tell Epoxy to trigger a model rebuild and update the adapter (You cannot call `buildModels` directly). Call `requestModelBuild` again whenever your data changes and you would like the RecyclerView to be updated accordingly.
 
-For example:
+### Example
 ```java
 public class PhotoController extends EpoxyController {
 
@@ -47,6 +48,7 @@ public class PhotoController extends EpoxyController {
       }
 
       new LoadingModel_()
+          .id("loading model")
           .addIf(loadingMore, this);
     }
 }
@@ -56,33 +58,59 @@ The controller is setup like this:
 ```
 controller = new PhotoController();
 recyclerView.setAdapter(controller.getAdapter());
+controller.requestModelBuild();
 ```
 
 Then you can imagine we might make several network requests to load photos, and we would call `controller.setPhotos` with the updated photo list each time it changes, and `controller.setLoading(false)` when we have no more to load. 
 
 Notice that both of these setters call `requestModelBuild` to notify Epoxy that models should be rebuilt. It is your choice whether to make this call inside your controller or externally. Similarly, in this example we store our data as fields and add setter methods to update it, but EpoxyController has no requirement for how the data used in `buildModels` is stored or accessed. This flexibility makes the EpoxyController adaptable to whichever architecture patterns you follow. However, if you would like a more structured usage you can use the [TypedEpoxyController](#typed-controllers)
 
+### Model building in detail
 
+
+### Adapter and diffing details
+
+## Validations
 
 ## AutoModels
 If you have models that always exist in the adapter (like a header or loader) you can mark them as a field with an `@AutoModel` annotation to have Epoxy automatically create the model for you and assign a unique id. This id will be stable across different adapter instances so it can be used to save model state across rotation. 
 
-For example:
+For example, we could update the photo controller from above like so:
 ```java
-@AutoModel HeaderModel_ header;
-@AutoModel LoaderModel_ loader;
+public class PhotoController extends EpoxyController {
+   @AutoModel HeaderModel_ header;
+   @AutoModel LoadingModel_ loader;
 
-@Override
-protected void buildModels(){
-    header
-        .title(..)
-        .subtitle(...)
-        .addTo(this);
+   private List<Photo> photos = Collections.emptyList();
+   private boolean loadingMore = true;
 
-    ...
+   public void setLoadingMore(boolean loadingMore) {
+      this.loadingMore = loadingMore;
+      requestModelBuild();
+   }
 
-    loader
-        .addIf(isLoading);
+   public void setPhotos(List<Photo> photos) {
+      this.photos = photos;
+      requestModelBuild();
+   }
+
+    @Override
+    protected void buildModels() {
+      header
+          .title("My Photos")
+          .addTo(this);
+
+      for (Photo photo : photos) {
+        new PhotoModel_()
+              .id(photo.getId())
+              .url(photo.getUrl())
+              .comment(photo.getComment())
+              .addTo(this);
+      }
+
+      loader
+          .addIf(loadingMore, this);
+    }
 }
 ```
 The auto model fields are created for you automatically; a new instance is created before every buildModels call. You should never assign a value manually to an auto model field, or otherwise modify them outside of the `buildModels` method. Also, keep in mind that since the model is always recreated you cannot use == to compare a field value with a model on the adapter (eg in an onBind callback)  
@@ -125,12 +153,24 @@ A normal EpoxyController does not dictate where the data used to build its model
 
 The `TypedEpoxyController` aims to fix this by removing boilerplate around data flow and encouraging `buildModels` to be a pure function. Subclasses of `TypedEpoxyController` are assigned a data type, and `setData` is called to pass an object of that type whenever models should be rebuilt. Finally, the `buildModels` method is called with that data object.
 
-For example:
+Continuing with our photo controller example from previous sections, we can simplify it greatly with the typed controller (but without the loader):
 ```java
 class PhotoController extends TypedEpoxyController<List<Photo>> {
+   @AutoModel HeaderModel_ header;
+
     @Override
     protected void buildModels(List<Photo> photos) {
-      ... // do model building working here
+      header
+          .title("My Photos")
+          .addTo(this);
+
+      for (Photo photo : photos) {
+        new PhotoModel_()
+              .id(photo.getId())
+              .url(photo.getUrl())
+              .comment(photo.getComment())
+              .addTo(this);
+      }
     }
 }
 ```
@@ -141,13 +181,28 @@ The `setData` method replaces the normal `requestModelBuild` method used on the 
 
 Also available are  `Typed2EpoxyController`, `Typed3EpoxyController`, and `Typed4EpoxyController` - each one having a different number of type parameters. These are useful if your data is represented by more than one object.
 
-For example:
+We can use this to restore the loading data to our photo controller:
 ```java
 class PhotoController extends Typed2EpoxyController<List<Photo>, Boolean> {
+   @AutoModel HeaderModel_ header;
+   @AutoModel LoadingModel_ loader;
 
     @Override
-    protected void buildModels(List<Photo> photo, Boolean loadingMore) {
-    // Build photo models plus a loading indicator if needed
+    protected void buildModels(List<Photo> photos, Boolean loadingMore) {
+      header
+          .title("My Photos")
+          .addTo(this);
+
+      for (Photo photo : photos) {
+        new PhotoModel_()
+              .id(photo.getId())
+              .url(photo.getUrl())
+              .comment(photo.getComment())
+              .addTo(this);
+      }
+
+      loader
+          .addIf(loadingMore, this);
     }
 }
 ```
