@@ -74,7 +74,7 @@ In order for the controller to work correctly Epoxy expects the models to obey t
 
 These rules are necessary for diffing to work properly, so that every view is kept consistent with your data state. Epoxy enforces these rules via runtime [validations](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#validations).
 
-`requestModelBuild` does what its name implies, it requests that models be built but does not guarantee that it will happen immediately. The very first time it is called on a controller, models will be built immediately (so that the view will is populated ASAP and view state can be restored), but subsequent calls are posted and debounced. This is to decouple model building from data changes. This way all data updates can be fully completed, and without needing to worry about avoiding calling `requestModelBuild` multiple times.
+`requestModelBuild` does what its name implies, it requests that models be built but does not guarantee that it will happen immediately. The very first time it is called on a controller, models will be built immediately (so that the view is populated ASAP and view state can be restored), but subsequent calls are posted and debounced. This is to decouple model building from data changes. This way all data updates can be completed in full without worrying about calling `requestModelBuild` multiple times.
 
 For example, in our PhotoController example we don't want to trigger two model builds if we change both the loading state and the list of photos. With the posting and debouncing we can safely call `requestModelBuild` twice (once in each setter), and models will only be built once. This relieves the calling code from trying to optimize calls to `requestModelBuild`.
 
@@ -83,8 +83,16 @@ Every `buildModels` call is completely independent of the previous call. `buildM
 You can conditionally add a model by using `EpoxyModel#addIf` instead of the normal `add` method. Hiding models with `EpoxyModel#hide()` is not allowed in an EpoxyController.
 
 ### Adapter and diffing details
+Once models are built, Epoxy sets the new models on the backing adapter and runs a [diffing](https://github.com/airbnb/epoxy/wiki/Diffing) algorithm to compute changes against the previous model list. Any item changes are notified to the RecyclerView so that views can be removed, inserted, moved, or updated as necessary.
+
+Epoxy manages the creation, binding, and recycling of all views for you. View binding calls are [delegated to the model](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#binding-models) so that the model can update the view with the data it represents. Other view lifecycle events, such as attaching/detaching to window and view recycling, are also delegated to the model.
 
 ## Validations
+As mentioned above, the EpoxyController expects every model to have a unique id and to not be modified after it is added to a controller (The one exception is [Interceptors](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#interceptors)). Violations of this will result in a runtime exception.
+
+These validations are extremely important for helping you to avoid mistakes when using Epoxy. They are enabled by default, but [can be disabled](https://github.com/airbnb/epoxy/wiki/Configuration). You may wish to disable them for production builds to avoid the runtime overhead of the validation checking.
+
+The main purposes of the validations is to enforce immutability of models. Anything that results in a change to a model's hashCode is not allowed. This can be an easy mistake since models don't have their immutability enforced by the compiler; that is, the general pattern for EpoxyModels does not use final fields and builder patterns, so the compiler will still allow a field to be changed. The runtime validations are in place to help warn you of any accidental violations by periodically asserting that each model's hashCode has not changed from when it was first added.
 
 ## AutoModels
 If you have models that always exist in the adapter (like a header or loader) you can mark them as a field with an `@AutoModel` annotation to have Epoxy automatically create the model for you and assign a unique id. This id will be stable across different adapter instances so it can be used to save model state across rotation. 
