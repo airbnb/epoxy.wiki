@@ -1,6 +1,6 @@
 * [Philosophy](#philosophy)
 * [Usage](#usage)
-* [Validations](*validations)
+* [Validations](#validations)
 * [AutoModels](#automodels)
 * [Typed Controllers](#typed-controllers)
 * [Debug Logs](#debug-logs)
@@ -11,7 +11,9 @@
 ## Philosophy
 
 ## Usage
-To use EpoxyController, simply create a subclass and implement the `buildModels` method. The goal of this method is to build the [EpoxyModels](https://github.com/airbnb/epoxy/wiki/Epoxy-Models) that represent the current state of your data at the time the method is called. To build the models, your implementation should create new instances of EpoxyModels (or use [AutoModels](#auto-models)), set the appropriate data on them, and then add them in the order they should be displayed in the RecyclerView. They can be added either by calling `EpoxyController#add(EpoxyModel)` or `EpoxyModel#addTo(EpoxyController)`.
+Subclass EpoxyController and implement the `buildModels` method. The goal of this method is to build the [EpoxyModels](https://github.com/airbnb/epoxy/wiki/Epoxy-Models) that represent the state of your data at the time the method is called. The resulting models are immutable, and are used by Epoxy to create and bind views in the RecyclerView. When `buildModels` is called again Epoxy [diffs](https://github.com/airbnb/epoxy/wiki/Diffing) the newest models against the previous ones to determine what updates need to be made to the RecyclerView.
+
+Your `buildModels` implementation should create new instances of EpoxyModels (or use [AutoModels](#auto-models)), set the appropriate data on them, and then add them in the order they should be displayed in the RecyclerView. They can be added either by calling `EpoxyController#add(EpoxyModel)` or `EpoxyModel#addTo(EpoxyController)`.
 
 To use your controller, create a new instance and call `getAdapter()` to get the backing adapter to set on your RecyclerView. Then, call `requestModelBuild` on your controller to tell Epoxy to trigger a model rebuild and update the adapter (You cannot call `buildModels` directly). Call `requestModelBuild` again whenever your data changes and you would like the RecyclerView to be updated accordingly.
 
@@ -66,7 +68,19 @@ Then you can imagine we might make several network requests to load photos, and 
 Notice that both of these setters call `requestModelBuild` to notify Epoxy that models should be rebuilt. It is your choice whether to make this call inside your controller or externally. Similarly, in this example we store our data as fields and add setter methods to update it, but EpoxyController has no requirement for how the data used in `buildModels` is stored or accessed. This flexibility makes the EpoxyController adaptable to whichever architecture patterns you follow. However, if you would like a more structured usage you can use the [TypedEpoxyController](#typed-controllers)
 
 ### Model building in detail
+In order for the controller to work correctly Epoxy expects the models to obey two important rules.=
+* All models must set a [unique id](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#model-ids).
+* Models are immutable and their [state](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#model-state) cannot be changed once they are added to the controller. (The one exception is [Interceptors](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#interceptors))
 
+These rules are necessary for diffing to work properly, so that every view is kept consistent with your data state. Epoxy enforces these rules via runtime [validations](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#validations).
+
+`requestModelBuild` does what its name implies, it requests that models be built but does not guarantee that it will happen immediately. The very first time it is called on a controller, models will be built immediately (so that the view will is populated ASAP and view state can be restored), but subsequent calls are posted and debounced. This is to decouple model building from data changes. This way all data updates can be fully completed, and without needing to worry about avoiding calling `requestModelBuild` multiple times.
+
+For example, in our PhotoController example we don't want to trigger two model builds if we change both the loading state and the list of photos. With the posting and debouncing we can safely call `requestModelBuild` twice (once in each setter), and models will only be built once. This relieves the calling code from trying to optimize calls to `requestModelBuild`.
+
+Every `buildModels` call is completely independent of the previous call. `buildModels` always starts with an empty list of models and must create, modify, and add _all_ models that represent the data at that time.
+
+You can conditionally add a model by using `EpoxyModel#addIf` instead of the normal `add` method. Hiding models with `EpoxyModel#hide()` is not allowed in an EpoxyController.
 
 ### Adapter and diffing details
 
