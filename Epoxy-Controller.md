@@ -68,7 +68,7 @@ Then you can imagine we might make several network requests to load photos, and 
 Notice that both of these setters call `requestModelBuild` to notify Epoxy that models should be rebuilt. It is your choice whether to make this call inside your controller or externally. Similarly, in this example we store our data as fields and add setter methods to update it, but EpoxyController has no requirement for how the data used in `buildModels` is stored or accessed. This flexibility makes the EpoxyController adaptable to whichever architecture patterns you follow. However, if you would like a more structured usage you can use the [TypedEpoxyController](#typed-controllers)
 
 ### Model building in detail
-In order for the controller to work correctly Epoxy expects the models to obey two important rules.=
+In order for the controller to work correctly Epoxy expects the models to obey two important rules:
 * All models must set a [unique id](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#model-ids).
 * Models are immutable and their [state](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#model-state) cannot be changed once they are added to the controller. (The one exception is [Interceptors](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#interceptors))
 
