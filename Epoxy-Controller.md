@@ -85,6 +85,8 @@ In order for the controller to work correctly Epoxy expects the models to obey t
 
 These rules are necessary for diffing to work properly, so that every view is kept consistent with your data state. Epoxy enforces these rules via runtime [validations](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#validations).
 
+Models are not allowed to to use the default id assigned to them when they are instantiated. That is only allowed in an EpoxyAdapter. Each model in an EpoxyController must have an explicit id set on it or be an AutoModel
+
 `requestModelBuild` does what its name implies, it requests that models be built but does not guarantee that it will happen immediately. The very first time it is called on a controller, models will be built immediately (so that the view is populated ASAP and view state can be restored), but subsequent calls are posted and debounced. This is to decouple model building from data changes. This way all data updates can be completed in full without worrying about calling `requestModelBuild` multiple times.
 
 For example, in our PhotoController example we don't want to trigger two model builds if we change both the loading state and the list of photos. With the posting and debouncing we can safely call `requestModelBuild` twice (once in each setter), and models will only be built once. This relieves the calling code from trying to optimize calls to `requestModelBuild`.
