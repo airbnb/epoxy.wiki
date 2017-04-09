@@ -14,7 +14,7 @@
 ## Overview
 Epoxy uses `EpoxyModel` objects to to know which views to display and how to bind data to them. You should subclass `EpoxyModel` to specify what layout your model uses and how to bind data to that view.
 
-For example, the `PhotoModel` from the [Basic Usage](https://github.com/airbnb/epoxy#basic-usage) example might look like this:
+For example, the `PhotoModel` from the [Basic Usage](https://github.com/airbnb/epoxy/wiki#basic-usage) example might look like this:
 
 ```java
 public class PhotoModel extends EpoxyModel<PhotoView> {
