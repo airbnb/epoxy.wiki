@@ -9,6 +9,15 @@
 * [Swallowed Exceptions](#swallowed-exceptions)
 
 ## Philosophy
+The EpoxyController encourages usage similar to the popular Model-View-ViewModel and Model-View-Intent patterns.
+
+Data flows in one direction: from your state, to the EpoxyModels, to the views on the RecyclerView.
+
+User input to the views triggers callbacks that may update your state and restart the cycle.
+
+Epoxy influences the interface between your state and the EpoxyModels, and the EpoxyModels and the views. How you manage your state and view callbacks is left up to you.
+
+The EpoxyModel is similar to a ViewModel. It is an immutable class that is the interface between data and a view. It formats the data and updates the view accordingly. The view cannot modify an EpoxyModel, and must instead call back to change your state so that a new EpoxyModel can be created.
 
 ## Usage
 Subclass EpoxyController and implement the `buildModels` method. The goal of this method is to build the [EpoxyModels](https://github.com/airbnb/epoxy/wiki/Epoxy-Models) that represent the state of your data at the time the method is called. The resulting models are immutable, and are used by Epoxy to create and bind views in the RecyclerView. When `buildModels` is called again Epoxy [diffs](https://github.com/airbnb/epoxy/wiki/Diffing) the newest models against the previous ones to determine what updates need to be made to the RecyclerView.
