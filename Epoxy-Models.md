@@ -1,5 +1,6 @@
 * [Overview](#overview)
 * [Model IDs](#model-ids)
+* [Model State](#model-state)
 * [Binding Models](#binding-models)
 * [Specifying Layouts](#specifying-layouts)
 * [Generating Models via Annotations](#annotations)
@@ -68,6 +69,8 @@ Using stable ids are highly recommended, but not required. By default the `Epoxy
 The adapter relies on stable ids for saving view state and for automatic diffing. You must leave stable ids enabled to use these features. The combination of stable ids and diffing allows for fairly good item animations with no extra work on your part.
 
 Once a model has been added to an adapter its ID can no longer be changed. Doing so will throw an error. This allows the diffing algorithm to make several optimizations to avoid checking for removals, insertions, or moves if none have been made.
+
+## Model State
 
 ## Binding Models
 
