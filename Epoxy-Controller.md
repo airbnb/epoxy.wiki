@@ -1,6 +1,6 @@
 * [Philosophy](#philosophy)
-* [Automatic Diffing](#automatic-diffing)
-* [Auto Models](#auto-models)
+* [Usage](#usage)
+* [AutoModels](#automodels)
 * [Typed Controllers](#typed-controllers)
 * [Debug Logs](#debug-logs)
 * [Filtering Duplicates](#filtering-duplicates)
@@ -9,9 +9,62 @@
 
 ## Philosophy
 
-## Automatic Diffing
+## Usage
+To use EpoxyController, simply create a subclass and implement the `buildModels` method. The goal of this method is to build the [EpoxyModels](https://github.com/airbnb/epoxy/wiki/Epoxy-Models) that represent the current state of your data at the time the method is called. To build the models, your implementation should create new instances of EpoxyModels (or use [AutoModels](#auto-models), set the appropriate data on them, and then add them in the order they should be displayed in the RecyclerView. They can be added either by calling `EpoxyController#add(EpoxyModel)` or `EpoxyModel#addTo(EpoxyController)`.
 
-## Auto Models
+To use your controller, create a new instance and call `getAdapter()` to get the backing adapter to set on your RecyclerView. Then, call `requestModelBuild` on your controller to tell Epoxy to trigger a model rebuild and update the adapter (You cannot call `buildModels` directly). Call `requestModelBuild` again whenever your data changes and you would like the RecyclerView to be updated accordingly.
+
+For example:
+```java
+public class PhotoController extends EpoxyController {
+
+   private List<Photo> photos = Collections.emptyList();
+   private boolean loadingMore = true;
+
+   public void setLoadingMore(boolean loadingMore) {
+      this.loadingMore = loadingMore;
+      requestModelBuild();
+   }
+
+   public void setPhotos(List<Photo> photos) {
+      this.photos = photos;
+      requestModelBuild();
+   }
+
+    @Override
+    protected void buildModels() {
+      new HeaderModel_()
+          .id("header model")
+          .title("My Photos")
+          .addTo(this);
+
+      for (Photo photo : photos) {
+        new PhotoModel_()
+              .id(photo.getId())
+              .url(photo.getUrl())
+              .comment(photo.getComment())
+              .addTo(this);
+      }
+
+      new LoadingModel_()
+          .addIf(loadingMore, this);
+    }
+}
+```
+
+The controller is setup like this:
+```
+controller = new PhotoController();
+recyclerView.setAdapter(controller.getAdapter());
+```
+
+Then you can imagine we might make several network requests to load photos, and we would call `controller.setPhotos` with the updated photo list each time it changes, and `controller.setLoading(false)` when we have no more to load. 
+
+Notice that both of these setters call `requestModelBuild` to notify Epoxy that models should be rebuilt. It is your choice whether to make this call inside your controller or externally. Similarly, in this example we store our data as fields and add setter methods to update it, but EpoxyController has no requirement for how the data used in `buildModels` is stored or accessed. This flexibility makes the EpoxyController adaptable to whichever architecture patterns you follow. However, if you would like a more structured usage you can use the [TypedEpoxyController](#typed-controllers)
+
+
+
+## AutoModels
 If you have models that always exist in the adapter (like a header or loader) you can mark them as a field with an `@AutoModel` annotation to have Epoxy automatically create the model for you and assign a unique id. This id will be stable across different adapter instances so it can be used to save model state across rotation. 
 
 For example:
@@ -83,6 +136,8 @@ class PhotoController extends TypedEpoxyController<List<Photo>> {
 ```
 
 To use this we call `photoController.setData(photos)` whenever the photo data changes and we want models to be rebuilt. Ideally the `buildModels(List<Photo>)` implementation is written in such a way that it depends only on the `photos` input and has no side effects other than adding models. This way it is extremely predictable, readable, and testable.
+
+The `setData` method replaces the normal `requestModelBuild` method used on the base EpoxyController. It is an error to call `requestModelBuild` directly on a typed controller.
 
 Also available are  `Typed2EpoxyController`, `Typed3EpoxyController`, and `Typed4EpoxyController` - each one having a different number of type parameters. These are useful if your data is represented by more than one object.
 
