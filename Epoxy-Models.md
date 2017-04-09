@@ -12,7 +12,7 @@
 * [Hiding Models](#hiding-models)
 
 ## Overview
-Epoxy uses `EpoxyModel` objects to to know which views to display and how to bind data to them. You should subclass `EpoxyModel` to specify what layout your model uses and how to bind data to that view.
+Epoxy uses `EpoxyModel` objects to know which views to display and how to bind data to them. This is similar to the popular ViewModel pattern. You should subclass `EpoxyModel` to specify what layout your model uses and how to bind data to that view.
 
 For example, the `PhotoModel` from the [Basic Usage](https://github.com/airbnb/epoxy/wiki#basic-usage) example might look like this:
 
