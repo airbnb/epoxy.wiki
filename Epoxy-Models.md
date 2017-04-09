@@ -64,6 +64,10 @@ Every time a model is instantiated it is automatically assigned a unique id. You
 
 The default ids are always negative values so that they are less likely to clash with manually set ids. When using a model with a default id it is often helpful to save that model as a field in the adapter, so that the model and id are unique and constant for the lifetime of the adapter. This is common for more static views like headers, whereas dynamic content loaded from a server is likely to use a manual id.
 
+If you don't have a single `long` value to represent the id of your model you can also use a string, multiple numbers, or a combination of those. For example you can do `model.id("key")`, `model.id("key", long)`, and `model.id(int, float, double)`. These are all hashed into a 64 bit long to create an id for you. This is useful in several cases: you have multiple database items of different types that might have colliding ids, your id is based on multiple numbers, your id is based on a string, etc.
+
+The downside to this approach is that, since the id is computed via a hash, there is the chance for id collisions which will cause an error. However, since a 64 bit hash is used the chance of a collision is extremely small. Assuming an even spread of hashcodes, and several hundred models in the adapter, there would be roughly [1 in 100 trillion chance of a collision](http://preshing.com/20110504/hash-collision-probabilities/). To protected against collisions, EpoxyController supports fallback behavior when [duplicates are detected](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#filtering-duplicates).
+
 Using stable ids are highly recommended, but not required. By default the `EpoxyAdapter` sets `setHasStableIds` to true in its constructor, but you may set it to false in your subclass's constructor if desired.
 
 The adapter relies on stable ids for saving view state and for automatic diffing. You must leave stable ids enabled to use these features. The combination of stable ids and diffing allows for fairly good item animations with no extra work on your part.
@@ -74,22 +78,24 @@ Once a model has been added to an adapter its ID can no longer be changed. Doing
 
 ## Binding Models
 
-Epoxy uses the layout resource id provided by `EpoxyModel#getLayout()` to create a view for that model. When `RecyclerView.Adapter#onBindViewHolder(ViewHolder holder, int position)` is called, the `EpoxyAdapter` looks up the model at the given position and calls `EpoxyModel#bind(View)` with the inflated view. You may override this bind call in your model to update the view with whatever data you have set in your model.
+Epoxy uses the layout resource id provided by `EpoxyModel#getLayout()` to create a view for that model. When `RecyclerView.Adapter#onBindViewHolder(ViewHolder holder, int position)` is called, Epoxy looks up the model at the given position and calls `EpoxyModel#bind(View)` with the inflated view. You may override this bind call in your model to update the view with whatever data you have set in your model.
 
 Note, if you are [using view holders](#view-holders) then this process is slightly different. Instead, the adapter will pass the inflated view to your view holder and the view holder will be bound to the model.
 
-When the view is recycled, `EpoxyAdapter` will call `EpoxyModel#unbind(View)`, giving you a chance to release any resources associated with the view. This is a good opportunity to clear the view of large or expensive data such as bitmaps.
+When the view is recycled, Epoxy will call `EpoxyModel#unbind(View)`, giving you a chance to release any resources associated with the view. This is a good opportunity to clear the view of large or expensive data such as bitmaps.
 
 Since RecyclerView reuses views when possible, a view may be bound multiple times, without `unbind` necessarily being called in between. You should make sure that your usage of `EpoxyModel#bind(View)` completely updates the view according to the data in your model.
 
 ### Payloads
-If the recycler view provided a non empty list of payloads with `onBindViewHolder(ViewHolder holder, int position, List<Object> payloads)`, then `EpoxyModel#bind(View, List<Object>)` will be called instead so that the model can be optimized to rebind according to what changed. This can help you prevent unnecessary layout changes if only part of the view changed.
+If the recycler view provided a non empty list of payloads with `onBindViewHolder(ViewHolder holder, int position, List<Object> payloads)`, then `EpoxyModel#bind(View, List<Object>)` will be called instead so that the model can be optimized to rebind according to what changed. This can help you prevent unnecessary layout changes if only part of the view changed. This will only happen in the EpoxyAdapter.
+
+If the model is used in an EpoxyController, the diffing algorithm will automatically include a payload when a model changes. This payload will be handled by Epoxy and passed to the new model in the `EpoxyModel#bind(T view, EpoxyModel<?> previouslyBoundModel)` method. This allows a model to see the state of the previously bound model so it knows exactly what data changed and can update the view more efficiently.
 
 ## Specifying Layouts
 
-The only method that an `EpoxyModel` must implement is `getDefaultLayout`. This method specifies what layout resource should be used by the adapter when creating a view holder for that model. The layout resource id also acts as the view type for the `EpoxyModel`, so that views sharing a layout can be recycled. The type of View inflated by the layout resource should be the parametrized type of the `EpoxyModel`, so that the proper View type is passed to the model's `bind` method.
+The only method that an `EpoxyModel` must implement is `getDefaultLayout`. This method specifies what layout resource should be used by the adapter when creating a view holder for that model. The layout resource id also acts as the view type for the `EpoxyModel`, so that views sharing a layout can be recycled. The type of View inflated by the layout resource should be the parameterized type of the `EpoxyModel`, so that the proper View type is passed to the model's `bind` method.
 
-If you want to dynamically change which layout is used for your model you can call `EpoxyModel#layout(layoutRes)` with the new layout id. This allows you to easily change the style of the view, such as size, padding, etc. This is useful if you want to reuse the same model, but alter the view's style based on where it is used, eg landscape vs portrait or phone vs tablet.
+If you want to dynamically change which layout is used for your model you can call `EpoxyModel#layout(layoutRes)` with the new layout id. This allows you to easily change the style of the view, such as size, padding, etc.
 
 ## <a name="annotations"/>Generating Models via Annotations
 
@@ -174,7 +180,7 @@ Then, have your model extend `EpoxyModelWithHolder` instead of the normal `Epoxy
 
 Your model must implement `createNewHolder()` to create a new view holder. This will be called by the adapter when a new view holder is needed. The layout resource provided by your model's `getDefaultLayout()` method will be inflated and passed to your view holder when it is created.
 
-Here is an example from the [sample app](/epoxy-sample):
+Here is an example from the [sample app](https://github.com/airbnb/epoxy/tree/master/epoxy-sample/src/main/java/com/airbnb/epoxy):
 
 ```java
 public class ButtonModel extends EpoxyModelWithHolder<ButtonHolder> {
@@ -247,7 +253,6 @@ public abstract class ButtonModel extends EpoxyModelWithHolder<ButtonHolder> {
 ```
 ## Programmatic Views
 ## Click Listeners
-## Change Payloads
 ## Grouping Models
 
 ## Hiding Models
