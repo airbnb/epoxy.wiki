@@ -7,11 +7,6 @@ Epoxy helps you build complex RecyclerView adapters. Every item type is represen
 to remove most of the boilerplate around the process.
 
 ## Basic Usage
-
-Create a class that extends `EpoxyController` and implement `buildModels` to specify which models to show.  Call `EpoxyController#getAdapter()` to get the backing adapter to add to your `RecyclerView`. Call `setData` on the controller whenever your data changes and you would like the models to be rebuilt.
-
-Create `EpoxyModels` to specify how your data is bound to views. Epoxy will handle inflating your views and binding them to your models.
-
 As an example, our `PhotoController` shows a header, a list of photos, and a loader (if more photos are being loaded). The controller's `setData(photos, loadingMore)` method is called whenever photos are loaded, which triggers a call to `buildModels` so models representing the state of the new data can be built. After models are rebuilt, Epoxy notifies the RecyclerView of any changes between the previous models and the new models. Epoxy manages creating new views and binding them to the corresponding model when necessary.
 
 ```java
@@ -35,11 +30,17 @@ public class PhotoController extends Typed2EpoxyController<List<Photo>, Boolean>
   }
 ```
 
+Visit the links in the sidebar to see more detailed examples, and for advanced usage tips and instructions.
+
 ## Sample App
 <p align="center">
 <img alt="Sample app demo gif" src="https://github.com/airbnb/epoxy/raw/master/epoxy-sample/epoxy_sample_app.gif" width="200" height="354" />
 </p>
 
-The sample app demonstrates an EpoxyController classes with several different types of models. There is a grid 
+The sample app demonstrates an EpoxyController classes with several different types of models. A grid layout manager is used to allow two columns of buttons. EpoxyModelGroups are used to group nested horizontal RecyclerViews with buttons on their left. There are buttons to add and shuffle the carousels, and within each carousel there are buttons to add, shuffle, and change colored blocks.
+
+Epoxy saves the scroll position of the carousels, and manages the diffing of state changes to allow for the animations.
+
+Clicking on a colored block shows a star animation, which demonstrates the change payload feature. This allows a model to see what the changes in state are when in is bound to a view.
 
 [Check out the code](https://github.com/airbnb/epoxy/tree/master/epoxy-sample/src/main/java/com/airbnb/epoxy)
