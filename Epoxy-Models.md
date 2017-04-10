@@ -112,7 +112,7 @@ For example, you may set up a model like this:
 public abstract class HeaderModel extends EpoxyModel<HeaderView> {
   @EpoxyAttribute String title;
   @EpoxyAttribute String subtitle;
-  @EpoxyAttribute(hash=false) View.OnClickListener clickListener;
+  @EpoxyAttribute(DoNotHash) View.OnClickListener clickListener;
 
   @Override
   public void bind(HeaderView view) {
