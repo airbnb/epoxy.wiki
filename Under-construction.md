@@ -30,6 +30,22 @@ public class PhotoController extends Typed2EpoxyController<List<Photo>, Boolean>
   }
 ```
 
+The HeaderModel class might look something like this:
+```java
+@EpoxyModelClass(layout = R.layout.view_model_header)
+public abstract class HeaderModel extends EpoxyModel<HeaderView> {
+  @EpoxyAttribute String title;
+  @EpoxyAttribute String subtitle;
+  @EpoxyAttribute(DoNotHash) View.OnClickListener clickListener;
+
+  @Override
+  public void bind(HeaderView view) {
+    view.setTitle(title);
+    view.setSubtitle(subtitle);
+    view.setOnClickListener(clickListener);
+  }
+}
+```
 Visit the links in the sidebar to see more detailed examples, and for advanced usage tips and instructions.
 
 ## Sample App
