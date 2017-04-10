@@ -310,7 +310,7 @@ the models list, the second view stub will be used for the second model, and so 
 recursive search through nested viewgroups is done to find these viewstubs.
 
 For example we could use a more complicated layout like this:
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -327,7 +327,8 @@ For example we could use a more complicated layout like this:
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|left" />
-       // The layout parameters set on this view stub will be transferred to the model's view by default
+       // The layout parameters set on this view stub 
+       // will be transferred to the model's view by default
 
         // The second model's view will be inserted here
         <ViewStub
@@ -343,7 +344,8 @@ For example we could use a more complicated layout like this:
         android:layout_width="match_parent"
         android:layout_height="120dp"
         android:inflatedId="@+id/recycler_view" />
-   // We set an inflatedId here so the model's view will have this id. This allows the model's view to have its 
+   // We set an inflatedId here so the model's view will 
+   // have this id. This allows the model's view to have its 
    // state saved (eg scroll position for this nested RecyclerView) 
 
 </LinearLayout>
@@ -354,16 +356,15 @@ view stubs. It can arrange the views and view stubs however is needed.
 
 Any layout param options set on the view stubs will be transferred to the corresponding model
 view by default. If you want a model to keep the layout params from it's own view you
-can override `useViewStubLayoutParams(EpoxyModel, int)``
+can override `useViewStubLayoutParams(EpoxyModel, int)`
 
 If you want to override the id used for a model's view you can set `
-ViewStub#setInflatedId(int) via xml. That id will be transferred over to the view taking that
+ViewStub#setInflatedId(int)` via xml. That id will be transferred over to the view taking that
 stub's place. This is necessary if you want your model to save view state, since without this the
 model's view won't have an id to associate the saved state with.
 
-By default this model inherits the same id as the first model in the list. Call {@link #id(long)}
-to override that if needed.
+By default this model inherits the same id as the first model in the list. You can manually override the group's id if needed.
 
 The same number of models must always be used for a given layout resource. This is because the
 views are only created once and then the model view is recycled between groups with the same
-layout. If you want to dynamically change what models are shown you can still include the model in the list but use `EpoxyModel#hide() to have the associated view be set to GONE.
+layout. If you want to dynamically change what models are shown you can still include the model in the list but use `EpoxyModel#hide()` to have the associated view be set to GONE.
