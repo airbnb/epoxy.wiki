@@ -75,6 +75,7 @@ The adapter relies on stable ids for saving view state and for automatic diffing
 Once a model has been added to an adapter its ID can no longer be changed. Doing so will throw an error. This allows the diffing algorithm to make several optimizations to avoid checking for removals, insertions, or moves if none have been made.
 
 ## Model State
+A model's state is determined by its `equals` and `hashCode` implementations. This state is used to determine when a model has changed so Epoxy can rebind the model and update the view. Each model should correctly implement `equals` and `hashCode` so changes in its data can be detected. To avoid implementing these manually you can use [generated models[(https://github.com/airbnb/epoxy/wiki/Epoxy-Models#annotations). 
 
 ## Binding Models
 
@@ -87,9 +88,11 @@ When the view is recycled, Epoxy will call `EpoxyModel#unbind(View)`, giving you
 Since RecyclerView reuses views when possible, a view may be bound multiple times, without `unbind` necessarily being called in between. You should make sure that your usage of `EpoxyModel#bind(View)` completely updates the view according to the data in your model.
 
 ### Payloads
-If the recycler view provided a non empty list of payloads with `onBindViewHolder(ViewHolder holder, int position, List<Object> payloads)`, then `EpoxyModel#bind(View, List<Object>)` will be called instead so that the model can be optimized to rebind according to what changed. This can help you prevent unnecessary layout changes if only part of the view changed. This will only happen in the EpoxyAdapter.
-
+**Epoxy Controller**
 If the model is used in an EpoxyController, the diffing algorithm will automatically include a payload when a model changes. This payload will be handled by Epoxy and passed to the new model in the `EpoxyModel#bind(T view, EpoxyModel<?> previouslyBoundModel)` method. This allows a model to see the state of the previously bound model so it knows exactly what data changed and can update the view more efficiently.
+
+**Epoxy Adapter**
+If the recycler view provided a non empty list of payloads with `onBindViewHolder(ViewHolder holder, int position, List<Object> payloads)`, then `EpoxyModel#bind(View, List<Object>)` will be called instead so that the model can be optimized to rebind according to what changed. This can help you prevent unnecessary layout changes if only part of the view changed. This will only happen in the EpoxyAdapter.
 
 ## Specifying Layouts
 
@@ -252,7 +255,23 @@ public abstract class ButtonModel extends EpoxyModelWithHolder<ButtonHolder> {
 }
 ```
 ## Programmatic Views
+The base EpoxyModel expects views to be created by inflating an xml layout resource. If you prefer to not use layout resources you can create your views programmatically by subclassing `EpoxyModelWithView`.
+
+For example, this model creates and uses a TextView:
+```java
+class TextModel extends EpoxyModelWithView<TextView> {
+  @Override
+  protected TextView buildView(ViewGroup parent) {
+    // Modify layout params or other settings here
+    return new TextView(parent.getContext(), null);
+  }
+}
+```
+
+The `buildView` method implementation must create a new instance of the view. For normal models Epoxy uses the layout resource as the model's view type. Since that is unavailable for these models, Epoxy generates a unique view type to use for all models of a class. For example, all TextModel instances would have the same view type. This should work for most cases, but you can override `getViewType` to set a manual view type if desired.
+
 ## Click Listeners
+
 ## Grouping Models
 
 ## Hiding Models
