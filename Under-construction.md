@@ -3,10 +3,12 @@
 * [Sample App](#sample-app)
 
 ## Overview
+Epoxy helps you build complex RecyclerView adapters. Every item type is represented by an `EpoxyModel`, which controls the data and view binding for each item on screen. An `EpoxyController` implementation declares what models to add to the RecyclerView. Epoxy adds the glue for binding your models, computing diffs to find changes, saving view state, and other RecyclerView lifecycle tasks. Annotation processing is used to generate helper code
+to remove most of the boilerplate around the process.
 
 ## Basic Usage
 
-Create a class that extends `EpoxyController` and implement `buildModels` to specify which models to add, and in what order.  Call `EpoxyController#getAdapter()` to get the backing adapter to add to your `RecyclerView`. Call `setData` on the controller whenever your data changes and you would like the models to be rebuilt.
+Create a class that extends `EpoxyController` and implement `buildModels` to specify which models to show.  Call `EpoxyController#getAdapter()` to get the backing adapter to add to your `RecyclerView`. Call `setData` on the controller whenever your data changes and you would like the models to be rebuilt.
 
 Create `EpoxyModels` to specify how your data is bound to views. Epoxy will handle inflating your views and binding them to your models.
 
