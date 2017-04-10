@@ -87,6 +87,8 @@ When the view is recycled, Epoxy will call `EpoxyModel#unbind(View)`, giving you
 
 Since RecyclerView reuses views when possible, a view may be bound multiple times, without `unbind` necessarily being called in between. You should make sure that your usage of `EpoxyModel#bind(View)` completely updates the view according to the data in your model.
 
+Generated models have an `onBind` method added to them, which you can use when building your models to register a callback for when the model is bound to a view. Similarly, `onUnbind` can be used for an unbind callback.
+
 ### Payloads
 **Epoxy Controller**
 If the model is used in an EpoxyController, the diffing algorithm will automatically include a payload when a model changes. This payload will be handled by Epoxy and passed to the new model in the `EpoxyModel#bind(T view, EpoxyModel<?> previouslyBoundModel)` method. This allows a model to see the state of the previously bound model so it knows exactly what data changed and can update the view more efficiently.
@@ -271,6 +273,11 @@ class TextModel extends EpoxyModelWithView<TextView> {
 The `buildView` method implementation must create a new instance of the view. For normal models Epoxy uses the layout resource as the model's view type. Since that is unavailable for these models, Epoxy generates a unique view type to use for all models of a class. For example, all TextModel instances would have the same view type. This should work for most cases, but you can override `getViewType` to set a manual view type if desired.
 
 ## Click Listeners
+If an model annotates a `View.OnClickListener` field with `@EpoxyAttribute` then the generated model will include an additional, overloaded method for that click listener. The overloaded method will take a `OnModelClickListener` parameter.
+
+This listener is typed with two parameters: the model's type and the model's view type. Implementations must implement `void onClick(T model, V parentView, View clickedView, int position)`. This callback gives you the model whose view was clicked, the top level view (or view holder if you are using EpoxyModelWithHolder), the view that received the clicked, and the position of the model in the adapter.
+
+You should use the position provided by this listener instead of saving a reference to the model's position when it was added to the adapter/controller. This is because if the model is moved RecyclerView does an optimization to not rebind the new model since it knows the data did not change. This also means that the model returned by `onClick` is not necessarily the most recently created model, if the model did not need to be rebound to the view.
 
 ## Grouping Models
 
