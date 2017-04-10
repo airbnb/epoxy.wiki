@@ -40,4 +40,6 @@ public class PhotoController extends Typed2EpoxyController<List<Photo>, Boolean>
 <img alt="Sample app demo gif" src="https://github.com/airbnb/epoxy/raw/master/epoxy-sample/epoxy_sample_app.gif" width="200" height="354" />
 </p>
 
-[Check out the code](/epoxy-sample)
+The sample app demonstrates an EpoxyController classes with several different types of models. There is a grid 
+
+[Check out the code](https://github.com/airbnb/epoxy/tree/master/epoxy-sample/src/main/java/com/airbnb/epoxy)
