@@ -35,15 +35,14 @@ One option to avoid this is to detach your adapter when destroying the RecyclerV
 
 Another option is to clear the reference to your adapter and create a new one each time you create a new RecyclerView.
 
-A final option is to create a RecyclerView subclass that removes its adapter when it is detached from the window.
+A final option is to create a RecyclerView subclass that removes its adapter when it is detached from the window. You may not want to do this for RecyclerViews that are nested inside other RecyclerViews (eg carousels). The carousel code in the sample app shows a better way to manage attaching and detaching nested carousels.
 
 ```java
 class MyRecyclerView extends RecyclerView {
   @Override protected void onDetachedFromWindow() {
     super.onDetachedFromWindow();
-    if (getAdapter() != null) {
         setAdapter(null);
-    }
+        // Or use swapAdapter(null, true) so that the existing views are recycled to the view pool
   }
 }
 ```
