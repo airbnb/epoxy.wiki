@@ -150,6 +150,9 @@ public class PhotoController extends EpoxyController {
 ```
 The auto model fields are created for you automatically; a new instance is created before every buildModels call. You should never assign a value manually to an auto model field, or otherwise modify them outside of the `buildModels` method. Also, keep in mind that since the model is always recreated you cannot use == to compare a field value with a model on the adapter (eg in an onBind callback)  
 
+### Implicit Adding
+Coming soon!
+
 ### Inner Class Usage
 
 AutoModel annotations do not work on fields in inner classes (_static_ nested classes work fine). If you want to use an EpoxyController as a nested class (so that it can access data in its parent class) then you must handle all ids manually. A nice pattern to use is this:
