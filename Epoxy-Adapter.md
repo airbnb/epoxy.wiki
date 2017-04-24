@@ -1,5 +1,6 @@
 * [Overview](#overview)
 * [Modifying the Models List](#models-list)
+* [Model IDs](#model-ids)
 * [Automatic Diffing](#diffing)
 * [Hiding Models](#hiding-models)
 
@@ -58,6 +59,17 @@ Alternatively, you may choose to leverage Epoxy's [automatic diffing](#diffing) 
 Having direct access to the models list allows complete flexibility in how you arrange and rearrange your models as needed.
 
 Once the models list is modified and the changes notified, `EpoxyAdapter` will reference the list in order to create and bind the appropriate view for each model.
+
+## Model Ids
+Every time a model is instantiated it is automatically assigned a unique id. You may override this id with the `id(long)` method, which is often useful for models that represent objects from a database which would already have an id associated with them.
+
+The default ids are always negative values so that they are less likely to clash with manually set ids. When using a model with a default id it is often helpful to save that model as a field in the adapter, so that the model and id are unique and constant for the lifetime of the adapter. This is common for more static views like headers, whereas dynamic content loaded from a server is likely to use a manual id.
+
+Using stable ids are highly recommended, but not required. By default the `EpoxyAdapter` sets `setHasStableIds` to true in its constructor, but you may set it to false in your subclass's constructor if desired.
+
+The adapter relies on stable ids for saving view state and for automatic diffing. You must leave stable ids enabled to use these features. The combination of stable ids and diffing allows for fairly good item animations with no extra work on your part.
+
+Once a model has been added to an adapter its ID can no longer be changed. Doing so will throw an error. This allows the diffing algorithm to make several optimizations to avoid checking for removals, insertions, or moves if none have been made.
 
 ## <a name="diffing"/>Automatic Diffing
 
