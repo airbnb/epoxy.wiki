@@ -148,7 +148,9 @@ public class PhotoController extends EpoxyController {
     }
 }
 ```
-The auto model fields are created for you automatically; a new instance is created before every buildModels call. You should never assign a value manually to an auto model field, or otherwise modify them outside of the `buildModels` method. Also, keep in mind that since the model is always recreated you cannot use == to compare a field value with a model on the adapter (eg in an onBind callback)  
+The auto model fields are created for you automatically; a new instance is created before every buildModels call. You should never assign a value manually to an auto model field, or otherwise modify them outside of the `buildModels` method. Also, keep in mind that since the model is always recreated you cannot use == to compare a field value with a model on the adapter (eg in an onBind callback).
+
+The generated ids are always negative values so that they are less likely to clash with manually set ids (eg ids from databases which are generally greater than 0).
 
 ### Implicit Adding
 Coming soon!
