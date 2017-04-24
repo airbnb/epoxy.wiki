@@ -57,21 +57,13 @@ Models also allow you to control other aspects of the view, such as the span siz
 
 ## Model IDs
 
-The RecyclerView concept of stable ideas is built into EpoxyModels, and the system works best when stable ids are enabled.
+The RecyclerView concept of stable ideas is built into Epoxy, meaning each EpoxyModel should have a unique id to identify it. This allows features such as diffing and saved state.
 
-Every time a model is instantiated it is automatically assigned a unique id. You may override this id with the `id(long)` method, which is often useful for models that represent objects from a database which would already have an id associated with them.
+Models are assigned ids via the `EpoxyModel#id(long)` method. This id value would generally come from a POJO's database entry.
 
-The default ids are always negative values so that they are less likely to clash with manually set ids. When using a model with a default id it is often helpful to save that model as a field in the adapter, so that the model and id are unique and constant for the lifetime of the adapter. This is common for more static views like headers, whereas dynamic content loaded from a server is likely to use a manual id.
+However, there are many cases where an EpoxyModel is not backed by a database object and doesn't have a clearly assignable id. In these cases you may use a string as a model's id via `EpoxyModel#id(String)`. Alternatively, if you have EpoxyModel's represented by POJO's from different database tables there is a risk of colliding ids. If that is a concern you may use a string to namespace the id with `EpoxyModel#id(String, long)`. A last option is using multiple numbers to identify your model with `EpoxyModel#id(long, long)` or `EpoxyModel#id(Number...)`. 
 
-If you don't have a single `long` value to represent the id of your model you can also use a string, multiple numbers, or a combination of those. For example you can do `model.id("key")`, `model.id("key", long)`, and `model.id(int, float, double)`. These are all hashed into a 64 bit long to create an id for you. This is useful in several cases: you have multiple database items of different types that might have colliding ids, your id is based on multiple numbers, your id is based on a string, etc.
-
-The downside to this approach is that, since the id is computed via a hash, there is the chance for id collisions which will cause an error. However, since a 64 bit hash is used the chance of a collision is extremely small. Assuming an even spread of hashcodes, and several hundred models in the adapter, there would be roughly [1 in 100 trillion chance of a collision](http://preshing.com/20110504/hash-collision-probabilities/). To protected against collisions, EpoxyController supports fallback behavior when [duplicates are detected](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#filtering-duplicates).
-
-Using stable ids are highly recommended, but not required. By default the `EpoxyAdapter` sets `setHasStableIds` to true in its constructor, but you may set it to false in your subclass's constructor if desired.
-
-The adapter relies on stable ids for saving view state and for automatic diffing. You must leave stable ids enabled to use these features. The combination of stable ids and diffing allows for fairly good item animations with no extra work on your part.
-
-Once a model has been added to an adapter its ID can no longer be changed. Doing so will throw an error. This allows the diffing algorithm to make several optimizations to avoid checking for removals, insertions, or moves if none have been made.
+These alternative options are hashed into a 64 bit long to create an id for you. The downside to this approach is that, since the id is computed via a hash, there is the chance for id collisions which will cause an error. However, since a 64 bit hash is used the chance of a collision is extremely small. Assuming an even spread of hashcodes, and several hundred models in the adapter, there would be roughly [1 in 100 trillion chance of a collision](http://preshing.com/20110504/hash-collision-probabilities/). To protected against collisions, EpoxyController supports fallback behavior when [duplicates are detected](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#filtering-duplicates).
 
 ## Model State
 A model's state is determined by its `equals` and `hashCode` implementations. This state is used to determine when a model has changed so Epoxy can rebind the model and update the view. Each model should correctly implement `equals` and `hashCode` so changes in its data can be detected. To avoid implementing these manually you can use [generated models[(https://github.com/airbnb/epoxy/wiki/Epoxy-Models#annotations). 
