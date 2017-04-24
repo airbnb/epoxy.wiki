@@ -65,6 +65,9 @@ However, there are many cases where an EpoxyModel is not backed by a database ob
 
 These alternative options are hashed into a 64 bit long to create an id for you. The downside to this approach is that, since the id is computed via a hash, there is the chance for id collisions which will cause an error. However, since a 64 bit hash is used the chance of a collision is extremely small. Assuming an even spread of hashcodes, and several hundred models in the adapter, there would be roughly [1 in 100 trillion chance of a collision](http://preshing.com/20110504/hash-collision-probabilities/). To protected against collisions, EpoxyController supports fallback behavior when [duplicates are detected](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#filtering-duplicates).
 
+### Automatic ids in EpoxyController
+For models that represent static content (such as a header or loader) you can use the [AutoModel annotation](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#automodels) with the EpoxyController to automatically generate a unique id for you.
+
 ## Model State
 A model's state is determined by its `equals` and `hashCode` implementations. This state is used to determine when a model has changed so Epoxy can rebind the model and update the view. Each model should correctly implement `equals` and `hashCode` so changes in its data can be detected. To avoid implementing these manually you can use [generated models[(https://github.com/airbnb/epoxy/wiki/Epoxy-Models#annotations). 
 
