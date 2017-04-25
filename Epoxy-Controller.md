@@ -152,12 +152,16 @@ The auto model fields are created for you automatically; a new instance is creat
 
 The generated ids are always negative values so that they are less likely to clash with manually set ids (eg ids from databases which are generally greater than 0).
 
-### Implicit Adding (_Coming in 2.1 release_)
+### Implicit Adding (_Available in 2.1 release_)
 If [enabled](https://github.com/airbnb/epoxy/wiki/Configuration), models created with the auto model annotation will be automatically added to the controller after they are modified in the `buildModels` method. This allows you to omit the `addTo` method call after building the model. This is disabled by default.
 
 There are a few rules governing this process. First, an auto model is "staged" for implicit adding once it has been modified in the `buildModels` method (ie any setter method is called on it to update its data). Once the model is staged it will be automatically added to the controller once another model is modified or added (or the `buildModels` method returns).
 
-A staged model will not be added if it fails an `addIf` condition. If the staged model is manually added with `addIf`, `addTo`, or `add(...)` then
+A model will be removed from staging if it fails an `addIf` condition. If the staged model is manually added with `addIf`, `addTo`, or `add(...)` then it will be removed from staging and not added twice.
+
+If you don't need to modify a model (eg a loader) then there is no way to stage it for implicit adding, so you must add it manually like normal - `model.addTo(...)` or add(model)`.
+
+This implicit adding can be a nice way to remove boilerplate if you have many auto models. Below is an example of how it would look if we updated the sample code from above to use implicit adding:
 
 ```java
 @Override
