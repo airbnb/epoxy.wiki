@@ -5,6 +5,7 @@ There are several configuration options available to control the behavior of Epo
 1. **Requiring abstract models** - If this is enabled then any Epoxy model classes that contain Epoxy annotations are required to be abstract, otherwise an error will be thrown at compile time. Having abstract models is useful to prevent accidental usage of the base model class instead of the generated class. This is set to false by default.
 2. **Requiring Epoxy model attribute fields to implement equals and hashCode** - If this is enabled then the annotation processor will inspect every field annotated with `@EpoxyAttribute` and ensure that the type of that field implements equals and hashCode. If not an error will be thrown at compile time. It is necessary for attribute types to implement equals and hashCode in order for the model's state to be correctly determined in order for diffing to work. Enabling this helps catch cases where you accidentally use a type without an equals/hashCode implementation. It is disabled by default.
 3. **Validating usage of generated Epoxy models** - If this is enabled, generated Epoxy models will have validations added to ensure that the model is used correctly with EpoxyControllers. This includes making sure the model isn't added to a controller multiple times, and that the model isn't changed after it is added. If these conditions are violated then a runtime exception is thrown. This forces models to be treated as immutable once they are added to a controller, which greatly helps to encourage proper usage of the EpoxyController and prevents unexpected view state from models changing after they are diffed. This is enabled by default, but you may like to disable it in production to prevent the overhead of the runtime validations.
+4. **Implicitly adding [AutoModels](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#automodels)** - If this is enabled then models created with the auto model annotation are automatically added to the controller after they are modified. See [the docs](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#implicit-adding) for more details.
 
 ## Controlling The Options
 ### In gradle
@@ -18,7 +19,8 @@ project.android.buildTypes.all { buildType ->
           // Validation is disabled in production to remove the runtime overhead
           validateEpoxyModelUsage     : String.valueOf(buildType.name == 'debug'),
           requireHashCodeInEpoxyModels: "true",
-          requireAbstractEpoxyModels  : "true"
+          requireAbstractEpoxyModels  : "true",
+          implicitlyAddAutoModels     : "true"  
       ]
 }
 
@@ -32,7 +34,8 @@ Alternatively, use the `@PackageEpoxyConfig` package annotation to specify confi
 ```java
 @PackageEpoxyConfig(
     requireAbstractModels = true,
-    requireHashCode = true
+    requireHashCode = true,
+    implicitlyAddAutoModels = true
 )
 package com.example.app;
 
