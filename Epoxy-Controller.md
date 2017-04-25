@@ -154,7 +154,7 @@ The generated ids are always negative values so that they are less likely to cla
 
 ### Implicit Adding
 (_Available in 2.1 release_)
-***
+
 If [enabled](https://github.com/airbnb/epoxy/wiki/Configuration), models created with the auto model annotation will be automatically added to the controller after they are modified in the `buildModels` method. This allows you to omit the `addTo` method call after building the model. This is disabled by default.
 
 There are a few rules governing this process. First, an auto model is "staged" for implicit adding once it has been modified in the `buildModels` method (ie any setter method is called on it to update its data). Once the model is staged it will be automatically added to the controller once another model is modified or added (or the `buildModels` method returns).
