@@ -1,6 +1,22 @@
-_(Added In 2.1 Release)_
+_(Added In 2.1.0 Release)_
 
 Epoxy supports Android data binding layouts via the `DataBindingEpoxyModel` class. This class can be subclassed manually or you can let Epoxy automatically create a model for each of your data binding layouts. Data binding models can then be used in an `EpoxyController` like any other model.
+
+To enable data binding support, add the epoxy databinding module as a dependency:
+```
+dependencies {
+  compile 'com.airbnb.android:epoxy-databinding:2.1.0' // (or latest Epoxy version)
+}
+```
+
+Also make sure to enable Android data binding in your `build.gradle` file.
+```
+android {
+  dataBinding {
+    enabled = true
+  }
+}
+```
 
 ## Automatic Model Generation
 
