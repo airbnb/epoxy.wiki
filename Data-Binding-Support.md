@@ -18,4 +18,44 @@ The generated model name is created by camel casing the layout file name and app
 
 ## Custom Data Binding Models
 
-You may also subclass `DataBindingEpoxyModel` directly if you want to handle binding manually, although this should rarely be needed. 
+You may also subclass `DataBindingEpoxyModel` directly if you want to handle binding manually, although this should rarely be needed.
+
+You can create a simple model like this:
+```java
+@EpoxyModelClass(layout = R.layout.model_button)
+public abstract class ButtonModel extends DataBindingEpoxyModel {
+  @EpoxyAttribute @StringRes int textRes;
+  @EpoxyAttribute(DoNotHash) OnClickListener clickListener;
+
+  @Override
+  protected void setDataBindingVariables(ViewDataBinding binding) {
+    binding.setVariable(BR.textRes, textRes);
+    binding.setVariable(BR.clickListener, clickListener);  }
+  }
+```
+
+The `setDataBindingVariables` method will be called when the model is bound, giving you a chance to bind you data to the view. Alternatively you can leave the `setDataBindingVariables` method unimplemented and Epoxy will include a default implementation for you that binds each EpoxyAttribute field to a variable of the same name. 
+
+This simplies the model to just:
+```java
+@EpoxyModelClass(layout = R.layout.model_button)
+public abstract class ButtonModel extends DataBindingEpoxyModel {
+  @EpoxyAttribute @StringRes int textRes;
+  @EpoxyAttribute(DoNotHash) OnClickListener clickListener;
+```
+
+In this case the generated implementation of `setDataBindingVariables` would be exactly the same as defined above. The generated code will include a `setDataBindingVariables` that only updates a variable if it changed from the previously bound model.
+
+```java
+@Override
+  protected void setDataBindingVariables(ViewDataBinding binding, EpoxyModel previousModel) {
+    ButtonModel_ that = (ButtonModel_) previousModel;
+    if (textRes != that.textRes) {
+      binding.setVariable(BR.textRes, textRes);
+    }
+    if ((clickListener == null) != (that.clickListener == null)) {
+      binding.setVariable(BR.clickListener, clickListener);
+    }
+  }
+```
+
