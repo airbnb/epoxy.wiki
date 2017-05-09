@@ -7,4 +7,5 @@
 * [Saving View State](https://github.com/airbnb/epoxy/wiki/Saving-View-State)
 * [Grid Support](https://github.com/airbnb/epoxy/wiki/Grid-Support)
 * [Litho Support](https://github.com/airbnb/epoxy/wiki/Litho-Support)
+* [Data Binding Support](https://github.com/airbnb/epoxy/wiki/Data-Binding-Support)
 * [Configuration](https://github.com/airbnb/epoxy/wiki/Configuration)
