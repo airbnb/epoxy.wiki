@@ -16,3 +16,9 @@ Epoxy will automatically generate an EpoxyModel subclass for all classes annotat
 Models generated from layout specs can be used in an EpoxyController alongside regular EpoxyModels. This allows you to combine Litho component usage with traditional Android views in the same RecyclerView.
 
 ## Currently Unsupported 
+
+* You cannot yet use Litho models with a Litho `Recycler`, they can only be used with a normal Android RecyclerView.
+* Incremental mounting is not enabled
+* Async layout and incremental recycling are not used.
+* Mount Specs do not have an EpoxyModel generated for them.
+* Prop configurations (default values, marking a prop as optional, and resource types) are currently ignored.
