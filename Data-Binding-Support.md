@@ -9,7 +9,7 @@ Epoxy can generate a subclass of `DataBindingEpoxyModel` for each of your data b
 For example,
 ```java
 @EpoxyDataBindingLayouts({R.layout.header_view})
-package com.airbnb.epoxy;
+package com.example.package;
 ```
 
 A model named `HeaderViewModel_` will be created in the same package as the package-info.java file. This model will have a setter for each of the variables in the layout, and each variable will be bound with when the model is bound. This model incorporates diffing, so that if the model is changed only the changed variables are rebound. In other aspects the generated model works just like a normal EpoxyModel.
