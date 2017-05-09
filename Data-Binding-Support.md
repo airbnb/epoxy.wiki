@@ -1,3 +1,19 @@
 _(Added In 2.1 Release)_
 
-Epoxy supports models that work with data binding layouts.
+Epoxy supports Android data binding layouts via the `DataBindingEpoxyModel` class. This class can be subclassed manually or you can let Epoxy automatically create a model for each of your data binding layouts. Data binding models can then be used in an `EpoxyController` like any other model.
+
+## Automatic Model Generation
+
+Epoxy can generate a subclass of `DataBindingEpoxyModel` for each of your data binding layouts. Simply declare which layouts you want models created for by creating a `package-info.java` file and annotating it with `EpoxyDataBindingLayouts. Then include your layout file names as the arguments.
+
+For example,
+```java
+@EpoxyDataBindingLayouts({R.layout.header_view})
+package com.airbnb.epoxy;
+```
+
+A model named `HeaderViewModel_` will be created in the same package as the package-info.java file. This model will have a setter for each of the variables in the layout, and each variable will be bound with the set data when the model is bound. This model incorporates diffing, so that if the model is changed only the changed variables are rebound.
+
+The generated model name is created by camel casing the layout file name and appending `Model_`. The layouts must not specify a custom databinding class name or package via the `class="com.example.CustomClassName"` override in the layout xml.
+
+## Custom Model Generation
