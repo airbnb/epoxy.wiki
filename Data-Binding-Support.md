@@ -12,8 +12,8 @@ For example,
 package com.airbnb.epoxy;
 ```
 
-A model named `HeaderViewModel_` will be created in the same package as the package-info.java file. This model will have a setter for each of the variables in the layout, and each variable will be bound with the set data when the model is bound. This model incorporates diffing, so that if the model is changed only the changed variables are rebound.
+A model named `HeaderViewModel_` will be created in the same package as the package-info.java file. This model will have a setter for each of the variables in the layout, and each variable will be bound with when the model is bound. This model incorporates diffing, so that if the model is changed only the changed variables are rebound. In other aspects the generated model works just like a normal EpoxyModel.
 
-The generated model name is created by camel casing the layout file name and appending `Model_`. The layouts must not specify a custom databinding class name or package via the `class="com.example.CustomClassName"` override in the layout xml.
+The generated model name is created by camel casing the layout file name and appending `Model_`. The layouts must not specify a custom data binding class name or package via the `class="com.example.CustomClassName"` override in the layout xml.
 
 ## Custom Model Generation
