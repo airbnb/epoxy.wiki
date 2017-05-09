@@ -6,4 +6,5 @@
 * [Avoiding Memory Leaks](https://github.com/airbnb/epoxy/wiki/Avoiding-Memory-Leaks)
 * [Saving View State](https://github.com/airbnb/epoxy/wiki/Saving-View-State)
 * [Grid Support](https://github.com/airbnb/epoxy/wiki/Grid-Support)
+* [Litho Support](https://github.com/airbnb/epoxy/wiki/Litho-Support)
 * [Configuration](https://github.com/airbnb/epoxy/wiki/Configuration)
