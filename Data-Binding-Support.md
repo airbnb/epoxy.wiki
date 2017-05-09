@@ -4,7 +4,7 @@ Epoxy supports Android data binding layouts via the `DataBindingEpoxyModel` clas
 
 ## Automatic Model Generation
 
-Epoxy can generate a subclass of `DataBindingEpoxyModel` for each of your data binding layouts. Simply declare which layouts you want models created for by creating a `package-info.java` file and annotating it with `EpoxyDataBindingLayouts. Then include your layout file names as the arguments.
+Epoxy can generate a subclass of `DataBindingEpoxyModel` for each of your data binding layouts. Simply declare which layouts you want models created for by creating a `package-info.java` file and annotating it with `EpoxyDataBindingLayouts`. Then include your layout file names in the annotation.
 
 For example,
 ```java
