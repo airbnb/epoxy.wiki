@@ -12,7 +12,7 @@ For example,
 package com.example.package;
 ```
 
-A model named `HeaderViewModel_` will be created in the same package as the package-info.java file. This model will have a setter for each of the variables in the layout, and each variable will be bound with when the model is bound. This model incorporates diffing, so that if the model is changed only the changed variables are rebound. In other aspects the generated model works just like a normal EpoxyModel.
+A model named `HeaderViewModel_` will be created in the same package as the package-info.java file. This model will have a setter for each of the variables in the layout, and each variable will be bound when the model is bound. This model incorporates diffing, so that if the model is changed only the changed variables are rebound. In other aspects the generated model works just like a normal EpoxyModel.
 
 The generated model name is created by camel casing the layout file name and appending `Model_`. The layouts must not specify a custom data binding class name or package via the `class="com.example.CustomClassName"` override in the layout xml.
 
@@ -34,7 +34,7 @@ public abstract class ButtonModel extends DataBindingEpoxyModel {
   }
 ```
 
-The `setDataBindingVariables` method will be called when the model is bound, giving you a chance to bind you data to the view. Alternatively you can leave the `setDataBindingVariables` method unimplemented and Epoxy will include a default implementation for you that binds each EpoxyAttribute field to a variable of the same name. 
+The `setDataBindingVariables` method will be called when the model is bound, giving you a chance to bind your data to the view. Alternatively you can leave the `setDataBindingVariables` method unimplemented and Epoxy will include a default implementation for you that binds each EpoxyAttribute field to a variable of the same name. 
 
 This simplies the model to just:
 ```java
@@ -42,10 +42,12 @@ This simplies the model to just:
 public abstract class ButtonModel extends DataBindingEpoxyModel {
   @EpoxyAttribute @StringRes int textRes;
   @EpoxyAttribute(DoNotHash) OnClickListener clickListener;
+}
 ```
 
-In this case the generated implementation of `setDataBindingVariables` would be exactly the same as defined above. The generated code will include a `setDataBindingVariables` that only updates a variable if it changed from the previously bound model.
+In this case the generated implementation of `setDataBindingVariables` would be exactly the same as implemented earlier. The generated code will also include a `setDataBindingVariables` implementation that only updates a variable if it changed from the previously bound model.
 
+For example:
 ```java
 @Override
   protected void setDataBindingVariables(ViewDataBinding binding, EpoxyModel previousModel) {
