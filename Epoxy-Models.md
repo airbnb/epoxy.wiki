@@ -4,6 +4,7 @@
 * [Binding Models](#binding-models)
 * [Specifying Layouts](#specifying-layouts)
 * [Generating Models via Annotations](#annotations)
+* [Using Kotlin](#using-kotlin)
 * [Using View Holders](#view-holders)
 * [Programmatic Views](#programmatic-views)
 * [Click Listeners](#click-listeners)
@@ -168,6 +169,18 @@ A model class annotated with `@EpoxyModelClass` will always have a subclass gene
 3. Having your model class be abstract signals to other developers that the class should not be instantiated directly, and that the generated model should be used instead. This may prevent accidentally instantiating the base class instead of the generated class. For larger projects this can be a good pattern to establish for all models.
 
 4. If a class does not have any `@EpoxyAttribute` annotations itself, but one of its super classes does, it would not normally have a class generated for it. Using `@EpoxyModelClass` on the subclass is the only way to generate a model in that case.
+
+## Using Kotlin
+
+You can write EpoxyModel classes in Kotlin very similarly to Java. Since Kotlin automatically creates a setter method for each `var`, the generated EpoxyModel code  will use the generated setter instead of trying to access the `var` directly.
+
+```java
+@EpoxyModelClass(layout = R.layout.layout_foo)
+abstract class BookModel : EpoxyModel<FooView>() {
+    @EpoxyAttribute var stringValue: String = ""
+    @EpoxyAttribute var boolValue: Boolean = false
+}
+```
 
 ## <a name="view-holders"/>Using View Holders
 
