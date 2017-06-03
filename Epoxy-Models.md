@@ -174,13 +174,15 @@ A model class annotated with `@EpoxyModelClass` will always have a subclass gene
 
 You can write EpoxyModel classes in Kotlin very similarly to Java. Since Kotlin automatically creates a setter method for each `var`, the generated EpoxyModel code  will use the generated setter instead of trying to access the `var` directly.
 
-```java
+```kotlin
 @EpoxyModelClass(layout = R.layout.layout_foo)
 abstract class BookModel : EpoxyModel<FooView>() {
     @EpoxyAttribute var stringValue: String = ""
     @EpoxyAttribute var boolValue: Boolean = false
 }
 ```
+
+Also make sure to add `apply plugin: 'kotlin-kapt'` to your build.gradle file.
 
 ## <a name="view-holders"/>Using View Holders
 
