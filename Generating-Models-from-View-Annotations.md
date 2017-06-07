@@ -23,3 +23,27 @@ In this case our layout might look like this:
 ```
 
 If you have any styling to apply to the view you can do it in this layout.
+
+Once, this annotation is added to the view and the code is compiled, a `MyViewModel_` class will be generated in the same package. The name of this class is always the name of the view suffixed with `Model_` to represent that it is generated.
+
+This generated model can then be used in your EpoxyControllers.
+
+## Adding Properties
+
+The generated model can bind data to your view for you. To enable this, annotate setter methods in your view with `@ModelProp`.
+
+```java
+@ModelView(defaultLayout = R.layout.my_view)
+public class MyView extends FrameLayout {
+   ...
+
+   @ModelProp
+   public void setImageUrl(String url){
+     ...
+   }
+}
+```
+
+This will result in an `imageUrl` method being added to the `MyViewModel_` class that you can use to set the url.
+
+The `MyViewModel_` checks the value of the url string and only updates the view when the url changes.
