@@ -10,6 +10,7 @@ To start, first annotate your custom view with `@ModelView`:
 public class MyView extends FrameLayout {
    ...
 }
+```
 
 The provided layout file (`R.layout.my_view` in this case) is the layout that will be inflated when Epoxy creates your view for use in the RecyclerView. It should contain only one child, whose type is your custom view.
 
