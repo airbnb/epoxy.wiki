@@ -47,3 +47,21 @@ public class MyView extends FrameLayout {
 This will result in an `imageUrl` method being added to the `MyViewModel_` class that you can use to set the url.
 
 The `MyViewModel_` checks the value of the url string and only updates the view when the url changes. If there are multiple props on the view and only a subset of them change, only the changed properties are updated.
+
+## String Resources
+
+## Setter Comments
+
+## Property Annotations
+
+## Optional and Default Values
+
+## Excluding Props from Model State
+
+## Recycling Views
+
+## Base Models
+
+## Layout Overloads
+
+## Configuration
