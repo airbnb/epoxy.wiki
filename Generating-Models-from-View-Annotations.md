@@ -122,10 +122,10 @@ public void setImageDrawable(@DrawableRes int drawableRes)
 
 Since the drawableRes is a primitive, it has a default value of 0. Therefore, if no image is specified on the model, the view will have a default value set with `setImageDrawable(0)`. However, you can specify an explicit default for the group with the standard default parameter:
 ```java
-@ModelProp(group = image)
+@ModelProp(group = "image")
 public void setImageUrl(String url)
 
-@ModelProp(group = image, defaultValue = "DEFAULT_DRAWABLE_RES")
+@ModelProp(group = "image", defaultValue = "DEFAULT_DRAWABLE_RES")
 public void setImageDrawable(@DrawableRes int drawableRes)
 ```
 
