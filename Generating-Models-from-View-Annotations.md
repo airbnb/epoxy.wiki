@@ -97,6 +97,45 @@ Any annotations included on a ModelProp setter will be included on the generated
 
 ## Optional and Default Values
 
+## Prop Groups
+Sometimes you may want multiple setters to represent the same prop. This is common for overloaded setters, for example, you may allow setting an image via a url or via a drawable resource. Normally the generated model always sets every prop when the view is bound, but in this case setting both the url and drawable resource would lead to one of the values being overridden.
+
+The solution is to tell Epoxy that the props are in the same "group". Only one prop per group will ever be set on the view. If the consumer of the model sets values for multiple props in the same group, only the _last_ prop that is set is used.
+
+Setters with the same method name are automatically placed in the same group. For example, the following method signatures would result in both props being placed in the same group.
+```java
+@ModelProp
+public void setImage(String url)
+@ModelProp
+public void setImage(@DrawableRes int drawableRes)
+```
+
+You can manually specify groups with the `group` parameter:
+```java
+@ModelProp(group = image)
+public void setImageUrl(String url)
+@ModelProp(group = image)
+public void setImageDrawable(@DrawableRes int drawableRes)
+```
+
+Since the drawableRes is a primitive, it has a default value of 0. Therefore, if no image is specified on the model, the model will set an imageRes of 0 via `setImageDrawable(0)`. You can specify a default for the group with the standard default parameter:
+```java
+@ModelProp(group = image)
+public void setImageUrl(String url)
+@ModelProp(group = image, defaultValue = "DEFAULT_DRAWABLE_RES")
+public void setImageDrawable(@DrawableRes int drawableRes)
+```
+
+Only one prop per group can specify a default value, otherwise an exception will be thrown at compile time.
+
+If there are multiple primitive props in a group, and no explicit default value is set, one of the primitives will be set with its Java default value when the view is bound. (It is undefined which prop is used).
+
+If one of the props in the group has a `@Nullable` annotation on its parameter, (and no explicit default is set), then that prop will be set to null by as the group's default value.
+
+If there are no primitive props in the group, and no props are `@Nullable`, then a value is required to be set for the group.
+
+If there are primitive props in the group then it isn't possible to require a value to be set for the group, since primitives don't (yet) support required values.
+
 ## Excluding Props from Model State
 
 ## Recycling Views
