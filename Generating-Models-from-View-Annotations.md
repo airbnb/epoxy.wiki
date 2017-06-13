@@ -106,31 +106,34 @@ Setters with the same method name are automatically placed in the same group. Fo
 ```java
 @ModelProp
 public void setImage(String url)
+
 @ModelProp
 public void setImage(@DrawableRes int drawableRes)
 ```
 
 You can manually specify groups with the `group` parameter:
 ```java
-@ModelProp(group = image)
+@ModelProp(group = "image")
 public void setImageUrl(String url)
-@ModelProp(group = image)
+
+@ModelProp(group = "image")
 public void setImageDrawable(@DrawableRes int drawableRes)
 ```
 
-Since the drawableRes is a primitive, it has a default value of 0. Therefore, if no image is specified on the model, the model will set an imageRes of 0 via `setImageDrawable(0)`. You can specify a default for the group with the standard default parameter:
+Since the drawableRes is a primitive, it has a default value of 0. Therefore, if no image is specified on the model, the view will have a default value set with `setImageDrawable(0)`. However, you can specify an explicit default for the group with the standard default parameter:
 ```java
 @ModelProp(group = image)
 public void setImageUrl(String url)
+
 @ModelProp(group = image, defaultValue = "DEFAULT_DRAWABLE_RES")
 public void setImageDrawable(@DrawableRes int drawableRes)
 ```
 
-Only one prop per group can specify a default value, otherwise an exception will be thrown at compile time.
+Only one prop per group can specify an explicit default value, otherwise an exception will be thrown at compile time.
 
-If there are multiple primitive props in a group, and no explicit default value is set, one of the primitives will be set with its Java default value when the view is bound. (It is undefined which prop is used).
+If there are multiple primitive props in a group, and no explicit default value is set, one of the primitives will be set with its Java default value when the view is bound. (It is undefined which prop is chosen).
 
-If one of the props in the group has a `@Nullable` annotation on its parameter, (and no explicit default is set), then that prop will be set to null by as the group's default value.
+If one of the props in the group has a `@Nullable` annotation on its parameter, (and no explicit default is set), then that prop will be set to null as the group's default value.
 
 If there are no primitive props in the group, and no props are `@Nullable`, then a value is required to be set for the group.
 
