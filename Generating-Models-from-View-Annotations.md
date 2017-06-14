@@ -96,6 +96,42 @@ Any javadoc on a ModelProp method will be included on the generated setter on th
 Any annotations included on a ModelProp setter will be included on the generated model's method. This may be helpful for annotations such as `@Nullable,` @DimenRes`, @FloatRange`, and other Android support library annotations.
 
 ## Optional and Default Values
+There are a few options for specifying default values for props in order to make them optional.
+
+### For Objects
+Props that have a subtype of Object (aka non-primitive types) are required by default. They can be made optional by adding a `@Nullable` annotation to the setter parameter.
+```java
+@ModelProp
+public void setImage(@Nullable MyObject param)
+```
+
+If this prop is not specified on the model then this method will be set to null when the view is bound.
+
+
+### For Primitives
+Props that have a primitive type are always optional. If the user of the model does specify an explicit value for a prop then it will default to the default value of the primitive as specified by the Java Language.
+
+For example, `int` will default to 0 and `boolean` will default to false.
+
+It is not possible to make primitive props required.
+
+### Custom Defaults
+If you would like the default value to be something specific you can use the `defaultValue` annotation parameter for both Object and primitive prop types.
+
+```java
+@ModelProp(defaultValue = "MY_DEFAULT")
+public void setImage(MyObject param)
+```
+The string `"MY_DEFAULT"` represents a constant in the class that is named `MY_DEFAULT`. In this case Epoxy would expect that the view class define a field like `static final MyObject MY_DEFAULT = foo;` The constant must be static, final, and not private so Epoxy can reference it. The type of the constant must also match the type of the Prop.
+
+The name of the constant must be used instead of referencing the constant directly since objects are not valid annotation processor parameters.
+
+If the prop is an object and has both an `@Nullable` annotation and an explicit `defaultValue` set then the behavior is as follows:
+1. If no value for the prop is set on the model then the custom `defaultValue` will be applied
+2. If `null` is set for the prop value then null will be set on the view.
+
+### Planned Support
+In the future we may support defining default values via method references so defaults can be dynamic and overridden by subclasses. Open a ticket if this would be helpful for you.
 
 ## Prop Groups
 Sometimes you may want multiple setters to represent the same prop. This is common for overloaded setters, for example, you may allow setting an image via a url or via a drawable resource. Normally the generated model always sets every prop when the view is bound, but in this case setting both the url and drawable resource would lead to one of the values being overridden.
