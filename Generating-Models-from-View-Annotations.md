@@ -250,6 +250,10 @@ public void clear(){
 
 Both ways are equivalent, but the `NullOnRecycle` option is a nice shortcut for nullable props that you would like cleared. This can be helpful for objects like listeners or images.
 
+## Saved State
+
+## Grid Span Size
+
 ## Base Models
 
 ## Layout Overloads
