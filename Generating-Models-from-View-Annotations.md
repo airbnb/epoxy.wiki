@@ -206,6 +206,12 @@ A good way to think about this is: "If my view is on screen and the hashCode of 
 Sometimes your prop must be a type of an interface or abstract class that doesn't yet implement equals or hashCode. However, you may know that at runtime the implementation of that type _will_ implement equals and hashCode. In this case you still want Epoxy to use equals and hashCode to allow the prop to contribute to model state, but since the compile time type of the prop does not implement them Epoxy will throw an error.
 
 To get around this you can use the option `IgnoreRequireHashCode` to indicate to Epoxy that you know the equals and hashCode implementations are missing, but to ignore that and use them anyway.
+```java
+  @ModelProp(options = Option.IgnoreRequireHashCode)
+  public void setObject(MyInterface myInterface) {
+    ...
+  }
+```
 
 An example case is generating objects with `@AutoValue`, where only the generated class implements equals and hashCode. (Since AutoValue is a common case, if Epoxy sees a type annotated with it it will actually allow the type to not have equals and hashCode.)
 
