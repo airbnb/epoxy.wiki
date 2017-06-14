@@ -95,7 +95,15 @@ The generated model will have the following convenience methods for getting and 
 Any javadoc on a ModelProp method will be included on the generated setter on the view's model. Additionally, the model's setter will have javadoc that specifies whether the prop is required or optional, what the default value is, and a link to the view's setter method.
 
 ## Property Annotations
-Any annotations included on a ModelProp setter will be included on the generated model's method. This may be helpful for annotations such as `@Nullable,` @DimenRes`, @FloatRange`, and other Android support library annotations.
+Any annotations included on a ModelProp setter parameter will be included on the generated model's method. This may be helpful for annotations such as `@Nullable`, `@DimenRes`, `@FloatRange`, and other Android support library annotations.
+
+For example:
+```java
+  @ModelProp
+  void setCount(@IntRange(from = 0, to = 10) int value) {
+   ...
+  }
+```
 
 ## Optional and Default Values
 There are a few options for specifying default values for props in order to make them optional.
