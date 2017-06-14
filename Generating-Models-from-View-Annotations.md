@@ -101,7 +101,7 @@ Any annotations included on a ModelProp setter will be included on the generated
 There are a few options for specifying default values for props in order to make them optional.
 
 ### For Objects
-Props that are a subtype of `Object` (aka non-primitive types) are required by default. They can be made optional by adding a `@Nullable` annotation to the setter parameter.
+Props that are a subtype of `Object` (aka non-primitive types) are required by default. They can be made optional by adding a `@Nullable` annotation to the setter parameter. (Any annotation with the name "Nullable" will work)
 ```java
 @ModelProp
 public void setImage(@Nullable MyObject param)
@@ -194,6 +194,23 @@ Any methods on the view with this annotations will be called when the view is un
 Methods with this annotation must not be private or static, and cannot have any parameters.
 
 ### Automatically clearing nullable objects
+If a prop is annotated with `@Nullable` then the `NullOnRecycle` option can be set on the prop's annotation to tell Epoxy to call the setter with a null value when the view is recycled.
+```java
+  @ModelProp(options = Option.NullOnRecycle)
+  public void setTitle(@Nullable CharSequence title) {
+    ...
+  }
+```
+
+This is a shortcut to manually doing this with `OnViewRecycled` like:
+```java
+@OnViewRecycled
+public void clear(){
+   setTitle(null);
+}
+```
+
+Both ways are equivalent, but the `NullOnRecycle` option is a nice shortcut for nullable props that you would like cleared. This can be helpful for objects like listeners or images.
 
 ## Base Models
 
