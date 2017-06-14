@@ -180,6 +180,20 @@ If there are primitive props in the group then it isn't possible to require a va
 ## Excluding Props from Model State
 
 ## Recycling Views
+When a view is scrolled off screen it is unbound from its model and recycled by RecyclerView. If you would like to clean up resources at this time you can annotate one or more methods in the view with `@OnViewRecycled`.
+
+```java
+@OnViewRecycled
+public void clear(){
+   ...
+}
+```
+
+Any methods on the view with this annotations will be called when the view is unbound and recycled. This is a good time to release listeners (to prevent memory leaks) or large objects like bitmaps to free up memory. You could also use it to cancel running operations.
+
+Methods with this annotation must not be private or static, and cannot have any parameters.
+
+### Automatically clearing nullable objects
 
 ## Base Models
 
