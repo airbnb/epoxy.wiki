@@ -70,7 +70,7 @@ These alternative options are hashed into a 64 bit long to create an id for you.
 For models that represent static content (such as a header or loader) you can use the [AutoModel annotation](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#automodels) with the EpoxyController to automatically generate a unique id for you.
 
 ## Model State
-A model's state is determined by its `equals` and `hashCode` implementations. This state is used to determine when a model has changed so Epoxy can rebind the model and update the view. Each model should correctly implement `equals` and `hashCode` so changes in its data can be detected. To avoid implementing these manually you can use [generated models[(https://github.com/airbnb/epoxy/wiki/Epoxy-Models#annotations). 
+A model's state is determined by its `equals` and `hashCode` implementations. This state is used to determine when a model has changed so Epoxy can rebind the model and update the view. Each model should correctly implement `equals` and `hashCode` so changes in its data can be detected. To avoid implementing these manually you can use [generated models](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#annotations). 
 
 ## Binding Models
 
