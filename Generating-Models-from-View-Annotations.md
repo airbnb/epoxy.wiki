@@ -46,7 +46,9 @@ public class MyView extends FrameLayout {
 
 This will result in an `imageUrl` method being added to the `MyViewModel_` class that you can use to set the url.
 
-The `MyViewModel_` checks the value of the url string and only updates the view when the url changes. If there are multiple props on the view and only a subset of them change, only the changed properties are updated.
+When a view scrolls onto screen in the RecyclerView, Epoxy will take the values of each prop set on the model and set them on the view.
+
+If the models change while the view is on screen Epoxy will do an efficient partial update. For example, the `MyViewModel_` checks the value of the url string and only updates the view when the url changes. If there are multiple props on the view and only a subset of them change, only the changed properties are updated.
 
 Setters must have exactly one parameter, should have a `void` return type, and cannot be static or private.
 
