@@ -288,7 +288,7 @@ model.spanSizeOverride(new SpanSizeOverrideCallback() {
         return totalSpanCount / 2;
       }
     });
-``
+```
 
 ## Base Models
 
