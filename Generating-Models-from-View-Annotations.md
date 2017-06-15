@@ -291,6 +291,32 @@ model.spanSizeOverride(new SpanSizeOverrideCallback() {
 ```
 
 ## Base Models
+By default, models generated for `@ModelView` views will extend `EpoxyModel`. However, you can specify a custom base class if you wish.
+
+```java
+@ModelView(defaultLayout = R.layout.my_view, baseModelClass = CustomBaseModel.class))
+public class MyView extends FrameLayout {
+   ...
+}
+```
+The base model must extend EpoxyModel, and could be something like this:
+
+```
+public abstract class CustomBaseModel<T extends View> extends EpoxyModel<T> {
+   @EpoxyAttribute protected boolean baseModelBoolean;
+
+  @Override
+  public void bind(T view) {
+    ...
+  }
+}
+```
+
+The base model can define EpoxyAttributes, which will result in the generated model including a setter, getter, and equals/hashCode entry. However, the base model is responsible for binding the attributes to the view however it needs.
+
+If you would like the same base model used for all of your views you can set a package default. See [Configuration](#configuration) for more details.
+
+If a package default is set you can still override it by explicitly specifying a base model in a view.
 
 ## Layout Overloads
 
