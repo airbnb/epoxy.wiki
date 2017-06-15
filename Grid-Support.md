@@ -56,7 +56,7 @@ public class NumItemsInGridRow implements EpoxyModel.SpanSizeOverrideCallback {
 
 You could then use that helper class like so:
 ```java
-model.numItemsInGridRow(NumItemsInGridRow.forPhoneWithDefaultScaling(1);
+model.spanSizeOverride(NumItemsInGridRow.forPhoneWithDefaultScaling(1);
 ```
 
 This would automatically show one item on phone, two items on portrait tablets, and three on landscape tablets. (The total span count of the layout manager must be set to a multiple of 6)
