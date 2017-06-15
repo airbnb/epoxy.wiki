@@ -271,6 +271,24 @@ The generated model will then include this override
 Otherwise `shouldSaveViewState` will default to false.
 
 ## Grid Span Size
+By default, generated models will take up the full span count when used with a GridLayoutManager (see (Grid Support)[https://github.com/airbnb/epoxy/wiki/Grid-Support] for more details). If you would like them to instead take up a single span you can set the `fullSpan` parameter to false in the `ModelView` annotation.
+
+```java
+@ModelView(defaultLayout = R.layout.my_layout, fullSpan = false)
+public class MyView extends View {
+   ...
+}
+```
+
+If you would like more fine grain control over the model's span size you can set a `SpanSizeOverrideCallback` on the model when you use it in your EpoxyController.
+```java
+model.spanSizeOverride(new SpanSizeOverrideCallback() {
+      @Override
+      public int getSpanSize(int totalSpanCount, int position, int itemCount) {
+        return totalSpanCount / 2;
+      }
+    });
+``
 
 ## Base Models
 
