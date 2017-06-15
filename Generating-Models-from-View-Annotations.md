@@ -251,6 +251,14 @@ public void clear(){
 Both ways are equivalent, but the `NullOnRecycle` option is a nice shortcut for nullable props that you would like cleared. This can be helpful for objects like listeners or images.
 
 ## Saved State
+If your generated model should save view state ([defined here](https://github.com/airbnb/epoxy/wiki/Saving-View-State)) then you can add set the `saveViewState` parameter to true in the `ModelView` annotation.
+
+```java
+@ModelView(defaultLayout = R.layout.my_layout, saveViewState = true)
+public class MyView extends View {
+   ...
+}
+```
 
 ## Grid Span Size
 
