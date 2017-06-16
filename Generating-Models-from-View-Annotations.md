@@ -417,4 +417,4 @@ And with layout overloads enabled the `MyViewModel_` would have these methods ge
 
 This uses the same `R.layout.my_view` layout by default, but we can now optionally call `myViewModel.withBlueLayout()` to create a new view from the `R.layout.my_view_blue` to apply the blue styling.
 
-Note that since Epoxy uses the layout file as the item id, views created from different layout files won't be recycled together.
+Note that since Epoxy uses the layout file as the item view type, views created from different layout files won't be recycled together.
