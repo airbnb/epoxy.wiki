@@ -318,6 +318,59 @@ If you would like the same base model used for all of your views you can set a p
 
 If a package default is set you can still override it by explicitly specifying a base model in a view.
 
-## Layout Overloads
-
 ## Configuration
+
+The `PackageModelViewConfig` package annotation allows defining package wide configuration settings. These settings also apply to nested package, unless a nested package defines its own `PackageModelViewConfig` settings.
+
+To use this annotation, add a `package-info.java` file to the package containing your views, and annotated it with `PackageModelViewConfig`.
+
+For example:
+```java
+@PackageModelViewConfig(rClass = R.class)
+package com.example.app;
+
+import com.airbnb.epoxy.PackageModelViewConfig;
+import com.example.app.R;
+```
+
+The only required parameter to the annotation is `rClass`, which defines the R class for the module.
+
+### Default Base Model
+You can specify a default [base model](#Base-Models) to use for every view in the package with the optional `defaultBaseModelClass` parameter.
+
+### Default Layout Names
+
+The `defaultLayoutPattern` parameter defines a layout naming scheme to expect for each view, so that the view's `@ModelView` annotation can omit the `defaultLayout` parameter.
+
+`defaultLayoutPattern` accepts any string, and should include the `%s` marker somewhere in that string. `%s` represents the name of the view in snake case. 
+
+For example:
+```java
+@PackageModelViewConfig(rClass = R.class, defaultLayoutPattern = "view_holder_%s")
+package com.example.app;
+```
+
+combined with the view
+```java
+@ModelView
+public class MyView extends FrameLayout {
+   ...
+}
+```
+
+would generate a model that uses a layout called `R.layout.view_holder_my_view`.
+
+This is equivalent to manually defining the layout with
+```java
+@ModelView(defaultLayout = R.layout.my_view)
+public class MyView extends FrameLayout {
+   ...
+}
+```
+
+The package setting to provide a layout pattern helps omit code from each view and also helps to standardize naming conventions and expectations in your package.
+
+**Note** You still have to manually create the layout file to declare the view's styling and layout params. This setting just saves you a step in linking the view with its appropriate layout.
+
+
+### Layout Overloads
