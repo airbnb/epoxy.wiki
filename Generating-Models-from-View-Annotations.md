@@ -344,7 +344,7 @@ You can specify a default [base model](#Base-Models) to use for every view in th
 
 The `defaultLayoutPattern` parameter defines a layout naming scheme to expect for each view, so that the view's `@ModelView` annotation can omit the `defaultLayout` parameter.
 
-`defaultLayoutPattern` accepts any string, and should include the `%s` marker somewhere in that string. `%s` represents the name of the view in snake case. 
+`defaultLayoutPattern` accepts any string containing `%s`. `%s` represents the name of a given view in snake case. 
 
 For example:
 ```java
@@ -376,3 +376,5 @@ The package setting to provide a layout pattern helps omit code from each view a
 
 
 #### Layout Overloads
+
+
