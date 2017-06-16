@@ -377,4 +377,44 @@ The package setting to provide a layout pattern helps omit code from each view a
 
 #### Layout Overloads
 
+Set `useLayoutOverloads` to true to have Epoxy generate model methods for changing which layout file is used for the view. These are called "layout overloads".
 
+If this is enabled, Epoxy looks for layout files whose name begins with the default layout name for a view. For example
+
+```java
+@ModelView(defaultLayout = R.layout.my_view)
+public class MyView extends FrameLayout {
+   ...
+}
+```
+
+would have a default layout of `R.layout.my_view`, and any other layout files that begin with `my_view_` would be considered overloads for the model generated for `MyView`.
+
+This is particularly useful for applying different styles to the view via the model.
+
+So for this example, we  might create the layout file `R.layout.my_view_blue` like this:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<com.example.MyView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/blue />
+```
+
+And with layout overloads enabled the `MyViewModel_` would have these methods generated:
+```java
+  @Override
+  @LayoutRes
+  protected int getDefaultLayout() {
+    return R.layout.my_view;
+  }
+
+  public MyViewModel_ withBlueLayout() {
+    layout(R.layout.my_view_blue);
+    return this;
+  }
+```
+
+This uses the same `R.layout.my_view` layout by default, but we can now optionally call `myViewModel.withBlueLayout()` to create a new view from the `R.layout.my_view_blue` to apply the blue styling.
+
+Note that since Epoxy uses the layout file as the item id, views created from different layout files won't be recycled together.
