@@ -1,4 +1,3 @@
-## Overview
 Epoxy helps you build complex RecyclerView adapters. Every item type is represented by an `EpoxyModel`, which controls the data and view binding for each item on screen. An `EpoxyController` implementation declares what models to add to the RecyclerView. Epoxy adds the glue for binding your models, computing diffs to find changes, saving view state, and other RecyclerView lifecycle tasks. Annotation processing is used to generate helper code
 to remove most of the boilerplate around the process.
 
