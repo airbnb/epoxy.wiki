@@ -1,5 +1,3 @@
-## Basic Usage
-
 There are two main components of Epoxy:
 
 1. The `EpoxyModel`s that describe how your views should be displayed in the RecyclerView.
