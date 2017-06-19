@@ -3,4 +3,4 @@ to remove most of the boilerplate around the process.
 
 To get started, first check out [Basic Usage](https://github.com/airbnb/epoxy/wiki/Basic-Usage) to learn how to create your first models and controller. That will be enough to get you started with your first screens.
 
-Also feel free to check out the [sample app]([Basic Usage](https://github.com/airbnb/epoxy/wiki/Sample-App)  to see code samples and best practices.
+Also feel free to check out the [sample app](https://github.com/airbnb/epoxy/wiki/Sample-App) to see code samples and best practices.
