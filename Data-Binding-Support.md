@@ -5,7 +5,7 @@ Epoxy supports Android data binding layouts via the `DataBindingEpoxyModel` clas
 To enable data binding support, add the epoxy databinding module as a dependency:
 ```
 dependencies {
-  compile 'com.airbnb.android:epoxy-databinding:2.1.0' // (or latest Epoxy version)
+  compile 'com.airbnb.android:epoxy-databinding:2.2.0' // (or latest Epoxy version)
 }
 ```
 

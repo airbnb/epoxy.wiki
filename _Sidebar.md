@@ -1,11 +1,24 @@
-* [Home](https://github.com/airbnb/epoxy/wiki)
+#### Basics
+* [Overview](https://github.com/airbnb/epoxy/wiki)
+* [Basic Usage](https://github.com/airbnb/epoxy/wiki/Basic-Usage)
+* [Sample App](https://github.com/airbnb/epoxy/wiki/Sample-App)
+
+
+#### In Depth
+
 * [Epoxy Models](https://github.com/airbnb/epoxy/wiki/Epoxy-Models)
+    * [Generating models from View annotations](https://github.com/airbnb/epoxy/wiki/Generating-Models-from-View-Annotations)
+    * [Generating models from databinding layouts](https://github.com/airbnb/epoxy/wiki/Data-Binding-Support)
+    * [Generating models from Litho Components](https://github.com/airbnb/epoxy/wiki/Litho-Support)
 * [Epoxy Controller](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller)
 * [Epoxy Adapter](https://github.com/airbnb/epoxy/wiki/Epoxy-Adapter)
 * [Diffing](https://github.com/airbnb/epoxy/wiki/Diffing)
-* [Avoiding Memory Leaks](https://github.com/airbnb/epoxy/wiki/Avoiding-Memory-Leaks)
 * [Saving View State](https://github.com/airbnb/epoxy/wiki/Saving-View-State)
 * [Grid Support](https://github.com/airbnb/epoxy/wiki/Grid-Support)
-* [Litho Support](https://github.com/airbnb/epoxy/wiki/Litho-Support)
-* [Data Binding Support](https://github.com/airbnb/epoxy/wiki/Data-Binding-Support)
 * [Configuration](https://github.com/airbnb/epoxy/wiki/Configuration)
+* [Avoiding Memory Leaks](https://github.com/airbnb/epoxy/wiki/Avoiding-Memory-Leaks)
+
+#### Kotlin Support
+
+* [In Models](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#using-kotlin)
+* [In Controllers](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin)

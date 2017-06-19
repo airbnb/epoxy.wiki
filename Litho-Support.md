@@ -5,7 +5,7 @@ Epoxy provides basic and experimental support for working with [Facebook's Litho
 To enable Litho support, include the Epoxy Litho module:
 ```
 dependencies {
-  compile 'com.airbnb.android:epoxy-litho:2.1.0' // (or latest Epoxy version)
+  compile 'com.airbnb.android:epoxy-litho:2.2.0' // (or latest Epoxy version)
 }
 ```
 
