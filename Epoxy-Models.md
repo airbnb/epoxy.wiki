@@ -73,7 +73,6 @@ For models that represent static content (such as a header or loader) you can us
 A model's state is determined by its `equals` and `hashCode` implementations. This state is used to determine when a model has changed so Epoxy can rebind the model and update the view. Each model should correctly implement `equals` and `hashCode` so changes in its data can be detected. To avoid implementing these manually you can use [generated models](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#annotations). 
 
 ## Binding Models
-
 Epoxy uses the layout resource id provided by `EpoxyModel#getLayout()` to create a view for that model. When `RecyclerView.Adapter#onBindViewHolder(ViewHolder holder, int position)` is called, Epoxy looks up the model at the given position and calls `EpoxyModel#bind(View)` with the inflated view. You may override this bind call in your model to update the view with whatever data you have set in your model.
 
 Note, if you are [using view holders](#view-holders) then this process is slightly different. Instead, the adapter will pass the inflated view to your view holder and the view holder will be bound to the model.
@@ -84,7 +83,13 @@ Since RecyclerView reuses views when possible, a view may be bound multiple time
 
 Generated models have an `onBind` method added to them, which you can use when building your models to register a callback for when the model is bound to a view. Similarly, `onUnbind` can be used for an unbind callback.
 
-### Payloads
+### Change Payloads
+RecyclerView uses payloads to describe partial updates to a ViewHolder, so if the view is already on screen it can efficiently update itself if only part of it changed.
+
+If you are using automatically generated models from `@ViewModel` annotations on views, or from databinding, then payloads are automatically handled for you (but only if you use them with EpoxyController). Any time a property on a model changes Epoxy will generate a payload for it and update only that prop on the view.
+
+If you have manually created models you can parse payloads manually. The process differs for controllers and adapters.
+
 **Epoxy Controller**
 If the model is used in an EpoxyController, the diffing algorithm will automatically include a payload when a model changes. This payload will be handled by Epoxy and passed to the new model in the `EpoxyModel#bind(T view, EpoxyModel<?> previouslyBoundModel)` method. This allows a model to see the state of the previously bound model so it knows exactly what data changed and can update the view more efficiently.
 
