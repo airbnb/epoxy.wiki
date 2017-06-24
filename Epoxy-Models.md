@@ -2,13 +2,13 @@
 * [Model IDs](#model-ids)
 * [Model State](#model-state)
 * [Binding Models](#binding-models)
+* [Change Payloads](#payloads)
 * [Specifying Layouts](#specifying-layouts)
 * [Generating Models via Annotations](#annotations)
 * [Using Kotlin](#using-kotlin)
 * [Using View Holders](#view-holders)
 * [Programmatic Views](#programmatic-views)
 * [Click Listeners](#click-listeners)
-* [Change Payloads](#change-payloads)
 * [Grouping Models](#grouping-models)
 
 ## Overview
