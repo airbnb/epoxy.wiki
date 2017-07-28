@@ -86,7 +86,7 @@ Generated models have an `onBind` method added to them, which you can use when b
 ### Change Payloads
 RecyclerView uses payloads to describe partial updates to a ViewHolder, so if the view is already on screen it can efficiently update itself if only part of it changed.
 
-If you are using automatically generated models from `@ViewModel` annotations on views, or from databinding, then payloads are automatically handled for you (but only if you use them with EpoxyController). Any time a property on a model changes Epoxy will generate a payload for it and update only that prop on the view.
+If you are using automatically generated models from `@ModelView` annotations on views, or from databinding, then payloads are automatically handled for you (but only if you use them with EpoxyController). Any time a property on a model changes Epoxy will generate a payload for it and update only that prop on the view.
 
 If you have manually created models you can parse payloads manually. The process differs for controllers and adapters.
 
