@@ -24,6 +24,9 @@ EpoxyTouchHelper.initDragging(epoxyController)
 
 ### Swiping
 
+Initialize swiping like this:
+
+```
 EpoxyTouchHelper.initSwiping(recyclerView)
         .leftAndRight()
         .withTarget(MyModel.class)
@@ -36,3 +39,4 @@ EpoxyTouchHelper.initSwiping(recyclerView)
             updateController();
           }
         });
+```
