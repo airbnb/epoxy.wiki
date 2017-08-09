@@ -1,5 +1,9 @@
 _(Since 2.3.0)_
 
+<p align="center">
+<img alt="Sample touch support gif" src="https://github.com/airbnb/epoxy/raw/master/epoxy-sample/sample_touch.gif.gif" width="200" height="354" />
+</p>
+
 Epoxy helps you easily integrate RecyclerView's ItemTouchHelper with your Epoxy controllers and models. There is support for both dragging and swiping views.
 
 The easiest way to set up touch support is with `EpoxyTouchHelper`.
