@@ -1,4 +1,5 @@
 _(Since 2.3.0)_
+
 Epoxy helps you easily integrate RecyclerView's ItemTouchHelper with your Epoxy controllers and models. There is support for both dragging and swiping views.
 
 The sample app demonstrates what is possible:
