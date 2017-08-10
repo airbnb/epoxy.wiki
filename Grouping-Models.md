@@ -2,7 +2,7 @@
 
 This is NOT a replacement for creating a custom view. Models in a group should be independent and not rely on each other's state.
 
-### Basic Usage
+### Usage
 The model group is defined by two things:
 1. A list of models to use in the group.
 2. A layout resource that defines the ViewGroup to add the models to, and how to arrange the models.
