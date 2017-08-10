@@ -16,6 +16,7 @@
 * [Saving View State](https://github.com/airbnb/epoxy/wiki/Saving-View-State)
 * [Grid Support](https://github.com/airbnb/epoxy/wiki/Grid-Support)
 * [Swipe and Drag Support](https://github.com/airbnb/epoxy/wiki/Touch-Support)
+* [Grouping Models](https://github.com/airbnb/epoxy/wiki/Grouping-Models)
 * [Configuration](https://github.com/airbnb/epoxy/wiki/Configuration)
 * [Avoiding Memory Leaks](https://github.com/airbnb/epoxy/wiki/Avoiding-Memory-Leaks)
 
