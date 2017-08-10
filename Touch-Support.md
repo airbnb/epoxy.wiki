@@ -17,12 +17,15 @@ EpoxyTouchHelper.initDragging(epoxyController)
         .withRecyclerView(recyclerView)
         .forVerticalList()
         .withTarget(MyModel.class)
-        .andCallbacks(new DragCallback<CarouselModelGroup>() {
+        .andCallbacks(new DragCallback<MyModel>() {
 
           @Override
           public void onModelMoved(int fromPosition, int toPosition,
               MyModel modelBeingMoved, View itemView) {
+              // You MUST use this callback to update your data to reflect the move
 
+              // Epoxy will automatically update the models in the controller and notify
+              // the RecyclerView of the move
           }
 });
 ```
@@ -35,13 +38,13 @@ Initialize swiping like this:
 EpoxyTouchHelper.initSwiping(recyclerView)
         .leftAndRight()
         .withTarget(MyModel.class)
-        .andCallbacks(new SwipeCallbacks<CarouselModelGroup>() {
+        .andCallbacks(new SwipeCallbacks<MyModel>() {
 
           @Override
           public void onSwipeCompleted(MyModel model, View itemView, int position,
               int direction) {
-            carousels.remove(model.data);
-            updateController();
+            // Use must use this callback to update data to remove the item at the given position
+            // You must also request a model build on the EpoxyController once the data is updated
           }
         });
 ```
