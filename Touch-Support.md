@@ -7,26 +7,44 @@ The sample app demonstrates a bit of what is possible:
 <img alt="Sample touch support gif" src="https://github.com/airbnb/epoxy/raw/master/epoxy-sample/sample_touch.gif" width="200" height="354" />
 </p>
 
-The easiest way to do this is through the `EpoxyTouchHelper` class.
+The easiest way to do this is through the `EpoxyTouchHelper` class. Also check out the code of the [sample app](https://github.com/airbnb/epoxy/wiki/Sample-App) for more examples.
 
 ### Dragging
-
-Initialize dragging with an EpoxyController like this:
+You can easily enable long press to drag and rearrange views like this:
 ```
-EpoxyTouchHelper.initDragging(epoxyController)
-        .withRecyclerView(recyclerView)
-        .forVerticalList()
-        .withTarget(MyModel.class)
+EpoxyTouchHelper.initDragging(epoxyController) // an EpoxyController must be used
+        .withRecyclerView(recyclerView) // The recyclerview the controller is used with
+        .forVerticalList() // Specify the directions that you want to drag in
+        .withTarget(MyModel.class) // Specify the type of model or models that should be draggable
         .andCallbacks(new DragCallback<MyModel>() {
 
           @Override
           public void onModelMoved(int fromPosition, int toPosition,
               MyModel modelBeingMoved, View itemView) {
-              // You MUST use this callback to update your data to reflect the move
-
+              // Called when a view has been dragged to a new position.
               // Epoxy will automatically update the models in the controller and notify
               // the RecyclerView of the move
+
+              // You MUST use this callback to update your data to reflect the move
           }
+        
+        // You may optionally implement the below methods as hooks into the drag lifecycle.
+        // This allows you to style or animate the view as it is dragged.
+    
+        @Override
+        public void onDragStarted(T model, View itemView, int adapterPosition) {
+    
+        }
+    
+        @Override
+        public void onDragReleased(T model, View itemView) {
+    
+        }
+    
+        @Override
+        public void clearView(T model, View itemView) {
+    
+        }
 });
 ```
 
@@ -36,8 +54,8 @@ Initialize swiping like this:
 
 ```
 EpoxyTouchHelper.initSwiping(recyclerView)
-        .leftAndRight()
-        .withTarget(MyModel.class)
+        .leftAndRight() // Which directions to allow
+        .withTarget(MyModel.class) // Specify the type of model or models that should be swipable
         .andCallbacks(new SwipeCallbacks<MyModel>() {
 
           @Override
@@ -47,4 +65,29 @@ EpoxyTouchHelper.initSwiping(recyclerView)
             // You must also request a model build on the EpoxyController once the data is updated
           }
         });
+
+        // You may optionally implement the below methods as hooks into the swipe lifecycle.
+        // This allows you to style or animate the view as it is swiped.
+
+        @Override
+        public void onSwipeStarted(T model, View itemView, int adapterPosition) {
+    
+        }
+    
+        @Override
+        public void onSwipeProgressChanged(T model, View itemView, float swipeProgress) {
+    
+        }
+    
+        @Override
+        public void onSwipeReleased(T model, View itemView) {
+    
+        }
+    
+        @Override
+        public void clearView(T model, View itemView) {
+    
+        }
 ```
+
+## Further Configuration
