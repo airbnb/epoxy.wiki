@@ -64,6 +64,14 @@ public void setTitle(CharSequence text) {
 }
 ```
 
+or alternatively the following can be used for convenience (it is interpreted the same way)
+```java
+@TextProp
+public void setTitle(CharSequence text) {
+
+}
+```
+
 If this is used the parameter type _must_ be `CharSequence`.
 
 The generated model will have the following convenience methods for getting and setting the text:
@@ -250,6 +258,29 @@ public void clear(){
 
 Both ways are equivalent, but the `NullOnRecycle` option is a nice shortcut for nullable props that you would like cleared. This can be helpful for objects like listeners or images.
 
+### Callback Props
+If you are setting a listener or callback on the view you can use the `@CallbackProp` annotation instead of `@ModelProp` to automatically apply the `NullOnRecycle` and `DoNotHash` options, which are generally used with listeners.
+
+This lets us write
+```
+@CallbackProp
+public void setListener(@Nullable OnClickListener clickListener) {
+
+}
+```
+
+instead of the longer
+```
+@ModelProp(options = {Option.NullOnRecycle, Option.DoNotHash})
+public void setListener(@Nullable OnClickListener clickListener) {
+
+}
+```
+
+This also helps enforce that all listeners are cleared when the view is recycled so there are no leaks.
+
+This can only be used on params marked nullable.
+
 ## Saved State
 If your generated model should save view state ([explained here](https://github.com/airbnb/epoxy/wiki/Saving-View-State)) then you can set the `saveViewState` parameter to true in the `ModelView` annotation.
 
@@ -373,7 +404,6 @@ public class MyView extends FrameLayout {
 The package setting to provide a layout pattern helps omit code from each view and also helps to standardize naming conventions and expectations in your package.
 
 **Note** You still have to manually create the layout file to declare the view's styling and layout params. This setting just saves you a step in linking the view with its appropriate layout.
-
 
 #### Layout Overloads
 
