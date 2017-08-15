@@ -19,7 +19,7 @@ EpoxyTouchHelper.initDragging(epoxyController) // an EpoxyController must be use
         .withRecyclerView(recyclerView) // The recyclerview the controller is used with
         .forVerticalList() // Specify the directions that you want to drag in
         .withTarget(MyModel.class) // Specify the type of model or models that should be draggable
-        .andCallbacks(new DragCallback<MyModel>() {
+        .andCallbacks(new DragCallbacks<MyModel>() {
 
           @Override
           public void onModelMoved(int fromPosition, int toPosition,
@@ -35,19 +35,25 @@ EpoxyTouchHelper.initDragging(epoxyController) // an EpoxyController must be use
         // This allows you to style or animate the view as it is dragged.
     
         @Override
-        public void onDragStarted(T model, View itemView, int adapterPosition) {
+        public void onDragStarted(MyModel model, View itemView, int adapterPosition) {
     
         }
     
         @Override
-        public void onDragReleased(T model, View itemView) {
+        public void onDragReleased(MyModel model, View itemView) {
     
         }
     
         @Override
-        public void clearView(T model, View itemView) {
+        public void clearView(MyModel model, View itemView) {
     
         }
+
+       @Override
+       public boolean isDragEnabledForModel(MyModel model) {
+          // Override this to toggle disabling dragging for a model
+          return true;
+       }
 });
 ```
 
@@ -73,24 +79,36 @@ EpoxyTouchHelper.initSwiping(recyclerView)
         // This allows you to style or animate the view as it is swiped.
 
         @Override
-        public void onSwipeStarted(T model, View itemView, int adapterPosition) {
+        public void onSwipeStarted(MyModel model, View itemView, int adapterPosition) {
     
         }
     
         @Override
-        public void onSwipeProgressChanged(T model, View itemView, float swipeProgress) {
+        public void onSwipeProgressChanged(MyModel model, View itemView, float swipeProgress) {
     
         }
     
         @Override
-        public void onSwipeReleased(T model, View itemView) {
+        public void onSwipeReleased(MyModel model, View itemView) {
     
         }
     
         @Override
-        public void clearView(T model, View itemView) {
+        public void clearView(MyModel model, View itemView) {
     
         }
+
+       @Override
+       public boolean isSwipeEnabledForModel(MyModel model) {
+          // Override this to toggle disabling swipe for a model
+          return true;
+       }
 ```
 
 ## Further Configuration
+
+`EpoxyTouchHelper` makes it very simple to set up dragging and swiping, and also provides a fair amount of flexibility in configuring them. However, if you want more control over the configuration you may implement `EpoxyModelTouchCallback` directly and create your own `ItemTouchHelper` instance.
+
+The `EpoxyModelTouchCallback` provides a number of wrapper methods to make working with Epoxy models simpler, while still providing direct access to the underlying RecyclerView touch callbacks.
+
+If you want even _more_ control, you could implement `EpoxyTouchHelperCallback`, which is just a small wrapper over `ItemTouchHelper.Callback` to convert all viewholder parameters to Epoxy view holders.
