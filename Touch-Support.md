@@ -7,7 +7,10 @@ The sample app demonstrates a bit of what is possible:
 <img alt="Sample touch support gif" src="https://github.com/airbnb/epoxy/raw/master/epoxy-sample/sample_touch.gif" width="200" height="354" />
 </p>
 
-The easiest way to do this is through the `EpoxyTouchHelper` class. Also check out the code of the [sample app](https://github.com/airbnb/epoxy/wiki/Sample-App) for more examples.
+Check out the code of the [sample app](https://github.com/airbnb/epoxy/wiki/Sample-App) for implementation details.
+
+## Basic Usage
+The easiest way to set up touch support is through the `EpoxyTouchHelper` class. 
 
 ### Dragging
 You can easily enable long press to drag and rearrange views like this:
