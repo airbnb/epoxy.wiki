@@ -2,7 +2,7 @@ Epoxy helps you build complex RecyclerView adapters. Every item type is represen
 
 An `EpoxyController` implementation declares what models to add to a RecyclerView. Create models with your backing data and add them in the order you want them displayed
 
-Epoxy adds the glue for binding your models, computing diffs to find changes, saving view state, and other RecyclerView lifecycle tasks. Annotation processing is used to generate helper code
+Epoxy adds the glue for binding your models to views, computing diffs to determine changes, saving view state, and other RecyclerView lifecycle tasks. Annotation processing is used to generate helper code
 to remove most of the boilerplate around the process.
 
 To get started, first check out [Basic Usage](https://github.com/airbnb/epoxy/wiki/Basic-Usage) to learn how to create your first models and controller. That will be enough to get you started with your first screens.
