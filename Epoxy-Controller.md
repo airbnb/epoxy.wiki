@@ -2,7 +2,7 @@
 * [Usage](#usage)
 * [Validations](#validations)
 * [AutoModels](#automodels)
-* [Usage With Kotlin](#usage-with-kotlin
+* [Usage With Kotlin](#usage-with-kotlin)
 * [Typed Controllers](#typed-controllers)
 * [Debug Logs](#debug-logs)
 * [Filtering Duplicates](#filtering-duplicates)
