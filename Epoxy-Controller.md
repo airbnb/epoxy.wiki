@@ -223,9 +223,11 @@ override fun buildModels() {
 }
 ```
 
-To use, make sure you have applied the kapt plugin (`apply plugin: 'kotlin-kapt'`) in your `build.gradle` file. Epoxy will then generate a Kotlin file named `EpoxyModelKotlinExtensions.kt` in each package that contains generated EpoxyModels. This file will contain an extension function for the EpoxyController class for each generated model in that package. These functions can be used in your controller's `buildModels` method. Each function takes a lambda with the model as a receiver, creates a new instance of the model, calls the lambda to allow you to initialize the model, and then adds the model to the controller for you.
+To use, make sure you have applied the kapt plugin (`apply plugin: 'kotlin-kapt'`) in your `build.gradle` file. Epoxy will then generate a Kotlin file named `EpoxyModelKotlinExtensions.kt` in each package that contains generated EpoxyModels. This file will contain an extension function on the EpoxyController class for each generated model in that package. The function name is the name of the model with any `Epoxy` or `Model` suffix removed.
 
-You _must_ manually specify an id
+These functions can only be used in your controller's `buildModels` method. Each function takes a lambda with the model as a receiver, creates a new instance of the model, calls the lambda to allow you to initialize the model, and then adds the model to the controller for you.
+
+You _must_ manually specify an id for each model built this way.
 
 ## Typed Controllers
 A normal EpoxyController does not dictate where the data used to build its models comes from. This makes it flexible, but can also require extra overhead in passing and storing data, or encourage bad architectural patterns.
