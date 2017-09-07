@@ -262,7 +262,7 @@ Both ways are equivalent, but the `NullOnRecycle` option is a nice shortcut for 
 If you are setting a listener or callback on the view you can use the `@CallbackProp` annotation instead of `@ModelProp` to automatically apply the `NullOnRecycle` and `DoNotHash` options, which are generally used with listeners.
 
 This lets us write
-```
+```java
 @CallbackProp
 public void setListener(@Nullable OnClickListener clickListener) {
 
@@ -270,7 +270,7 @@ public void setListener(@Nullable OnClickListener clickListener) {
 ```
 
 instead of the longer
-```
+```java
 @ModelProp(options = {Option.NullOnRecycle, Option.DoNotHash})
 public void setListener(@Nullable OnClickListener clickListener) {
 
@@ -332,7 +332,7 @@ public class MyView extends FrameLayout {
 ```
 The base model must extend EpoxyModel, and could be something like this:
 
-```
+```java
 public abstract class CustomBaseModel<T extends View> extends EpoxyModel<T> {
    @EpoxyAttribute protected boolean baseModelBoolean;
 
