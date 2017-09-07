@@ -2,6 +2,7 @@
 * [Usage](#usage)
 * [Validations](#validations)
 * [AutoModels](#automodels)
+* [Usage With Kotlin](#usage-with-kotlin
 * [Typed Controllers](#typed-controllers)
 * [Debug Logs](#debug-logs)
 * [Filtering Duplicates](#filtering-duplicates)
@@ -206,17 +207,25 @@ protected void buildModels(){
 ```
 This does basically the same thing as @AutoModel, but in general we prefer to use auto models so we don't have to worry about id collisions or worry about assigning unique ids. In simple controllers that are not nested you may still like to use this approach.
 
-### Usage with Kotlin
-Since auto model fields are assigned dynamically at runtime they need to be declared as `AutoModel lateinit var header: HeaderModel_` in Kotlin.
+## Usage with Kotlin
+_(Since release 2.5.0)_
 
-Additionally, since the generated model types (eg HeaderModel_) don't yet exist during the controller's annotation processing, you must enable `correctErrorTypes` so the annotation processor can get partial information about the automodel field.
+If you are writing your EpoxyController classes in Kotlin Epoxy can generate extension functions for building your models. This replaces the AutoModel pattern.
 
-Use `apply plugin: 'kotlin-kapt'` in your build.gradle file, and set
-```
-kapt {
-    correctErrorTypes = true
+For a model named `HeaderViewModel` usage looks like this.
+
+```kotlin
+override fun buildModels() {
+  headerView {
+    id("header")
+    title("Hello World")
+  }
 }
 ```
+
+To use, make sure you have applied the kapt plugin (`apply plugin: 'kotlin-kapt'`) in your `build.gradle` file. Epoxy will then generate a Kotlin file named `EpoxyModelKotlinExtensions.kt` in each package that contains generated EpoxyModels. This file will contain an extension function for the EpoxyController class for each generated model in that package. These functions can be used in your controller's `buildModels` method. Each function takes a lambda with the model as a receiver, creates a new instance of the model, calls the lambda to allow you to initialize the model, and then adds the model to the controller for you.
+
+You _must_ manually specify an id
 
 ## Typed Controllers
 A normal EpoxyController does not dictate where the data used to build its models comes from. This makes it flexible, but can also require extra overhead in passing and storing data, or encourage bad architectural patterns.
