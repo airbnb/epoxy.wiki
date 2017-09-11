@@ -138,6 +138,9 @@ For example, `int` will default to 0 and `boolean` will default to false.
 
 It is not possible to make primitive props required.
 
+### For Strings
+If you are using the `@TextProp` annotation you can specify a `defaultRes` parameter and pass a string resource to use as the default string value.
+
 ### Custom Defaults
 If you would like the default value to be something specific you can use the `defaultValue` annotation parameter for both Object and primitive prop types.
 
