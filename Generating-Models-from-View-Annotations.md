@@ -52,6 +52,11 @@ If the models change while the view is on screen Epoxy will do an efficient part
 
 Setters must have exactly one parameter, should have a `void` return type, and cannot be static or private.
 
+### Dependent Properties
+Each setter can only take one parameter, and when binding a view Epoxy makes no guarantee for which order the setters are called in. This means that you _cannot_ rely on one prop being set before another.
+
+Instead, you may have your setters save their values to a field, and then use the `@AfterPropsSet` annotation on a method to have that method called after all props have been bound. You can then do your initialization in that method.
+
 If there is demand we may support setters with multiple parameters (open an issue if you are interested in this).
 
 ## String Resources
