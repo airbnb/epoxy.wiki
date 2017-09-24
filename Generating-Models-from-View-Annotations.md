@@ -13,7 +13,9 @@ public class MyView extends FrameLayout {
 The Size enum passed to the `autoLayout` parameter determines which values to use for layout width and height when the view is created at runtime and added to the RecyclerView.
 
 Alternatively, you can provide a custom layout like this:
-`@ModelView(defaultLayout = R.layout.my_view)`
+```java
+@ModelView(defaultLayout = R.layout.my_view)
+```
 
 If a layout file is provided like this Epoxy will inflate it at runtime to create the view. This allows you to provide custom styling. The layout should contain only one child, whose type is your custom view.
 
