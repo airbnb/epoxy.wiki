@@ -101,13 +101,13 @@ public class PhotoController extends Typed2EpoxyController<List<Photo>, Boolean>
   }
 ```
 
-#### Kotlin
-Usage with Kotlin is even simpler! An extension function is generated for each model so we can write this:
+#### Or with Kotlin
+An extension function is generated for each model so we can write this:
 ```kotlin
 class PhotoController : Typed2EpoxyController<List<Photo>, Boolean>() {
-
-    override buildModels(photos: List<Photo>, loadingMore: Boolean) {
-      headerModel {
+    
+    override fun buildModels(photos: List<Photo>, loadingMore: Boolean) {
+      header {
           id("header")
           title("My Photos")
           description("My album description!")
