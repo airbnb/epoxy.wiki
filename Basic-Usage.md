@@ -15,14 +15,19 @@ public class HeaderView extends LinearLayout {
 
   ... // Initialization omitted
 
-  @TextProp
+  @TextProp // Use this annotation for text.
   public void setTitle(CharSequence text) {
     titleView.setText(text);
   }
 
-  @TextProp
-  public void setDescription(CharSequence text) {
-    captionView.setText(text);
+  @CallbackProp // Use this annotation for click listeners or other callbacks.
+  public void clickListener(@Nullable OnClickListener listener) {
+    setOnClickListener(listener
+  }
+
+  @ModelProp // Use this annotation for any other property
+  public void setBackgroundUrl(String url) {
+    ...
   }
 }
 ```
