@@ -120,7 +120,7 @@ class PhotoController : Typed2EpoxyController<List<Photo>, Boolean>() {
             }
         }
 
-        if (loadingMore) loaderModel { id("loader") }
+        if (loadingMore) loader { id("loader") }
     }
 }
 ```
