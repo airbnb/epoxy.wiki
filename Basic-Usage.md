@@ -25,7 +25,7 @@ public class HeaderView extends LinearLayout {
     setOnClickListener(listener
   }
 
-  @ModelProp // Use this annotation for any other property
+  @ModelProp // Use this annotation for any other property type
   public void setBackgroundUrl(String url) {
     ...
   }
@@ -97,6 +97,30 @@ public class PhotoController extends Typed2EpoxyController<List<Photo>, Boolean>
 
       loaderModel
           .addIf(loadingMore, this);
+    }
+  }
+```
+
+#### Kotlin
+Usage with Kotlin is even simpler! An extension function is generated for each model so we can write this:
+```kotlin
+class PhotoController : Typed2EpoxyController<List<Photo>, Boolean>() {
+
+    override buildModels(photos: List<Photo>, loadingMore: Boolean) {
+      headerModel {
+          id("header")
+          title("My Photos")
+          description("My album description!")
+     }
+
+      photos.forEach {
+         photo {
+           .id(it.id())
+           .url(it.url())
+         }
+      }
+
+      if(loadingMore) loaderModel { id("loader") }
     }
   }
 ```
