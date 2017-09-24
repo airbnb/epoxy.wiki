@@ -105,24 +105,24 @@ public class PhotoController extends Typed2EpoxyController<List<Photo>, Boolean>
 An extension function is generated for each model so we can write this:
 ```kotlin
 class PhotoController : Typed2EpoxyController<List<Photo>, Boolean>() {
-    
+
     override fun buildModels(photos: List<Photo>, loadingMore: Boolean) {
-      header {
-          id("header")
-          title("My Photos")
-          description("My album description!")
-     }
+        header {
+            id("header")
+            title("My Photos")
+            description("My album description!")
+        }
 
-      photos.forEach {
-         photo {
-           .id(it.id())
-           .url(it.url())
-         }
-      }
+        photos.forEach {
+            photo {
+                id(it.id())
+                url(it.url())
+            }
+        }
 
-      if(loadingMore) loaderModel { id("loader") }
+        if (loadingMore) loaderModel { id("loader") }
     }
-  }
+}
 ```
 
 And that's it! The controller's declarative style makes it very easy to visualize what the RecyclerView will look like, even when many different view types or items are used. Epoxy handles everything else. If a view only partially changes, such as the description, only that new value is set on the view, so the system is very efficient
