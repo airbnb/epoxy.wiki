@@ -1,5 +1,3 @@
-_Available in 2.2.0 release_
-
 If you use custom views, an EpoxyModel can be completely generated for each view based on annotations in the view. This removes much of the boilerplate of creating a model manually, and helps make sure you have an accurate, optimized model setup.
 
 ## ModelView
@@ -415,6 +413,8 @@ The package setting to provide a layout pattern helps omit code from each view a
 
 #### Layout Overloads
 
+_Note: Kotlin classes require a workaround to use this. See below for more details_
+
 Set `useLayoutOverloads` to true to have Epoxy generate model methods for changing which layout file is used for the view. These are called "layout overloads".
 
 If this is enabled, Epoxy looks for layout files whose name begins with the default layout name for a view. For example
@@ -456,3 +456,25 @@ And with layout overloads enabled the `MyViewModel_` would have these methods ge
 This uses the same `R.layout.my_view` layout by default, but we can now optionally call `myViewModel.withBlueLayout()` to create a new view from the `R.layout.my_view_blue` to apply the blue styling.
 
 Note that since Epoxy uses the layout file as the item view type, views created from different layout files won't be recycled together.
+
+##### Layout overloads with Kotlin
+
+Views written in Kotlin cannot use layout overloads if the layout is provided in the model view annotation like `@ModelView(defaultLayout = R.layout.my_view)`. The layout name is unfortunately not preserved in the annotation processor so Epoxy cannot access it.
+
+However, you can still use layout overloads if you use [default layout names](https://github.com/airbnb/epoxy/wiki/Generating-Models-from-View-Annotations#default-layout-names).
+
+Set up your package info config annotation to enable layout overloads and specify your R class
+```java
+@PackageModelViewConfig(rClass = R.class, useLayoutOverloads = true)
+package com.example.app;
+```
+
+then create your view classes without a layout
+```java
+@ModelView
+public class MyView extends FrameLayout {
+   ...
+}
+```
+
+Epoxy will automatically look for a layout named `R.layout.my_view`. Any other layout files starting with `my_view` would be included in the generated model as layout overloads.
