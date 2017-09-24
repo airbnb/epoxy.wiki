@@ -19,7 +19,7 @@
 * [Grouping Models](https://github.com/airbnb/epoxy/wiki/Grouping-Models)
 * [Configuration](https://github.com/airbnb/epoxy/wiki/Configuration)
 * [Avoiding Memory Leaks](https://github.com/airbnb/epoxy/wiki/Avoiding-Memory-Leaks)
-* [All Annotations](https://github.com/airbnb/epoxy/tree/master/epoxy-annotations/src/main/java/com/airbnb/epoxy)
+* [Annotation List](https://github.com/airbnb/epoxy/tree/master/epoxy-annotations/src/main/java/com/airbnb/epoxy)
 
 #### Kotlin Support
 
