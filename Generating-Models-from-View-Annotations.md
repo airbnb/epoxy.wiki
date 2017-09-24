@@ -4,25 +4,30 @@ If you use custom views, an EpoxyModel can be completely generated for each view
 To start, first annotate your custom view with `@ModelView`:
 
 ```java
-@ModelView(defaultLayout = R.layout.my_view)
+@ModelView(autoLayout = Size.MATCH_WIDTH_WRAP_HEIGHT)
 public class MyView extends FrameLayout {
    ...
 }
 ```
 
-The provided layout file (`R.layout.my_view` in this case) is the layout that will be inflated when Epoxy creates your view for use in the RecyclerView. It should contain only one child, whose type is your custom view.
+The Size enum passed to the `autoLayout` parameter determines which values to use for layout width and height when the view is created at runtime and added to the RecyclerView.
+
+Alternatively, you can provide a custom layout like this:
+`@ModelView(defaultLayout = R.layout.my_view)`
+
+If a layout file is provided like this Epoxy will inflate it at runtime to create the view. This allows you to provide custom styling. The layout should contain only one child, whose type is your custom view.
 
 In this case our layout might look like this:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <com.example.MyView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"/>
+    android:layout_height="wrap_content"
+    android:background="#ff0000 />
 ```
 
-If you have any styling to apply to the view you can do it in this layout.
-
-Once, this annotation is added to the view and the code is compiled, a `MyViewModel_` class will be generated in the same package. The name of this class is always the name of the view suffixed with `Model_` to represent that it is generated.
+##### The generated model
+Once this annotation is added to the view and the project is built, a `MyViewModel_` class will be generated in the same package. The name of this class is always the name of the view suffixed with `Model_` to represent that it is generated.
 
 This generated model can then be used in your EpoxyControllers.
 
