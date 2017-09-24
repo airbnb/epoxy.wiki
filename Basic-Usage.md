@@ -10,30 +10,21 @@ There are a few ways to create models, depending on whether you prefer to use cu
 You can easily generate an EpoxyModel from your custom views by using the `@ModelView` annotation on the class. Then, add a `ModelProp` annotation on each setter method to mark it as a property for the model.
 
 ```java
-@ModelView(defaultLayout = R.layout.view_holder_header)
+@ModelView(autoLayout = Size.MATCH_WIDTH_WRAP_HEIGHT)
 public class HeaderView extends LinearLayout {
 
   ... // Initialization omitted
 
-  @ModelProp(options = Option.GenerateStringOverloads)
+  @TextProp
   public void setTitle(CharSequence text) {
     titleView.setText(text);
   }
 
-  @ModelProp(options = Option.GenerateStringOverloads)
+  @TextProp
   public void setDescription(CharSequence text) {
     captionView.setText(text);
   }
 }
-```
-
-The layout file (`R.layout.view_holder_header` in this case) simply describes the layout params and styling for how the view should be inflated.
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<com.airbnb.epoxy.sample.views.HeaderView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:minHeight="120dp" />
 ```
 
 #### From DataBinding
