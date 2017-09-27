@@ -24,7 +24,8 @@ Normally nested RecyclerViews are a bit tricky to set up correctly, as you need 
 
 A `CarouselModel_` class is generated from the `Carousel` view that you can use in the EpoxyController of your parent, vertical RecyclerView.
 ```java
-void buildModels() {
+// From the EpoxyController of the vertical RecyclerView
+void buildModels() { 
    ...
 
    List<PhotoViewModel_> photoModels = new ArrayList();
@@ -61,11 +62,11 @@ Another pattern is setting a different view count depending on whether the devic
 
 Additionally, if a LinearLayoutManager is used this value will be forwarded to `LinearLayoutManager#setInitialPrefetchItemCount` as a performance optimization.
 
-If you want to change the prefetch count without changing the view size you can simply use setInitialPrefetchItemCount(int)
+If you want to change the prefetch count without changing the view size you can simply use `setInitialPrefetchItemCount(int)`
 
 ### Kotlin Extensions
 With Kotlin extension functions we can further simplify the model building above to just
-```java
+```kotlin
 fun buildModels() {
    ...
 
@@ -83,7 +84,7 @@ fun buildModels() {
 ```
 
 This uses the functions
-```
+```kotlin
 /** For use in the buildModels method of EpoxyController. A shortcut for creating a Carousel model, initializing it, and adding it to the controller.
  *
  */
@@ -106,7 +107,7 @@ inline fun <T> CarouselModelBuilder.withModelsFrom(
 }
 ```
 
-Epoxy does not yet package Kotlin extensions, but you can add this to your own project if needed.
+Epoxy does not yet package Kotlin extensions, but you can add this to your own project if desired.
 
 ### Snap Helper and Other Customizations
 If you would like to add new behavior to the Carousel you can simply subclass it. For example:
