@@ -3,17 +3,17 @@ _Since 2.6.0. This is in Beta, please leave feedback by opening an issue!_
 Epoxy provides the `EpoxyRecyclerView` class to enable easy integration between Epoxy and RecyclerView. The goal of this class is to reduce boilerplate in setting up a RecyclerView by applying common defaults. Additionally, several performance optimizations are made.
 
 #### Improvements in this class are:
-1. [Better Recycling](#Shared-View-Pool) - A single view pool is automatically shared between all `EpoxyRecyclerView` instances.
+1. A [single view pool](#shared-view-pool) is automatically shared between all `EpoxyRecyclerView` instances.
 
-2. A layout manager is automatically added with [sane defaults](#Default-Layout-Manager).
+2. A layout manager is automatically added with [sane defaults](#default-layout-manager).
 
 3. Fixed size is enabled if this view's size is MATCH_PARENT
 
-4. [Grid](#grid-integration) - If a GridLayoutManager is used this will automatically sync the span count with the EpoxyController. 
+4. If a GridLayoutManager is used this will [automatically sync](#grid-integration) the span count with the EpoxyController. 
 
-5. [Helper methods](#Build-Models-Without-a-Controller) to set models without needing to create a EpoxyController class.
+5. [Helper methods](#build-models-without-a-controller) to set models without needing to create a EpoxyController class.
 
-6. Set an EpoxyController and build models in [one step](#Easily-Add-Controllers) with `setEpoxyControllerAndBuildModels`
+6. Set an EpoxyController and build models in [one step](#easily-add-controllers)
 
 7. Defaults for usage as a nested recyclerview are provided in [Carousel](https://github.com/airbnb/epoxy/wiki/Carousel).
 
