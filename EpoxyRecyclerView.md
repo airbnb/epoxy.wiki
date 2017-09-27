@@ -2,6 +2,8 @@ _Since 2.6.0. This is in Beta, please leave feedback by opening an issue!_
 
 Epoxy provides the `EpoxyRecyclerView` class to enable easy integration between Epoxy and RecyclerView. The goal of this class is to reduce boilerplate in setting up a RecyclerView by applying common defaults. Additionally, several performance optimizations are made.
 
+To get started, simply replace your `RecyclerView` usages with `EpoxyRecyclerView`, and read below for more details.
+
 #### Improvements in this class are:
 1. A [single view pool](#shared-view-pool) is automatically shared between all `EpoxyRecyclerView` instances.
 
