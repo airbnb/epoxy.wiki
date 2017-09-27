@@ -13,7 +13,7 @@ This class provides:
 
 5. [Kotlin Extensions](#kotlin-extensions)
 
-6. [Snap Helper](#snap-helper) and other customizations
+6. [Snap Helper](#snap-helper-and-other-customizations) and other customizations
 
 If you need further flexibility you can subclass this view to change its width, height, scrolling direction, etc. You can annotate a subclass with `@ModelView` to generate a new EpoxyModel.
 
