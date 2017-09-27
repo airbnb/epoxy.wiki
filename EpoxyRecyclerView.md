@@ -15,4 +15,4 @@ Epoxy provides the `EpoxyRecyclerView` class to enable easy integration between 
 
 6. Set an EpoxyController and build models in one step with `setEpoxyControllerAndBuildModels`
 
-7. Defaults for usage as a nested recyclerview are provided in Carousel.
+7. Defaults for usage as a nested recyclerview are provided in [Carousel](https://github.com/airbnb/epoxy/wiki/Carousel).
