@@ -104,14 +104,8 @@ With a Kotlin extension function we can further simplify the model building ment
 ```kotlin
 epoxyRecyclerView.withModels {
         header {
-            ...
-        }
-
-        photos.forEach {
-            photoView {
-                id(it.id)
-                url(it.url)
-            }
+            id("header")
+            title("hello world")
         }
     }
 ```
