@@ -9,7 +9,7 @@ Epoxy provides the `EpoxyRecyclerView` class to enable easy integration between 
 
 3. Fixed size is enabled if this view's size is MATCH_PARENT
 
-4. If a GridLayoutManager is used this will automatically sync the span count with the EpoxyController. 
+4. [Grid](#grid-integration) - If a GridLayoutManager is used this will automatically sync the span count with the EpoxyController. 
 
 5. Helper methods to set models without needing to create a EpoxyController class.
 
