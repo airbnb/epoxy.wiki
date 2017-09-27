@@ -34,8 +34,46 @@ If the height is set to wrap_content then the scrolling orientation is set to ho
 You can subclass EpoxyRecyclerView and override `createLayoutManager` to establish your own default.
 
 ### Easily Add Controllers
+Normally you need to initialize a RecyclerView and EpoxyController like this
+```
+controller = new MyEpoxyController();
+recycler.setAdapter(controller.getAdapter());
+controller.requestModelBuild();
+```
+
+With EpoxyRecyclerView you can simply do
+```
+epoxyRecyclerView.setControllerAndBuildModels(new MyEpoxyController());
+```
+
+Or if you prefer
+```
+controller = new MyEpoxyController();
+recycler.setController(controller);
+controller.requestModelBuild(); // Delay building models until a later time
+```
+
+You can later trigger a model build by calling `epoxyRecyclerView.requestModelBuild()`
 
 ### Build Models Without a Controller
+Sometimes you may not need the overhead of creating a whole EpoxyController class.
+
+You may instead directly create a list of models and set them on the recycler view
+```
+epoxyRecyclerView.setModels(modelsList);
+```
+
+Or you can build models with a lambda
+```
+epoxyRecyclerView.buildModelsWith((controller) -> {
+  new HeaderModel_()
+     .id("header")
+     .text("hello world)
+     .addTo(controller);
+});
+```
+
+You can later trigger a model build by calling `epoxyRecyclerView.requestModelBuild()`
 
 ### Grid Integration
 If you are using a GridLayoutManager you normally have to let Epoxy know what the grid span count is and set up the grid span size look up (as detailed [here](https://github.com/airbnb/epoxy/wiki/Grid-Support)). With EpoxyRecyclerView this span size synchronization is done automatically when you add a GridLayoutManager to the RecyclerView.
