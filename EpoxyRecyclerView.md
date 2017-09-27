@@ -16,3 +16,7 @@ Epoxy provides the `EpoxyRecyclerView` class to enable easy integration between 
 6. Set an EpoxyController and build models in one step with `setEpoxyControllerAndBuildModels`
 
 7. Defaults for usage as a nested recyclerview are provided in [Carousel](https://github.com/airbnb/epoxy/wiki/Carousel).
+
+## Grid Integration
+If you are using a GridLayoutManager you normally have to let Epoxy know what the grid span count is and set up the grid span size look up (as detailed [here](https://github.com/airbnb/epoxy/wiki/Grid-Support)). With EpoxyRecyclerView this span size synchronization is done automatically when you add a GridLayoutManager to the RecyclerView.
+
