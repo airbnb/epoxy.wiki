@@ -17,6 +17,8 @@ Epoxy provides the `EpoxyRecyclerView` class to enable easy integration between 
 
 7. Defaults for usage as a nested recyclerview are provided in [Carousel](https://github.com/airbnb/epoxy/wiki/Carousel).
 
+8. [Kotlin Extensions](#kotlin-extensions)
+
 ### Shared View Pool
 To maximize view recycling we share the same view pool across all `EpoxyRecyclerView` instances in the same Activity. 
 
@@ -35,19 +37,19 @@ You can subclass EpoxyRecyclerView and override `createLayoutManager` to establi
 
 ### Easily Add Controllers
 Normally you need to initialize a RecyclerView and EpoxyController like this
-```
+```java
 controller = new MyEpoxyController();
 recycler.setAdapter(controller.getAdapter());
 controller.requestModelBuild();
 ```
 
 With EpoxyRecyclerView you can simply do
-```
+```java
 epoxyRecyclerView.setControllerAndBuildModels(new MyEpoxyController());
 ```
 
 Or if you prefer
-```
+```java
 controller = new MyEpoxyController();
 recycler.setController(controller);
 controller.requestModelBuild(); // Delay building models until a later time
@@ -59,12 +61,12 @@ You can later trigger a model build by calling `epoxyRecyclerView.requestModelBu
 Sometimes you may not need the overhead of creating a whole EpoxyController class.
 
 You may instead directly create a list of models and set them on the recycler view
-```
+```java
 epoxyRecyclerView.setModels(modelsList);
 ```
 
 Or you can build models with a lambda
-```
+```java
 epoxyRecyclerView.buildModelsWith((controller) -> {
   new HeaderModel_()
      .id("header")
@@ -74,6 +76,40 @@ epoxyRecyclerView.buildModelsWith((controller) -> {
 ```
 
 You can later trigger a model build by calling `epoxyRecyclerView.requestModelBuild()`
+
+### Kotlin Extensions
+
+With a Kotlin extension function we can further simplify the model building mentioned above to just
+```kotlin
+epoxyRecyclerView.withModels {
+        header {
+            ...
+        }
+
+        photos.forEach {
+            photoView {
+                id(it.id)
+                url(it.url)
+            }
+        }
+    }
+```
+
+This uses the function
+```kotlin
+/** Easily add models to an EpoxyRecyclerView, the same way you would in a buildModels method of EpoxyController. */
+fun EpoxyRecyclerView.withModels(buildModelsCallback: EpoxyController.() -> Unit) {
+    setControllerAndBuildModels(object : EpoxyController() {
+        override fun buildModels() {
+            buildModelsCallback()
+        }
+    })
+}
+```
+
+to let you build models off a RecyclerView as easily as you would in an EpoxyController. This leverages Epoxy's (generated extension functions](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin)
+
+Epoxy does not yet package Kotlin extensions, but you can add this to your own project if needed.
 
 ### Grid Integration
 If you are using a GridLayoutManager you normally have to let Epoxy know what the grid span count is and set up the grid span size look up (as detailed [here](https://github.com/airbnb/epoxy/wiki/Grid-Support)). With EpoxyRecyclerView this span size synchronization is done automatically when you add a GridLayoutManager to the RecyclerView.
