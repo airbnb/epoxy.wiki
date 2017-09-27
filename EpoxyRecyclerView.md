@@ -65,7 +65,7 @@ You may instead directly create a list of models and set them on the recycler vi
 epoxyRecyclerView.setModels(modelsList);
 ```
 
-Or you can build models with a lambda
+Or you can build models with a callback
 ```java
 epoxyRecyclerView.buildModelsWith((controller) -> {
   new HeaderModel_()
@@ -73,6 +73,27 @@ epoxyRecyclerView.buildModelsWith((controller) -> {
      .text("hello world)
      .addTo(controller);
 });
+```
+
+You could also implement the callback in your activity or fragment.
+```java
+class MyActivity extends Activity implements ModelBuilderCallback {
+   
+  @Override
+  protected void onCreate(Bundle savedInstanceState) {
+    ...
+    epoxyRecyclerView.buildModelsWith(this);
+    ...
+  }
+
+  @Override
+  public void buildModels(EpoxyController controller) {
+    new HeaderViewModel_()
+        .id("header")
+        .title("hello world")
+        .addTo(controller);
+  }
+}
 ```
 
 You can later trigger a model build by calling `epoxyRecyclerView.requestModelBuild()`
@@ -107,7 +128,7 @@ fun EpoxyRecyclerView.withModels(buildModelsCallback: EpoxyController.() -> Unit
 }
 ```
 
-to let you build models off a RecyclerView as easily as you would in an EpoxyController. This leverages Epoxy's (generated extension functions](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin)
+to let you build models off a RecyclerView as easily as you would in an EpoxyController. This leverages Epoxy's [generated extension functions](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin)
 
 Epoxy does not yet package Kotlin extensions, but you can add this to your own project if needed.
 
