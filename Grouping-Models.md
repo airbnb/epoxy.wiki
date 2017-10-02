@@ -4,7 +4,7 @@ This is NOT a replacement for creating a custom view. Models in a group should b
 
 ### Usage
 The model group is defined by two things:
-1. A list of models to use in the group. Each submodel should have an id assigned to it for diffing to work correctly.
+1. A list of models to use in the group. Each submodel should have a unique, stable id assigned to it for diffing to work correctly.
 2. A layout resource that defines the ViewGroup to add the models to, and how to arrange the models.
 
 `EpoxyModelGroup` can be subclassed, or you can create a new instance of `EpoxyModelGroup` directly and pass the models and layout resource to its constructor.
