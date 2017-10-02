@@ -1,10 +1,10 @@
-`EpoxyModelGroup` is an EpoxyModel that groups other models. It allows you to arbitrarily combine other models into whatever layout configurations you like. This is useful if you want to arrange models in certain ways, or add functionality to an existing model via composition.
+`EpoxyModelGroup` is an EpoxyModel that groups other models. It allows you to arbitrarily combine other models into whatever layout configurations you like. This is useful if you want to arrange models in certain ways, or add functionality to an existing model via composition. In general you should only use `EpoxyModelGroup` when you need to position models relative to each other in special ways - do not use it unless adding models directly to an EpoxyController does not allow the layout you need.
 
 This is NOT a replacement for creating a custom view. Models in a group should be independent and not rely on each other's state.
 
 ### Usage
 The model group is defined by two things:
-1. A list of models to use in the group.
+1. A list of models to use in the group. Each submodel should have an id assigned to it for diffing to work correctly.
 2. A layout resource that defines the ViewGroup to add the models to, and how to arrange the models.
 
 `EpoxyModelGroup` can be subclassed, or you can create a new instance of `EpoxyModelGroup` directly and pass the models and layout resource to its constructor.
@@ -82,13 +82,13 @@ Any layout param options set on the view stubs will be transferred to the corres
 view by default. If you want a model to keep the layout params from it's own view you
 can override `useViewStubLayoutParams(EpoxyModel, int)`
 
-### Model IDs
+### View IDs
 If you want to override the id used for a model's view you can set `
 ViewStub#setInflatedId(int)` via xml. That id will be transferred over to the view taking that
 stub's place. This is necessary if you want your model to save view state, since without this the
 model's view won't have an id to associate the saved state with.
 
-By default this model inherits the same id as the first model in the list. You can manually override the group's id if needed.
+By default an instance of `EpoxyModelGroup` inherits the same id as the first model in the list. You can manually override the group's id if needed.
 
 ### Dynamic Models
 The same number of models must always be used for a given layout resource. This is because the
