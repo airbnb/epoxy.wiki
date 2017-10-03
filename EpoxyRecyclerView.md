@@ -17,9 +17,13 @@ To get started, simply replace your `RecyclerView` usages with `EpoxyRecyclerVie
 
 6. Set an EpoxyController and build models in [one step](#easily-add-controllers)
 
+7. Support for automatic [item spacing](#item-spacing)
+
 7. Defaults for usage as a nested recyclerview are provided in [Carousel](https://github.com/airbnb/epoxy/wiki/Carousel).
 
 8. [Kotlin Extensions](#kotlin-extensions)
+
+9. `setClipToPadding(boolean)` is set to false by default since that behavior is commonly desired in a scrolling list
 
 ### Shared View Pool
 To maximize view recycling we share the same view pool across all `EpoxyRecyclerView` instances in the same Activity. 
@@ -99,6 +103,16 @@ class MyActivity extends Activity implements ModelBuilderCallback {
 ```
 
 You can later trigger a model build by calling `epoxyRecyclerView.requestModelBuild()`
+
+### Item Spacing
+
+Call `EpoxyRecyclerView#setItemSpacingPx` to have Epoxy automatically insert spacing between all items in the RecyclerView. This works with `LinearLayoutManager` and `GridLayoutManager` in both horizontal and vertical scroll models, as well as with reversed layouts.
+
+This is done via an `ItemDecorator` as is common practice; this just removes the boilerplate of setting it up yourself.
+
+This only adds spacing between items. If you would like spacing on the outside edges of the RecyclerView you can set padding on the RecyclerView as needed. EpoxyRecyclerView has `setClipToPadding` disabled by default so items will be shown through padding.
+
+Call `setItemSpacingPx` with 0 to disable automatic item spacing. There are also equivalent methods for setting spacing in DP or via a resource.
 
 ### Kotlin Extensions
 
