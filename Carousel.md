@@ -112,17 +112,15 @@ inline fun <T> CarouselModelBuilder.withModelsFrom(
 Epoxy does not yet package Kotlin extensions, but you can add this to your own project if desired.
 
 ### Snapping Support
+By default a `LinearSnapHelper` is attached to all Carousel instances. If you would like to change the default snap behavior you can call `Carousel.setDefaultGlobalSnapHelperFactory(...)` and pass a factory object to create your snap helper. Null can be passed to disable snapping by default.
 
-
-
-
-Lastly, in the constructor we attached a snap helper to provide the snapping behavior that is commonly used in Carousels. This uses a default Android snap helper, but you may also prefer to use something like [this library](https://github.com/rubensousa/RecyclerViewSnap) for a different snapping behavior.
+You may prefer to use something like [this library](https://github.com/rubensousa/RecyclerViewSnap) for a different default snapping behavior, or your own custom implementation.
 
 ### Customization
 If you would like to add new behavior to the Carousel you can simply subclass it. For example:
 ```java
 @ModelView(autoLayout = Size.WRAP_WIDTH_MATCH_HEIGHT)
-static class VerticalSnappingCarousel extends Carousel {
+static class VerticalGridCarousel extends Carousel {
 
     public SnappingCarousel(Context context) {
       super(context);
