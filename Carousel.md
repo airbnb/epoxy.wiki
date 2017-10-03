@@ -47,11 +47,11 @@ See the [sample app](https://github.com/airbnb/epoxy/wiki/Sample-App) for detail
 ### Horizontal Padding
 A common behavior in a carousel is to allow the previous and next items to "peek" from the sides. This indicates to the user that there is more content to scroll to. 
 
-We may still want our first item aligned to a certain margin, so a good way to implement this is to add side padding to the Carousel and set `setClipToPadding` to false so that child views are shown in the padding.
+We may still want our first item aligned to a certain margin, so a good way to implement this is to add outside padding to the Carousel and set `setClipToPadding` to false so that child views are shown through the padding.
 
-`Carousel` enables this behavior with a default side padding and disables `setClipToPadding`. You can call `setCarouselPadding` to specify a custom padding value to use if needed.
+`Carousel` enables this behavior with default outside padding and `setClipToPadding` disabled. You can call `setPaddingDp` or `setPaddingRes` to specify a custom padding value to use if needed.
 
-If the carousel scrolls horizontally then this padding is applied to the left and right sides. If it is vertically scrolling it is applied to the top and bottom.
+This padding is applied to all outside edges, as well as in between items in the carousel via normal [EpoxyRecyclerView item spacing](https://github.com/airbnb/epoxy/wiki/EpoxyRecyclerView#item-spacing)
 
 ### Items on Screen
 You can set the number of views to show on screen in a carousel at a time with `setNumViewsToShowOnScreen`.
