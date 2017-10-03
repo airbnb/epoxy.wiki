@@ -13,7 +13,9 @@ This class provides:
 
 5. [Kotlin Extensions](#kotlin-extensions)
 
-6. [Snap Helper](#snap-helper-and-other-customizations) and other customizations
+6. [Snapping Support](#snapping-support)
+
+7. [Customization](#customization)
 
 If you need further flexibility you can subclass this view to change its width, height, scrolling direction, etc. You can annotate a subclass with `@ModelView` to generate a new EpoxyModel.
 
@@ -109,7 +111,14 @@ inline fun <T> CarouselModelBuilder.withModelsFrom(
 
 Epoxy does not yet package Kotlin extensions, but you can add this to your own project if desired.
 
-### Snap Helper and Other Customizations
+### Snapping Support
+
+
+
+
+Lastly, in the constructor we attached a snap helper to provide the snapping behavior that is commonly used in Carousels. This uses a default Android snap helper, but you may also prefer to use something like [this library](https://github.com/rubensousa/RecyclerViewSnap) for a different snapping behavior.
+
+### Customization
 If you would like to add new behavior to the Carousel you can simply subclass it. For example:
 ```java
 @ModelView(autoLayout = Size.WRAP_WIDTH_MATCH_HEIGHT)
@@ -117,7 +126,6 @@ static class VerticalSnappingCarousel extends Carousel {
 
     public SnappingCarousel(Context context) {
       super(context);
-      new LinearSnapHelper().attachToRecyclerView(this);
     }
 
     @Override
@@ -131,6 +139,6 @@ By annotating our subclass with `ModelView` Epoxy will generate a new EpoxyModel
 
 By overriding `createLayoutManager` we have changed the layout to a vertical grid.
 
-Lastly, in the constructor we attached a snap helper to provide the snapping behavior that is commonly used in Carousels. This uses a default Android snap helper, but you may also prefer to use something like [this library](https://github.com/rubensousa/RecyclerViewSnap) for a different snapping behavior.
+Any other additional customizations can also be made in this way.
 
 
