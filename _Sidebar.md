@@ -6,7 +6,7 @@
 #### Core
 * [Epoxy Models](https://github.com/airbnb/epoxy/wiki/Epoxy-Models)
     * [With Custom Views](https://github.com/airbnb/epoxy/wiki/Generating-Models-from-View-Annotations)
-    * [With Databindin](https://github.com/airbnb/epoxy/wiki/Data-Binding-Support)
+    * [With Databinding](https://github.com/airbnb/epoxy/wiki/Data-Binding-Support)
 * [Epoxy Controller](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller)
 
 #### Kotlin Support
