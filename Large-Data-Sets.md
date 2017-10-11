@@ -23,7 +23,9 @@ You can control the size of this subset by setting `setPageSizeHint` and `setNum
 Just like a normal EpoxyController you can also mix in models of other types (like headers or footers), and request model builds whenever you need.
 
 #### PagedList
-It is recommended to set `setEnablePlaceholders(false)` so that there are no null items in the list passed to `buildModels`. This way you do not need to null check list items before building a model with them
+It is recommended to set `setEnablePlaceholders(false)` on the PagedList Config so that there are no null items in the list passed to `buildModels`. This way you do not need to null check list items before building a model with them
+
+As the user scrolls Epoxy will notify the PagedList to load more data. Models will be rebuilt as data is loaded from the PagedList.
 
 #### SimplePagingEpoxyController
 If you don't have any other model types besides the one representing your data you can use `SimplePagingEpoxyController` and implement `buildModel(T item)` to build a model for each list item.
