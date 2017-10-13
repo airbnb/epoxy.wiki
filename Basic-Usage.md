@@ -3,6 +3,13 @@ There are two main components of Epoxy:
 1. The `EpoxyModel`s that describe how your views should be displayed in the RecyclerView.
 2. The `EpoxyController` where the models are used to describe what items to show and with what data.
 
+* [Creating Models](#creating-models)
+    * [Custom Views](#from-custom-views)
+    * [DataBinding](#from-databinding)
+    * [View Holders](#from-viewholders)
+* [Using Models in a Controller](#controllers)
+* [Integrating with RecyclerView](#integrating-with-recyclerview)
+
 ### Creating Models
 Epoxy generates models for you based on your view or layout. Generated model classes are suffixed with an underscore (`_`) are are used directly in your EpoxyController classes.
 
@@ -80,7 +87,7 @@ A `HeaderModel_` class is generated that subclasses HeaderModel and implements t
 
 [More Details](https://github.com/airbnb/epoxy/wiki/ViewHolder-Models)
 
-### Using your models in a controller
+### <a name="controllers"/> Using your models in a controller
 
 A controller defines what items should be shown in the RecyclerView, by adding the corresponding models in the desired order.
 
