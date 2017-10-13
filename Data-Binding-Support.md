@@ -1,11 +1,9 @@
-_(Added In 2.1.0 Release)_
-
-Epoxy supports Android data binding layouts via the `DataBindingEpoxyModel` class. This class can be subclassed manually or you can let Epoxy automatically create a model for each of your data binding layouts. Data binding models can then be used in an `EpoxyController` like any other model.
+Epoxy integrates with [Android data binding](https://developer.android.com/topic/libraries/data-binding/index.html) to automatically generate EpoxyModels from databinding xml layouts.
 
 To enable data binding support, add the epoxy databinding module as a dependency:
 ```
 dependencies {
-  compile 'com.airbnb.android:epoxy-databinding:2.2.0' // (or latest Epoxy version)
+  compile 'com.airbnb.android:epoxy-databinding:2.6.0' // (or latest Epoxy version)
 }
 ```
 
@@ -20,7 +18,7 @@ android {
 
 ## Automatic Model Generation
 
-Epoxy can generate a subclass of `DataBindingEpoxyModel` for each of your data binding layouts. Simply declare which layouts you want models created for by creating a `package-info.java` file and annotating it with `EpoxyDataBindingLayouts`. Then include your layout file names in the annotation.
+Epoxy can generate an EpoxyModel for each of your data binding layouts. Simply declare which layouts you want models created for by creating a `package-info.java` file and annotating it with `EpoxyDataBindingLayouts`. Then include your layout file names in the annotation.
 
 For example,
 ```java
@@ -28,7 +26,7 @@ For example,
 package com.example.package;
 ```
 
-A model named `HeaderViewBindingModel_` will be created in the same package as the package-info.java file. This model will have a setter for each of the variables in the layout, and each variable will be bound when the model is bound. This model incorporates diffing, so that if the model is changed only the changed variables are rebound. In other aspects the generated model works just like a normal EpoxyModel.
+A model named `HeaderViewBindingModel_` will be created in the same package as the R class. This model will have a setter for each of the variables in the layout, and each variable will be bound when the model is bound. This model incorporates diffing, so that if the model is changed only the changed variables are rebound. In other aspects the generated model works just like a normal EpoxyModel.
 
 The generated model name is created by camel casing the layout file name and appending `BindingModel_`. The layouts must not specify a custom data binding class name or package via the `class="com.example.CustomClassName"` override in the layout xml.
 

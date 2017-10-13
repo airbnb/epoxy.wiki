@@ -6,7 +6,7 @@
 
 ## Overview
 
-`EpoxyAdapter` was the original tool provided by Epoxy to manage models. It is very flexible and doesn't force any usage patterns, but this can make it confusing to understand and error prone.
+`EpoxyAdapter` was the original tool provided by Epoxy to manage models. It is very flexible and doesn't force any usage patterns, but this can make it confusing to understand and error prone. For those reasons it is recommended to use EpoxyController instead.
 
 [EpoxyController](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller) was made to address all of these issues and should be used in most cases instead of EpoxyAdapter. You may still want to use EpoxyAdapter if you need extreme control over model changes (maybe for performance or animation reasons), or if EpoxyController doesn't otherwise suit your needs.
 

@@ -7,11 +7,12 @@
 * [Epoxy Models](https://github.com/airbnb/epoxy/wiki/Epoxy-Models)
     * [With Custom Views](https://github.com/airbnb/epoxy/wiki/Generating-Models-from-View-Annotations)
     * [With Databinding](https://github.com/airbnb/epoxy/wiki/Data-Binding-Support)
+    * [With ViewHolders](https://github.com/airbnb/epoxy/wiki/ViewHolder-Models)
 * [Epoxy Controller](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller)
 
 #### Kotlin Support
-* [In Models](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#using-kotlin)
 * [In Controllers](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin)
+* [In EpoxyRecyclerView](https://github.com/airbnb/epoxy/wiki/EpoxyRecyclerView#kotlin-extensions)
 
 #### Add Ons
 * [EpoxyRecyclerView](https://github.com/airbnb/epoxy/wiki/EpoxyRecyclerView)

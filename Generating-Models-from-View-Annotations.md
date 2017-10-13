@@ -1,4 +1,4 @@
-If you use custom views, an EpoxyModel can be completely generated for each view based on annotations in the view. This removes much of the boilerplate of creating a model manually, and helps make sure you have an accurate, optimized model.
+If you use custom views, an EpoxyModel can be completely generated for each view based on annotations in the view.
 
 ## ModelView
 To start, first annotate your custom view with `@ModelView`:
@@ -35,23 +35,33 @@ This generated model can then be used in your EpoxyControllers.
 
 ## Adding Properties
 
-The generated model binds data to your view for you. To allow this, annotate setter methods in your view with `@ModelProp`.
+The generated model binds data to your view for you. To allow this, annotate each setter methods in your view.
 
 ```java
 @ModelView(defaultLayout = R.layout.my_view)
 public class MyView extends FrameLayout {
-   ...
+   ... // Initialization omitted
 
-   @ModelProp
-   public void setImageUrl(String url){
-     ...
-   }
+     @TextProp // Use this annotation for text.
+     public void setTitle(CharSequence text) {
+       titleView.setText(text);
+     }
+
+     @CallbackProp // Use this annotation for click listeners or other callbacks.
+     public void clickListener(@Nullable OnClickListener listener) {
+       setOnClickListener(listener
+     }
+
+     @ModelProp // Use this annotation for any other property types
+     public void setBackgroundUrl(String url) {
+       ...
+     }
 }
 ```
 
-This will result in an `imageUrl` method being added to the `MyViewModel_` class that you can use to set the url.
+A setter method will be created on the generated model for each of these prop annotations.
 
-When a view scrolls onto screen in the RecyclerView, Epoxy will take the values of each prop set on the model and set them on the view.
+When a view scrolls onto screen in the RecyclerView, Epoxy will take the values of each prop in the model and set them on the view.
 
 If the models change while the view is on screen Epoxy will do an efficient partial update. For example, the `MyViewModel_` checks the value of the url string and only updates the view when the url changes. If there are multiple props on the view and only a subset of them change, only the changed properties are updated.
 
