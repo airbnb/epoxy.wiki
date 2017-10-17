@@ -372,6 +372,46 @@ If you would like the same base model used for all of your views you can set a p
 
 If a package default is set you can still override it by explicitly specifying a base model in a view.
 
+## View Interfaces
+
+If your view implements an interface, and at least one of the interface method implementations is annotated with a prop annotation, then the generated model will implement a new interface representing that view interface.
+
+This allows generated models to take advantage of polymorphism; you can group them and set data by their common interface.
+
+#### Example
+Let's say a view implements this interface and the setClickable implementation is annotated with @ModelProp.
+```java
+interface Clickable {
+  void setClickable(boolean clickable);
+  boolean isClickable();
+}
+```
+
+A new `ClickablModel_` interface will be generated, and the generated model will implement it. This interface will include just the setter, not the getter.
+```java
+interface ClickableModel_ {
+ ClickableModel_ clickable(boolean clickable);
+ ClickableModel_ id(long id);
+ // other standard model methods
+}
+```
+
+Then you can cast different models to `ClickableModel_` and access the shared props easily.
+
+#### Details
+The generated interface does not necessarily mirror the original view interface. Instead, Epoxy looks at all generated models with that view type, gets the subset of props that they all share, and makes the generated interface implement methods for those props. 
+
+The generated interface is in the same package as the view's interface.
+
+The generated interface is the name of the original interface with Model_ as a suffix. If the interface declaration is nested in another class then the generated interface name will be prefixed with the name of the top level class, like `TopLevelClass_InterfaceNameModel_`.
+
+#### Caveats
+Does not support views inheriting interfaces
+Does not support @ModelViews in other modules with the same interface
+Does not support abstract views partially implementing an interface
+
+These may be addressed in future releases if there is demand. Please open an issue if you need support :)
+
 ## Configuration
 
 The `PackageModelViewConfig` package annotation allows defining package wide configuration settings. These settings also apply to nested packages, unless a nested package defines its own `PackageModelViewConfig` settings.
