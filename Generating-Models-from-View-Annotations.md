@@ -1,5 +1,38 @@
 If you use custom views, an EpoxyModel can be completely generated for each view based on annotations in the view.
 
+* [ModelView](#modelview)
+      * [The generated model](#the-generated-model)
+* [Adding Properties](#adding-properties)
+  * [Dependent Properties](#dependent-properties)
+* [String Resources](#string-resources)
+* [Setter Comments](#setter-comments)
+* [Property Annotations](#property-annotations)
+* [Optional and Default Values](#optional-and-default-values)
+  * [For Objects](#for-objects)
+  * [For Primitives](#for-primitives)
+  * [For Strings](#for-strings)
+  * [Custom Defaults](#custom-defaults)
+  * [Planned Support](#planned-support)
+* [Prop Groups](#prop-groups)
+* [Excluding Props from Model State](#excluding-props-from-model-state)
+  * [IgnoreRequireHashCode](#ignorerequirehashcode)
+* [Recycling Views](#recycling-views)
+  * [Automatically clearing nullable objects](#automatically-clearing-nullable-objects)
+  * [Callback Props](#callback-props)
+* [Saved State](#saved-state)
+* [Grid Span Size](#grid-span-size)
+* [Base Models](#base-models)
+* [View Interfaces](#view-interfaces)
+    * [Example](#example)
+    * [Details](#details)
+    * [Caveats](#caveats)
+* [Configuration](#configuration)
+  * [Available Options](#available-options)
+    * [Default Base Model](#default-base-model)
+    * [Default Layout Names](#default-layout-names)
+    * [Layout Overloads](#layout-overloads)
+      * [Layout overloads with Kotlin](#layout-overloads-with-kotlin)
+
 ## ModelView
 To start, first annotate your custom view with `@ModelView`:
 
