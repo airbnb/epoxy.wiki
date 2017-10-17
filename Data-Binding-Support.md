@@ -18,7 +18,30 @@ android {
 
 ## Automatic Model Generation
 
-Epoxy can generate an EpoxyModel for each of your data binding layouts. Simply declare which layouts you want models created for by creating a `package-info.java` file and annotating it with `EpoxyDataBindingLayouts`. Then include your layout file names in the annotation.
+Epoxy can generate an EpoxyModel for each of your data binding layouts.
+
+Models are generated in the root package of your module. Each model will have a setter for each of the variables in the layout, and each variable will be bound when the model is bound.
+
+The generated model name is created by camel casing the layout file name and appending `BindingModel_`. The layouts must not specify a custom data binding class name or package via the `class="com.example.CustomClassName"` override in the layout xml. 
+
+### Declaring databinding layouts
+There are two ways to tell Epoxy which layouts you want models generated for:
+
+#### Automatic based on naming pattern
+Create a `package-info.java` file in any package and annotate it with `EpoxyDataBindingPattern`. Add your R class as an argument, as well as a prefix that all of your databinding layouts share.
+
+Epoxy will attempt to generate a databinding model for every layout file that starts with the given prefix.
+
+For example,
+```java
+@EpoxyDataBindingPattern(rClass = R.class, layoutPrefix = "view_holder")
+package com.example.package;
+```
+
+Your layouts would then be named like `view_holder_list_item.xml`, which would lead to a `ListItemBindingModel_` model class being generated.
+
+### Explicitly
+Create a `package-info.java` file in any package and annotate it with `EpoxyDataBindingLayouts`. Then include your layout file names in the annotation.
 
 For example,
 ```java
@@ -26,9 +49,7 @@ For example,
 package com.example.package;
 ```
 
-A model named `HeaderViewBindingModel_` will be created in the same package as the R class. This model will have a setter for each of the variables in the layout, and each variable will be bound when the model is bound. This model incorporates diffing, so that if the model is changed only the changed variables are rebound. In other aspects the generated model works just like a normal EpoxyModel.
 
-The generated model name is created by camel casing the layout file name and appending `BindingModel_`. The layouts must not specify a custom data binding class name or package via the `class="com.example.CustomClassName"` override in the layout xml.
 
 ## Custom Data Binding Models
 
