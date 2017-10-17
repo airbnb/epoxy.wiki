@@ -1,7 +1,7 @@
 If you use custom views, an EpoxyModel can be completely generated for each view based on annotations in the view.
 
 * [ModelView](#modelview)
-      * [The generated model](#the-generated-model)
+  * [The generated model](#the-generated-model)
 * [Adding Properties](#adding-properties)
   * [Dependent Properties](#dependent-properties)
 * [String Resources](#string-resources)
