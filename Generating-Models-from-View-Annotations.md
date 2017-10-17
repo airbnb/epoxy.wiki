@@ -373,6 +373,7 @@ If you would like the same base model used for all of your views you can set a p
 If a package default is set you can still override it by explicitly specifying a base model in a view.
 
 ## View Interfaces
+_Since 2.7.0_
 
 If your view implements an interface, and at least one of the interface method implementations is annotated with a prop annotation, then the generated model will implement a new interface representing that view interface.
 
@@ -406,9 +407,9 @@ The generated interface is in the same package as the view's interface.
 The generated interface is the name of the original interface with Model_ as a suffix. If the interface declaration is nested in another class then the generated interface name will be prefixed with the name of the top level class, like `TopLevelClass_InterfaceNameModel_`.
 
 #### Caveats
-Does not support views inheriting interfaces
-Does not support @ModelViews in other modules with the same interface
-Does not support abstract views partially implementing an interface
+- Does not support views inheriting interfaces
+- Does not support @ModelViews in other modules with the same interface
+- Does not support abstract views partially implementing an interface
 
 These may be addressed in future releases if there is demand. Please open an issue if you need support :)
 
