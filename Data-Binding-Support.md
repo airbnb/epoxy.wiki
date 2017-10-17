@@ -40,7 +40,7 @@ package com.example.package;
 
 Your layouts would then be named like `view_holder_list_item.xml`, which would lead to a `ListItemBindingModel_` model class being generated.
 
-### Explicitly
+#### Explicitly
 Create a `package-info.java` file in any package and annotate it with `EpoxyDataBindingLayouts`. Then include your layout file names in the annotation.
 
 For example,
