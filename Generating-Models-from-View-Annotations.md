@@ -1,6 +1,6 @@
 If you use custom views, an EpoxyModel can be completely generated for each view based on annotations in the view.
 
-* [ModelView](#modelview)
+* [Basic Usage](#basic-usage)
 * [Adding Properties](#adding-properties)
 * [String Resources](#string-resources)
 * [Setter Comments](#setter-comments)
@@ -15,7 +15,7 @@ If you use custom views, an EpoxyModel can be completely generated for each view
 * [View Interfaces](#view-interfaces)
 * [Configuration](#configuration)
 
-## ModelView
+## Basic Usage
 To start, first annotate your custom view with `@ModelView`:
 
 ```java
