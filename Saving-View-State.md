@@ -15,10 +15,8 @@ Use the `saveViewState` param in the ModelView annotation
 @ModelView(saveViewState = true)
 ```
 
-### ViewHolder Models
+### Manually Created Models
 Override `EpoxyModel#shouldSaveViewState` and return true.
-
-
 
 ### Databinding Models
 Models generated from databinding layouts cannot currently support saved state. Open an issue if you need support for this.
