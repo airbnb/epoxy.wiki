@@ -38,4 +38,6 @@ If you don't have any other model types besides the one representing your data y
 
 - The indices of the model subset are not currently saved. This means scroll position of the RecyclerView cannot be accurately saved in saved state at the moment. We should be able to support this soon.
 
+- It is not currently supported to insert or remove items at the beginning of the list. However, you can insert new items at the end of the list. In general this class is for representing a fixed data set, and is not yet meant to support a changing data set (beyond items being loaded or appended to the end).
+
 - We would love to hear feedback and feature requests so we can refine this to meet everybody's needs! Open an issue to report anything.
