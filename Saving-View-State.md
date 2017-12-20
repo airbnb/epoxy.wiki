@@ -4,7 +4,7 @@ Saving view state is useful for cases where the view is modified by the user, su
 
 Saved state should _not_ overlap with any props applied by the EpoxyModel. For example, a CarouselModel can set what items to show in the carousel, and the saved view state would restore scroll position for those items.
 
-It does not work well to save the view state of an EditText, since Edittext automatically saves the text value - this prevents you from setting the text from your model because the saved state will override it.
+It does not work well to save the view state of an EditText, since EditText automatically saves the text value - this prevents you from setting the text from your model because the saved state will override it.
 
 To prevent saved view state from conflicting with model props like that, make sure that they are completely independent!
 
