@@ -55,6 +55,8 @@ We may still want our first item aligned to a certain margin, so a good way to i
 
 This padding is applied to all outside edges, as well as in between items in the carousel via normal [EpoxyRecyclerView item spacing](https://github.com/airbnb/epoxy/wiki/EpoxyRecyclerView#item-spacing)
 
+Alternatively you can use the `Carousel.Padding` class and `setPadding(Padding)` to flexibility control an individual padding amount of each side of the Carousel and in between items.
+
 ### Items on Screen
 You can set the number of views to show on screen in a carousel at a time with `setNumViewsToShowOnScreen`.
 
