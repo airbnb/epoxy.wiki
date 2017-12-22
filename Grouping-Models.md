@@ -26,6 +26,23 @@ For example, if the layout looked like this:
 
 Then any models in the list would have their views created and added in order. The result would be a horizontal linear layout containing all the models' views.
 
+Alternatively you can have nested view groups, with the innermost viewgroup given the id "epoxy_model_group_child_container" to mark it as the viewgroup that should have the model views added to it. The viewgroup marked with this id should be empty. This allows you to nest viewgroups, such as a LinearLayout inside of a CardView.
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.v7.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/epoxy_model_group_child_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+</android.support.v7.widget.CardView>
+```
+
 2. Include a `ViewStub` for each of the models in the list. There should be at least as
 many view stubs as models. Extra stubs will be ignored. Each model will be inflated into a view
 stub in order of the view stub's position in the view group. That is, the view group's children
