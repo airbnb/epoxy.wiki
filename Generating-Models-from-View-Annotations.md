@@ -50,7 +50,7 @@ This generated model can then be used in your EpoxyControllers.
 
 ## Adding Properties
 
-The generated model binds data to your view for you. To allow this, annotate each setter methods in your view.
+The generated model binds data to your view for you. To allow this, annotate each setter method in your view.
 
 ```java
 @ModelView(defaultLayout = R.layout.my_view)
@@ -86,6 +86,24 @@ Setters must have exactly one parameter, should have a `void` return type, and c
 Each setter can only take one parameter, and when binding a view Epoxy makes no guarantee for which order the setters are called in. This means that you _cannot_ rely on one prop being set before another.
 
 Instead, you may have your setters save their values to a field, and then use the `@AfterPropsSet` annotation on a method to have that method called after all props have been bound. You can then do your initialization in that method.
+
+You can also annotate a (non private) field directly with `@ModelProp` to have Epoxy set that field value directly to avoid the overhead of creating a setter.
+
+```java
+@ModelView(defaultLayout = R.layout.my_view)
+public class MyView extends FrameLayout {
+   ... // Initialization omitted
+
+     @TextProp CharSequence text;
+     @CallbackProp @Nullable OnClickListener clickListener;
+
+     @AfterPropsSet
+     void postBindSetup() {
+       textView.setText(text);
+       textView.setOnClickListener(clickListener);
+     }
+}
+```
 
 If there is demand we may support setters with multiple parameters (open an issue if you are interested in this).
 
