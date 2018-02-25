@@ -23,6 +23,7 @@
 * [Grouping Models](https://github.com/airbnb/epoxy/wiki/Grouping-Models)
 * [Large Data Sets](https://github.com/airbnb/epoxy/wiki/Large-Data-Sets)
 * [Litho Support](https://github.com/airbnb/epoxy/wiki/Litho-Support)
+* [Cyclic Adapters](https://github.com/airbnb/epoxy/wiki/Cyclic-Adapters)
 
 #### In Depth
 * [Diffing](https://github.com/airbnb/epoxy/wiki/Diffing)
