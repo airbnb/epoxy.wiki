@@ -47,7 +47,6 @@ The benefit of this approach over the Cyclic Adapter is that item changes will c
 
 The downside to this approach is extra resource usage to created models. That is why 10 is used instead of a higher number. It is a balance between creating enough buffer room to give the appearance of infinite scrolling, without creating unnecessarily many models.
 
-
-## Starting in the middle of the adapter
+### Starting in the middle of the adapter
 Both of these approaches result in a RecyclerView that starts at position 0, and can scroll cyclically to the right. If you want to allow scrolling both left and right from the outset, then you can manually scroll the RecyclerView to the middle of its item count immediately after the adapter is set.
 
