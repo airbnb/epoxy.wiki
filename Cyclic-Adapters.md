@@ -1,3 +1,7 @@
+* [A Wrapped Adapter](#a-wrapped-adapter)
+* [Manually Duplicating Models](#manually-duplicating-models)
+* [Starting in the middle of the adapter](#starting-in-the-middle-of-the-adapter)
+
 Cyclic adapters allow items in a RecyclerView to be scrolled through indefinitely, repeating the same set of items over and over again.
 
 For example, if you have 10 items in your Adapter, making it cyclic would cause those ten items to be shown back to back, over and over again as the user scrolls infinitely to the left or right.
