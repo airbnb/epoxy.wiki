@@ -44,7 +44,7 @@ In this case our layout might look like this:
 ```
 
 ##### The generated model
-Once this annotation is added to the view and the project is built, a `MyViewModel_` class will be generated in the same package. The name of this class is always the name of the view suffixed with `Model_` to represent that it is generated.
+Once this annotation is added to the view and the project is built, a `MyViewModel_` class will be generated in the same package. The name of this class is the name of the view suffixed with `Model_` to represent that it is generated (However you can [configure](https://github.com/airbnb/epoxy/wiki/Generating-Models-from-View-Annotations#configuration) the generated classes to have a different suffix).
 
 This generated model can then be used in your EpoxyControllers.
 
@@ -501,6 +501,9 @@ public class MyView extends FrameLayout {
 The package setting to provide a layout pattern helps omit code from each view and also helps to standardize naming conventions and expectations in your package.
 
 **Note** You still have to manually create the layout file to declare the view's styling and layout params. This setting just saves you a step in linking the view with its appropriate layout.
+
+#### Generated Model Suffix
+My default, generated model classes have the suffix `Model_`. You can change this suffix to whatever you like by using the `generatedModelSuffix` parameter.
 
 #### Layout Overloads
 
