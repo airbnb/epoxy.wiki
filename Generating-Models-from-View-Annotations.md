@@ -468,6 +468,9 @@ The only required parameter to the annotation is `rClass`, which defines the R c
 #### Default Base Model
 You can specify a default [base model](#Base-Models) to use for every view in the package with the optional `defaultBaseModelClass` parameter.
 
+#### Generated Model Suffix
+My default, generated model classes have the suffix `Model_`. You can change this suffix to whatever you like by using the `generatedModelSuffix` parameter.
+
 #### Default Layout Names
 
 The `defaultLayoutPattern` parameter defines a layout naming scheme to expect for each view, so that the view's `@ModelView` annotation can omit the `defaultLayout` parameter.
@@ -501,9 +504,6 @@ public class MyView extends FrameLayout {
 The package setting to provide a layout pattern helps omit code from each view and also helps to standardize naming conventions and expectations in your package.
 
 **Note** You still have to manually create the layout file to declare the view's styling and layout params. This setting just saves you a step in linking the view with its appropriate layout.
-
-#### Generated Model Suffix
-My default, generated model classes have the suffix `Model_`. You can change this suffix to whatever you like by using the `generatedModelSuffix` parameter.
 
 #### Layout Overloads
 
