@@ -1,17 +1,7 @@
-If you use [Paris](https://github.com/airbnb/paris), Epoxy will generate additional code in you models to allow dynamically styling your view.
+If you use [Paris](https://github.com/airbnb/paris), Epoxy will generate additional code in your models to support dynamical styling.
 
 ## How it works
-Epoxy recognizes custom views annotated with Paris's `@Styleable` annotation. If a Styleable view is used to create an Epoxy model then the generated model will additionally contain these methods:
-
-```java
-public ModelViewWithParisModel_ style(Style style)
-
-public ModelViewWithParisModel_ styleBuilder(StyleBuilderCallback builder)
-```
-
-These methods allow you to either set an existing Paris `Style` object on the model, or use a style builder to dynamically specify styling.
-
-For example:
+Epoxy recognizes custom views annotated with Paris's `@Styleable` annotation. 
 ```java 
 // Your custom view
 @Styleable
@@ -19,8 +9,20 @@ For example:
 class MyView extends View {
    // View code ommitted
 }
+```
 
-// Using the generated model
+If a Styleable view is used to create an Epoxy model (ie it also has a `@ModelView` annotation` then the generated model will additionally contain these methods:
+
+```java
+public MyViewModel_ style(Style style)
+
+public MyViewModel_ styleBuilder(StyleBuilderCallback builder)
+```
+
+These allow you to either set an existing Paris `Style` object on the model, or use a style builder to dynamically specify styling.
+
+For example:
+```java 
 new MyViewModel_()
   .id("my view)
   .styleBuilder { builder ->
