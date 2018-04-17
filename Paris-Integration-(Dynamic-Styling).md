@@ -3,7 +3,6 @@ If you use [Paris](https://github.com/airbnb/paris), Epoxy will generate additio
 ## How it works
 Epoxy recognizes custom views annotated with Paris's `@Styleable` annotation. 
 ```java 
-// Your custom view
 @Styleable
 @ModelView
 class MyView extends View {
@@ -11,7 +10,7 @@ class MyView extends View {
 }
 ```
 
-If a Styleable view is used to create an Epoxy model (ie it also has a `@ModelView` annotation` then the generated model will additionally contain these methods:
+If a Styleable view is used to create an Epoxy model (ie it also has a `@ModelView` annotation) then the generated model will additionally contain these methods:
 
 ```java
 public MyViewModel_ style(Style style)
@@ -34,6 +33,8 @@ new MyViewModel_()
 ```
 
 Notice that no view holder or layout information needs to be provided to the `@ModelView` annotation. This is because Epoxy creates the view programmatically and styles it completely with Paris.
+
+The style information is applied with Paris when the model is bound to a view.
 
 ## Linking Styles
 If the view has any [styles linked](https://github.com/airbnb/paris/wiki/Custom-Views#linking-styles-to-custom-views) to it, Epoxy also generates helpers for those.
@@ -62,3 +63,10 @@ new MyViewModel_()
 new MyViewModel_()
   .withGreenStyle()
 ```
+
+## Recycling Views
+Styling views with Paris is powerful because it lets us share views with different styles, instead of separating them by view type. This expands our ability to reuse views.
+
+In order to make this work, every style used on a view must declare the set of attributes. More information can be found in [Paris's wiki](https://github.com/airbnb/paris/wiki/View-Recycling)
+
+Epoxy enforces this at runtime when a model is bound if validation of model usage is enabled in [the config](https://github.com/airbnb/epoxy/wiki/Configuration). It is highly recommended to enable this for debug builds to catch issues with improper recycling. It does cause significant runtime overhead though, so it should be disabled for prod builds.
