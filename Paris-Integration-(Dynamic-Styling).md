@@ -32,7 +32,7 @@ new MyViewModel_()
 }   
 ```
 
-Notice that no view holder or layout information needs to be provided to the `@ModelView` annotation. This is because Epoxy creates the view programmatically and styles it completely with Paris.
+Notice that no view holder or layout information needs to be provided to the `@ModelView` annotation. This is because Epoxy creates the view programmatically and styles it completely with Paris. By default the view's default style is used, per Paris's default rules.
 
 The style information is applied with Paris when the model is bound to a view.
 
