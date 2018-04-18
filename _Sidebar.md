@@ -15,6 +15,7 @@
 * [In EpoxyRecyclerView](https://github.com/airbnb/epoxy/wiki/EpoxyRecyclerView#kotlin-extensions)
 
 #### Add Ons
+* [Paris (Dynamic Styling)](https://github.com/airbnb/epoxy/wiki/Paris-Integration-(Dynamic-Styling))
 * [EpoxyRecyclerView](https://github.com/airbnb/epoxy/wiki/EpoxyRecyclerView)
 * [Carousels](https://github.com/airbnb/epoxy/wiki/Carousel)
 * [Saving View State](https://github.com/airbnb/epoxy/wiki/Saving-View-State)
