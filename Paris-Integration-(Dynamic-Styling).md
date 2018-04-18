@@ -67,6 +67,6 @@ new MyViewModel_()
 ## Recycling Views
 Styling views with Paris is powerful because it lets us share views with different styles, instead of separating them by view type. This expands our ability to reuse views.
 
-In order to make this work, every style used on a view must declare the set of attributes. More information can be found in [Paris's wiki](https://github.com/airbnb/paris/wiki/View-Recycling)
+In order to make this work, every style used on a view must specify the same set of attributes. More information can be found in [Paris's wiki](https://github.com/airbnb/paris/wiki/View-Recycling)
 
-Epoxy enforces this at runtime when a model is bound if validation of model usage is enabled in [the config](https://github.com/airbnb/epoxy/wiki/Configuration). It is highly recommended to enable this for debug builds to catch issues with improper recycling. It does cause significant runtime overhead though, so it should be disabled for prod builds.
+Epoxy enforces this at runtime when a model is bound if validation of model usage is enabled in [your config](https://github.com/airbnb/epoxy/wiki/Configuration). It is highly recommended to enable this for debug builds to catch issues with improper recycling. It does cause significant runtime overhead though, so it should be disabled for prod builds.
