@@ -13,6 +13,7 @@
 #### Kotlin Support
 * [In Controllers](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin)
 * [In EpoxyRecyclerView](https://github.com/airbnb/epoxy/wiki/EpoxyRecyclerView#kotlin-extensions)
+* [Kotlin Models](https://github.com/airbnb/epoxy/wiki/Kotlin-Model-Examples)
 
 #### Add Ons
 * [Paris (Dynamic Styling)](https://github.com/airbnb/epoxy/wiki/Paris-Integration-(Dynamic-Styling))
