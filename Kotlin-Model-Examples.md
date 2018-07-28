@@ -1,6 +1,6 @@
 Epoxy models can be written in Kotlin easily. However, the annotations Epoxy was built with were designed to generate code as workarounds for Java limitations, which don't work as nicely in a Kotlin world.
 
-Here are some ideas for using Kotlin for writing models. You can adapt these and create your own patterns as well. See the [kotlinsample module](https://github.com/airbnb/epoxy/blob/master/kotlinsample/src/main/java/com/airbnb/epoxy/kotlinsample/ExampleKotlinModels.kt) for more code.
+Here are some ideas for using Kotlin when writing models. You can adapt these and create your own patterns as well. See the [kotlinsample module](https://github.com/airbnb/epoxy/blob/master/kotlinsample/src/main/java/com/airbnb/epoxy/kotlinsample/ExampleKotlinModels.kt) for more code.
 
 ## With @ModelView
 
@@ -40,7 +40,7 @@ class KotlinView @JvmOverloads constructor(
 ## With View Holders
 
 This more traditional style uses an Epoxy [view holder pattern](https://github.com/airbnb/epoxy/wiki/ViewHolder-Models).
-The [KotlinHolder](https://github.com/airbnb/epoxy/blob/master/kotlinsample/src/main/java/com/airbnb/epoxy/kotlinsample/KotlinHolder.kt) is used to cache the view look ups, but uses property delegates to simplify the process.
+The [KotlinHolder](https://github.com/airbnb/epoxy/blob/master/kotlinsample/src/main/java/com/airbnb/epoxy/kotlinsample/KotlinHolder.kt) is used to cache the view look ups, and uses property delegates to simplify the process.
 
 The annotations allow for code generation of a subclass, which has equals/hashcode, and some other
 helpers. An extension function is also generated to make it easier to use this in an EpoxyController.
