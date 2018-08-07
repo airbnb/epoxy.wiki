@@ -10,6 +10,10 @@ Epoxy calls `equals` and `hashCode` on each model to determine the current state
 
 Epoxy [generates model subclasses](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#annotations) for you to avoid the overhead of implementing `equals` and `hashCode` manually.
 
+### Asynchronous Support
+EpoxyController supports running the diff algorithm in a background thread to increase performance.
+See [this](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#asynchronous-support) section for details
+
 ### Best Practices
 When using diffing there are a few performance pitfalls to be aware of.
 
