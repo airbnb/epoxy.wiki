@@ -1,5 +1,6 @@
 * [Philosophy](#philosophy)
 * [Usage](#usage)
+* [Async](#asynchronous-support)
 * [Validations](#validations)
 * [AutoModels](#automodels)
 * [Usage With Kotlin](#usage-with-kotlin)
@@ -330,7 +331,7 @@ These debug messages will include:
 * **Timing** output to report how much time it took to build and diff models. This can be useful to profile performance and keep an eye on regressions or slowdowns.
 
 ## Filtering Duplicates
-By default the diffing algorithm will throw an error if an id is used on more than one model. This follows the RecyclerView stable id contract which EpoxyController requires to work properly. However, in complicated controllers it can be hard to guarantee there are no stable id regressions, and if there are we should recover gracefully in production.
+By default the `DiffUtil` diffing algorithm ignores items with duplicate ids and behavior in that case is undefined, since it breaks the RecyclerView stable id contract which EpoxyController requires to work properly. In complicated controllers it can be hard to guarantee there are no stable id regressions, and if there are we should recover gracefully in production.
 
 To do this, call `setFilterDuplicates(true)`. When enabled, Epoxy will search for models with duplicate ids added during `buildModels` and remove any duplicates found. If models with the same id are found, the first model is left in the adapter and subsequent models are removed. `onExceptionSwallowed` will be called for each duplicate removed.
 
