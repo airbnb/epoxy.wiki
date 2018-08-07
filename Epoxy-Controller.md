@@ -101,6 +101,26 @@ Once models are built, Epoxy sets the new models on the backing adapter and runs
 
 Epoxy manages the creation, binding, and recycling of all views for you. View binding calls are [delegated to the model](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#binding-models) so that the model can update the view with the data it represents. Other view lifecycle events, such as attaching/detaching to window and view recycling, are also delegated to the model.
 
+## Asynchronous Support
+EpoxyController has a second constructor that takes two `Handler` instances, one for running model building and one for handling diffing. By default these use the main thread, but they can be changed to allow async work for performance improvement.
+
+The default handlers can be changed by setting the static fields `EpoxyController#defaultDiffingHandler` and `EpoxyController#defaultModelBuildingHandler` which lets you force async behavior for all controllers in an app.
+
+For example, you can set the global default to async like this
+```java
+    HandlerThread handlerThread = new HandlerThread("epoxy");
+    handlerThread.start();
+    Handler handler = new Handler(handlerThread.getLooper());
+    EpoxyController.defaultDiffingHandler = handler;
+    EpoxyController.defaultModelBuildingHandler = handler;
+```
+
+A Handler is used because Epoxy needs to be able to easily work with the main thread as the default. Also, Epoxy doesn't support parallel model building, and a Handler enforces this with its single threaded looping behavior.
+
+Note that if you use async model building you must guarantee that all of your data access is thread safe - Epoxy does not help you with that. This means that your `EpoxyController#buildModels` implementation is thread safe in all of its data access.
+
+If the same Handler is provided for model building and diffing then all of that work will proceed synchronously on the same thread, from the start of the model building to the end of the diffing.
+
 ## Validations
 As mentioned above, the EpoxyController expects every model to have a unique id and to not be modified after it is added to a controller (The one exception is [Interceptors](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#interceptors)). Violations of this will result in a runtime exception.
 
