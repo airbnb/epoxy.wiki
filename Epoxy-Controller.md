@@ -1,6 +1,7 @@
 * [Philosophy](#philosophy)
 * [Usage](#usage)
 * [Async](#asynchronous-support)
+* [Listening for Model Changes](#listening-for-model-changes)
 * [Validations](#validations)
 * [AutoModels](#automodels)
 * [Usage With Kotlin](#usage-with-kotlin)
@@ -121,6 +122,11 @@ A Handler is used because Epoxy needs to be able to easily work with the main th
 Note that if you use async model building you must guarantee that all of your data access is thread safe - Epoxy does not help you with that. This means that your `EpoxyController#buildModels` implementation is thread safe in all of its data access.
 
 If the same Handler is provided for model building and diffing then all of that work will proceed synchronously on the same thread, from the start of the model building to the end of the diffing.
+
+## Listening for Model Changes
+If you would like to be alerted when models have finished building and diffing, and the RecyclerView has been updated, you can use the `EpoxyController#addModelBuildListener` method to register a callback.
+
+Use this to react to changes in your models that need to happen after the RecyclerView has been notified, such as scrolling.
 
 ## Validations
 As mentioned above, the EpoxyController expects every model to have a unique id and to not be modified after it is added to a controller (The one exception is [Interceptors](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#interceptors)). Violations of this will result in a runtime exception.
