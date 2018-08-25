@@ -106,6 +106,8 @@ Epoxy manages the creation, binding, and recycling of all views for you. View bi
 ## Asynchronous Support
 EpoxyController has a second constructor that takes two `Handler` instances, one for running model building and one for handling diffing. By default these use the main thread, but they can be changed to allow async work for performance improvement.
 
+To easily use this out of the box, you can override `AsyncEpoxyController`. If you would instead prefer control over which threads Epoxy uses read below.
+
 The default handlers can be changed by setting the static fields `EpoxyController#defaultDiffingHandler` and `EpoxyController#defaultModelBuildingHandler` which lets you force async behavior for all controllers in an app.
 
 For example, you can set the global default to async like this
