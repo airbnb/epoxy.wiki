@@ -49,7 +49,12 @@ For example,
 package com.example.package;
 ```
 
+### Hashing of variables
+Generally all variables should implement equals and hashcode so Epoxy can detect when they change. For any variable that does not implement equals and hashcode Epoxy applies its [Do Not Hash](https://github.com/airbnb/epoxy/blob/master/epoxy-annotations/src/main/java/com/airbnb/epoxy/ModelProp.java#L44) option by default.
 
+To disable this default you can set `enableDoNotHash` in your `EpoxyDataBindingLayouts` and `EpoxyDataBindingPattern annotations` to false.
+
+This default is generally helpful for click listeners, but there are some caveats to the behavior that should be understood to avoid bugs: https://github.com/airbnb/epoxy/wiki/DoNotHash
 
 ## Custom Data Binding Models
 
