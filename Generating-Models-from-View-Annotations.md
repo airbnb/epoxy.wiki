@@ -337,6 +337,8 @@ This also helps enforce that all listeners are cleared when the view is recycled
 
 This can only be used on params marked nullable.
 
+**Important**: Since `DoNotHash` is applied Epoxy does not know if the implementation of your callback function has changed, so you _cannot_ change it. [Read more](https://github.com/airbnb/epoxy/wiki/DoNotHash)
+
 ## Saved State
 If your generated model should save view state ([explained here](https://github.com/airbnb/epoxy/wiki/Saving-View-State)) then you can set the `saveViewState` parameter to true in the `ModelView` annotation.
 
