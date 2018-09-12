@@ -1,4 +1,4 @@
-Epoxy has a concept of “Do Not Hash”, where properties are not updated even when their hashcode changes (as opposed to normal properties that are rebound whenever their hash changes). This is set as an optional parameter in the annotations `EpoxyAttribute` and `ModelProp`.
+Epoxy has a concept of [Do Not Hash](https://github.com/airbnb/epoxy/blob/master/epoxy-annotations/src/main/java/com/airbnb/epoxy/ModelProp.java#L44), where properties are not updated even when their hashcode changes (as opposed to normal properties that are rebound whenever their hash changes). This is set as an optional parameter in the annotations `EpoxyAttribute` and `ModelProp`.
 
 This is a performance optimization. The intended use for this is callbacks (such as click listeners) which are usually anonymous, and such have a different hashcode every time the model is built. Without “Do Not Hash”, every time a model build happens the differ would recognize every model with a click listener as having changed, which is potentially many many models. These would then all be rebound by the recyclerview.
 
