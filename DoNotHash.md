@@ -11,7 +11,7 @@ This is usually just a problem if your data is mutable.
 ## Don't use DoNotHash if you don't need it
 If you are not worried about the performance impact of rebinding click listeners, then just don't add `DoNotHash` as an option 👍 This means you should also avoid using `@CallbackProp` since that uses DoNotHash internally. This may be a completely appropriate solution for you and is the easiest.
 
-Note that if you're using databinding, `DoNotHash` is enabled by default for click listeners and there currently isn't a way to disable it.
+Note that if you're using databinding, `DoNotHash` is enabled by default for any variable whose type does not implement equals and hashcode. To disable this behavior you can set `enableDoNotHash` in your `EpoxyDataBindingLayouts` and `EpoxyDataBindingPattern` annotations to false.
 
 ## Epoxy's Solution
 To keep the benefits of DoNotHash while avoiding the complications, Epoxy offers a `OnModelClickListener` interface that can be used instead of a normal View.OnClickListener. This listener provides the EpoxyModel, View, and adapter position when it is clicked. Epoxy's generated code has special handling for this click listener, and it guarantees that the most up to date EpoxyModel is provided on click.
