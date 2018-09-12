@@ -31,21 +31,23 @@ Alternatively you can avoid capturing any state in your callback closures. For e
 If the above solutions don't work for your use case, you could use a KeyedListener. Which pairs your listener callback with a value type so that the callback is updated whenever that value changes. This is a general solution that you can tailor to your needs
 
 ```kotlin
-data class KeyedListener<Key, Listener> internal constructor(private val identifier: Key)  {
+ class KeyedListener<Key, Listener> private constructor(val identifier: Key, val callback: Listener)  {
 
     companion object {
-
         @JvmStatic
-        fun <Key, Listener> create(identifier: Key, callback: Listener?): KeyedListener<Key, Listener> {
-            val listener = KeyedListener<Key, Listener>(identifier)
-            listener.callback = callback
-            return listener
+        fun <Key, Listener> create(identifier: Key, callback: Listener): KeyedListener<Key, Listener> {
+            return KeyedListener(identifier, callback)
         }
-
     }
 
-    var callback: Listener? = null
-        private set
+    // Only include the key, and not the listener, in equals/hashcode
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is KeyedListener<*, *>) return false
+        return identifier == other.identifier
+    }
+
+    override fun hashCode() = identifier?.hashCode() ?: 0
 }
 ```
 
