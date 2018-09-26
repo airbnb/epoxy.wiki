@@ -10,7 +10,11 @@ dependencies {
 
 To use it, extend `PagedListEpoxyController<T>` and implement `fun buildItemModel(currentPosition: Int, item: T?): EpoxyModel<*>`. The `T` type parameter represents the  type of the list that is being used. Then, call `submitList` to set a`PagedList` (from the Paging Library) as a data source.
 
-The PagedListEpoxyController listens to the PagedList, and intelligently builds models as more data is loaded, or rebuilds models as data changes.
+`PagedListEpoxyController` is written in Kotlin, and works best if used with Kotlin.
 
-Just like a normal EpoxyController you can also mix in models of other types (like headers or footers), and request model builds whenever you need.
+The PagedListEpoxyController listens to the PagedList, and intelligently builds models as more data is loaded, or rebuilds models as data changes. Previously built models are cached, so they do not need to be rebuilt when more data pages are loaded.
+
+Epoxy tells the PagedList to load more pages as you scroll. Models can be built and diffed asynchronously be passing `EpoxyAsyncUtil#getAsyncBackgroundHandler` when instantiating the controller.
+
+If you would like to mix in other view types, such as headers, you can override `addModels`. You can call `requestModelBuild` to rebuild these mixed in views whenever you liked (the paged item models are cached and not rebuilt).
 
