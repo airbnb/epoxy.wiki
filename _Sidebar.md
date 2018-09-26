@@ -23,7 +23,7 @@
 * [Grid Support](https://github.com/airbnb/epoxy/wiki/Grid-Support)
 * [Swipe and Drag Support](https://github.com/airbnb/epoxy/wiki/Touch-Support)
 * [Grouping Models](https://github.com/airbnb/epoxy/wiki/Grouping-Models)
-* [Paging & Large Data Sets](https://github.com/airbnb/epoxy/wiki/Large-Data-Sets)
+* [Paging Support](https://github.com/airbnb/epoxy/wiki/Paging-Support)
 * [Litho Support](https://github.com/airbnb/epoxy/wiki/Litho-Support)
 * [Cyclic Adapters](https://github.com/airbnb/epoxy/wiki/Cyclic-Adapters)
 
