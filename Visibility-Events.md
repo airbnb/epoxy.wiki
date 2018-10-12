@@ -8,6 +8,17 @@ Epoxy supports notifying callbacks when views scroll on and off of the screen. V
 - **Unfocused Visible**: Triggered when the view is no longer focused, i.e. it is not fully visible and does not occupy at least half the viewport.
 - **Full Impression Visible**: Triggered when the entire view has passed through the viewport at some point.
 
+### Enabling Visibility Events for a RecyclerView
+Visibility change callbacks must be enabled on a per RecyclerView basis by using the `EpoxyVisibilityTracker`
+```
+val epoxyVisibilityTracker = EpoxyVisibilityTracker()
+epoxyVisibilityTracker.attach(recyclerView)
+```
+
+This adds listeners to the RecyclerView that check for visibility changes on every scroll or layout change.
+
+Your model and view visibility callbacks will _not_ be called unless you do this for the RecyclerView they are shown in.
+
 ### Callbacks for visibility changes
 There are two interfaces that communicate visibility status.
 
