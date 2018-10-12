@@ -32,10 +32,10 @@ new MyModel_()
 ```
 
 #### When overriding a model
-If you are creating your own EpoxyModel subclass (such as a model that uses a viewholder) then you can override the visibility callbacks directly to get notified of all events of models of that type.
+If you are creating your own EpoxyModel subclass (such as a model that uses a viewholder) then you can override the visibility callbacks directly to get notified of all events for models of that type.
 
 ```java
-class MyModel extends EpoxyModelWithHolde<Holder> {
+class MyModel extends EpoxyModelWithHolder<Holder> {
   ... // Set up your model as usual
   
   // Override these visibility callbacks as needed
@@ -54,4 +54,33 @@ class MyModel extends EpoxyModelWithHolde<Holder> {
 
   }
 }
+```
+
+#### Within custom views with `@ModelView`
+If you are using the `@ModelView` annotation to generate models from custom views then you can annotate methods within your view to receive visibility callbacks directly in the view.
+
+There are two annotations, one for each callback type.
+
+[OnVisibilityStateChanged](https://github.com/airbnb/epoxy/blob/master/epoxy-annotations/src/main/java/com/airbnb/epoxy/OnVisibilityStateChanged.java)
+
+[OnVisibilityChanged](https://github.com/airbnb/epoxy/blob/master/epoxy-annotations/src/main/java/com/airbnb/epoxy/OnVisibilityChanged.java)
+
+You must make sure that your annotated methods have the correct signature, otherwise Epoxy will provide an error at compile time. Usage looks like:
+```java
+@ModelView
+class MyView extends View {
+
+@OnVisibilityStateChange
+void myMethodForWatchingVisibilityState(@VisibilityState int state) {
+
+}
+
+@OnVisibilityStateChanged
+void myMethodForWatchingVisibility(
+    float percentVisibleHeight, float percentVisibleWidth,
+    int visibleHeight, int visibleWidth
+){
+
+}
+
 ```
