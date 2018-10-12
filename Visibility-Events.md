@@ -9,7 +9,7 @@ Epoxy supports notifying callbacks when views scroll on and off of the screen. V
 - **Full Impression Visible**: Triggered when the entire view has passed through the viewport at some point.
 
 ### Callbacks for visibility changes
-There are two ways to register visibility listeners.
+There are two interfaces that communicate visibility status.
 
 [OnModelVisibilityStateChangedListener](https://github.com/airbnb/epoxy/blob/master/epoxy-adapter/src/main/java/com/airbnb/epoxy/OnModelVisibilityStateChangedListener.java) - This notifies you when the visibility state of the view changes, such as going from invisible to visible.
 
@@ -23,10 +23,35 @@ When you instantiate a generated model and set your data on it you can register 
 ```java
 new MyModel_()
    .id("my id")
-   .onVisibilityChanged { model, view, visibilityState ->
+   .onVisibilityStateChanged { model, view, visibilityState ->
       // Do something with the new visibility state
    } 
-   .onVisibilityStateChanged { model, view, percentVisibleHeight, percentVisibleWidth, visibleHeight, visibleWidth ,view -> 
+   .onVisibilityChanged { model, view, percentVisibleHeight, percentVisibleWidth, visibleHeight, visibleWidth ,view -> 
       // Do something with the visibility information
   }
+```
+
+#### When overriding a model
+If you are creating your own EpoxyModel subclass (such as a model that uses a viewholder) then you can override the visibility callbacks directly to get notified of all events of models of that type.
+
+```java
+class MyModel extends EpoxyModelWithHolde<Holder> {
+  ... // Set up your model as usual
+  
+  // Override these visibility callbacks as needed
+
+  public void onVisibilityStateChanged(@Visibility int visibilityState, @NonNull T view) {
+
+  }
+
+  public void onVisibilityChanged(
+      @FloatRange(from = 0.0f, to = 100.0f) float percentVisibleHeight,
+      @FloatRange(from = 0.0f, to = 100.0f) float percentVisibleWidth,
+      @Px int visibleHeight,
+      @Px int visibleWidth,
+      @NonNull T view
+  ) {
+
+  }
+}
 ```
