@@ -29,6 +29,7 @@
 
 #### In Depth
 * [Diffing](https://github.com/airbnb/epoxy/wiki/Diffing)
+* [Visibility Events](https://github.com/airbnb/epoxy/wiki/Visibility-Events)
 * [Configuration](https://github.com/airbnb/epoxy/wiki/Configuration)
 * [Avoiding Memory Leaks](https://github.com/airbnb/epoxy/wiki/Avoiding-Memory-Leaks)
 * [Annotation List](https://github.com/airbnb/epoxy/tree/master/epoxy-annotations/src/main/java/com/airbnb/epoxy)
