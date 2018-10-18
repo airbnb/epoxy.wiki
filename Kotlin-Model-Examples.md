@@ -1,6 +1,8 @@
-Epoxy models can be written in Kotlin easily. However, the annotations Epoxy was built with were designed to generate code as workarounds for Java limitations, which don't work as nicely in a Kotlin world.
+Epoxy models can be written in Kotlin easily. It is recommended to use either the `@ModelView` or the `ViewHolder` approach with Kotlin - use `@ModelView` if you like custom views or have more complicated views.
 
-Here are some ideas for using Kotlin when writing models. You can adapt these and create your own patterns as well. See the [kotlinsample module](https://github.com/airbnb/epoxy/blob/master/kotlinsample/src/main/java/com/airbnb/epoxy/kotlinsample/ExampleKotlinModels.kt) for more code.
+This page assumes you already understand Epoxy and have read the rest of the wiki. This only adds additional context on top of that for how Kotlin usage can differ.
+
+Here are some ideas for using Kotlin when writing models. You can adapt these and create your own patterns as well. See the [kotlinsample module](https://github.com/airbnb/epoxy/blob/master/kotlinsample/src/main/java/com/airbnb/epoxy/kotlinsample) for more code.
 
 ## With @ModelView
 
@@ -40,7 +42,7 @@ class KotlinView @JvmOverloads constructor(
 ## With View Holders
 
 This more traditional style uses an Epoxy [view holder pattern](https://github.com/airbnb/epoxy/wiki/ViewHolder-Models).
-The [KotlinHolder](https://github.com/airbnb/epoxy/blob/master/kotlinsample/src/main/java/com/airbnb/epoxy/kotlinsample/KotlinHolder.kt) is used to cache the view look ups, and uses property delegates to simplify the process.
+The [KotlinHolder](https://github.com/airbnb/epoxy/blob/master/kotlinsample/src/main/java/com/airbnb/epoxy/kotlinsample/helpers/KotlinEpoxyHolder.kt) is used to cache the view look ups, and uses property delegates to simplify the process.
 
 The annotations allow for code generation of a subclass, which has equals/hashcode, and some other
 helpers. An extension function is also generated to make it easier to use this in an EpoxyController.
@@ -68,12 +70,17 @@ class Holder : KotlinHolder() {
 ```
 
 ## Custom Kotlin Model
+_Not officially supported_
 
 This approach uses a more idiomatic Kotlin approach and does not require annotations or annotation processing.
-The data class is required to generated equals/hashcode which Epoxy needs for diffing.
+The data class is required to generate equals/hashcode which Epoxy needs for diffing.
 Views are easily declared right in the model via property delegates, so no view holder class is needed.
 
-This is based on the [KotlinModel](https://github.com/airbnb/epoxy/blob/master/kotlinsample/src/main/java/com/airbnb/epoxy/kotlinsample/KotlinModel.kt) sample that you can copy into your project and adapt.
+The downside is that views are looked up again every time the model is bound to a view, so it is not very efficient. Because of that this isn't recommended for performant apps, but is provided as a starting point or idea for what could be possible if you want to adapt it. 
+
+If you don't understand Epoxy well, or don't understand Kotlin well enough to know what this code is doing then it is recommended that you use either the `@ModelView` or ViewHolder approach instead.
+
+This is based on the [KotlinModel](https://github.com/airbnb/epoxy/blob/master/kotlinsample/src/main/java/com/airbnb/epoxy/kotlinsample/helpers/KotlinModel.kt) sample that you can copy into your project and adapt.
 
 The downside is you lose some functionality that the generated code provides (like the extension function for use in the EpoxyController)
 
