@@ -52,11 +52,9 @@ package com.example.package;
 ### Detecting changes in data
 Generally all data variables _must_ implement equals and hashcode so Epoxy can detect when they change. Each variable is rebound individually when it changes. Read more about this under the [Model Properties](https://github.com/airbnb/epoxy/wiki/Epoxy-Models#model-properties) section.
 
-For any variable that does not implement equals and hashcode Epoxy applies its [Do Not Hash](https://github.com/airbnb/epoxy/wiki/DoNotHash) option by default.
+For any variable that does not implement equals and hashcode Epoxy applies its [Do Not Hash](https://github.com/airbnb/epoxy/wiki/DoNotHash) option by default. This default is generally helpful for click listeners, but there are some caveats to the behavior that should be understood to avoid bugs.
 
 To disable this default you can set `enableDoNotHash` in your `EpoxyDataBindingLayouts` and `EpoxyDataBindingPattern annotations` to false.
-
-This default is generally helpful for click listeners, but there are some caveats to the behavior that should be understood to avoid bugs: https://github.com/airbnb/epoxy/wiki/DoNotHash
 
 ## Custom Data Binding Models
 
