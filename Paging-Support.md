@@ -10,6 +10,8 @@ dependencies {
 
 To use it, extend `PagedListEpoxyController<T>` and implement `fun buildItemModel(currentPosition: Int, item: T?): EpoxyModel<*>`. The `T` type parameter represents the  type of the list that is being used. Then, call `submitList` to set a`PagedList` (from the Paging Library) as a data source.
 
+**It is important that the notify thread of your PagedList (set with `setNotifyExecutor` in the PagedList Builder) is the same as the `buildModels` thread of your PagedListEpoxyController. Otherwise Epoxy will crash.**
+
 `PagedListEpoxyController` is written in Kotlin, and works best if used with Kotlin.
 
 The PagedListEpoxyController listens to the PagedList, and intelligently builds models as more data is loaded, or rebuilds models as data changes. Previously built models are cached, so they do not need to be rebuilt when more data pages are loaded.
