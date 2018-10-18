@@ -48,7 +48,7 @@ Each model holds data that it eventually binds to a view. This data is represent
 - In databinding layouts each `variable` represents a model property.
 - In view holders the `@EpoxyAttribute` field annotation declares a property.
 
-Every property _must_ be a type that implements `equals` and `hashcode`. These implementations _must_ correctly identify when the property value changes. Epoxy relies on this for diffing. Your properties may not be updated on the view if Epoxy doesn't know they have changed.
+Every property _must_ be a type that implements `equals` and `hashcode`. These implementations _must_ correctly identify when the property value changes. Epoxy relies on this for diffing. Your properties may not be updated on the view if Epoxy doesn't know they have changed. The exception to this is callbacks, such as click listeners, which you should generally apply the [DoNotHash](https://github.com/airbnb/epoxy/wiki/DoNotHash) option to.
 
 On the generated EpoxyModels each property has a setter and getter; when you create a new model you build it by setting the value for each property.
 ```java
