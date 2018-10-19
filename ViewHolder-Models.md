@@ -91,8 +91,8 @@ You can write EpoxyModel classes in Kotlin very similarly to Java. Since Kotlin 
 ```kotlin
 @EpoxyModelClass(layout = R.layout.layout_foo)
 abstract class ButtonModel : EpoxyModelWithHolder<Holder>() {
-    @EpoxyAttribute @StringRes var text = 0;
-    @EpoxyAttribute(DoNotHash) var clickListener: OnClickListener? = null;
+    @EpoxyAttribute @StringRes var text = 0
+    @EpoxyAttribute(DoNotHash) var clickListener: OnClickListener? = null
 
     ...
 }
