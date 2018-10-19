@@ -86,16 +86,4 @@ public abstract class ButtonModel extends EpoxyModelWithHolder<Holder> {
 
 ## Using Kotlin
 
-You can write EpoxyModel classes in Kotlin very similarly to Java. Since Kotlin automatically creates a setter method for each `var`, the generated EpoxyModel code  will use the generated setter instead of trying to access the `var` directly.
-
-```kotlin
-@EpoxyModelClass(layout = R.layout.layout_foo)
-abstract class ButtonModel : EpoxyModelWithHolder<Holder>() {
-    @EpoxyAttribute @StringRes var text = 0
-    @EpoxyAttribute(DoNotHash) var clickListener: OnClickListener? = null
-
-    ...
-}
-```
-
-Also make sure to add `apply plugin: 'kotlin-kapt'` to your build.gradle file.
+There are Kotlin specific viewholder patterns provided in the [Kotlin section of the wiki](https://github.com/airbnb/epoxy/wiki/Kotlin-Model-Examples#with-view-holders)
