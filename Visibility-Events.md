@@ -95,3 +95,6 @@ void myMethodForWatchingVisibility(
 }
 
 ```
+
+### Usage with EpoxyModelGroup
+Note that models within an `EpoxyModelGroup` do not currently support registering visibility listeners on them - they will not get any visibility callbacks. Only the top level group model will receive visibility callbacks
