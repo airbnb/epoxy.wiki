@@ -114,3 +114,6 @@ layout. If you want to dynamically change what models are shown you can still in
 
 ### Accessing The Root View
 You can access the parent root view that holds all of the model views via the `Holder` param in bind/unbind. Use `Holder#getRootView()` to access it.
+
+### Visibility Events
+Note that if you use [visibility callbacks](https://github.com/airbnb/epoxy/wiki/Visibility-Events), models within an `EpoxyModelGroup` do not currently support registering visibility listeners on them - they will not get any visibility callbacks. Only the top level group model will receive visibility callbacks
