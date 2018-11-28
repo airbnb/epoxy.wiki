@@ -140,7 +140,7 @@ The main purposes of the validations is to enforce immutability of models. Anyth
 ## AutoModels
 If you have models that always exist in the adapter (like a header or loader) you can mark them as a field with an `@AutoModel` annotation to have Epoxy automatically create the model for you and assign a unique id. This id will be stable across different adapter instances so it can be used to save model state across rotation. 
 
-Note: This does not work with `PagedListEpoxyController`, and it is not recommended if you are using Kotlin. For recommended Kotlin usage see [Usage With Kotlin](#usage-with-kotlin)
+**Note**: This does not work with `PagedListEpoxyController`, and it is not recommended if you are using Kotlin. For recommended Kotlin usage see [Usage With Kotlin](#usage-with-kotlin)
 
 For example, we could update the photo controller from above like so:
 ```java
