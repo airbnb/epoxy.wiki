@@ -1,5 +1,3 @@
-_Will be released in 2.6.0 as a Beta component. Please leave feedback by opening an issue!_
-
 This is intended as a plug and play "Carousel" view - a RecyclerView with horizontal scrolling. It comes with common defaults and performance optimizations and can be either used as a top level RecyclerView, or nested within a vertical RecyclerView.
 
 This class provides:
