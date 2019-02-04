@@ -108,7 +108,7 @@ model's view won't have an id to associate the saved state with.
 By default an instance of `EpoxyModelGroup` inherits the same id as the first model in the list. You can manually override the group's id if needed.
 
 ### Dynamic Models
-_Starting in 3.1.0 this restriction no longer applies - model groups now support completely dynamic model counts._
+_Starting in 3.2.0 this restriction no longer applies - model groups now support completely dynamic model counts._
 
 The same number of models must always be used for a given layout resource. This is because the
 views are only created once and then the model view is recycled between groups with the same
