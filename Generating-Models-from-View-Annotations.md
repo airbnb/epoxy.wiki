@@ -171,6 +171,7 @@ There are a few options for specifying default values for props in order to make
 
 ### Kotlin Default Parameters
 _(As of 3.4.0)_
+
 The easiest, most flexible, and recommended way to specify a default for a property is to use Kotlin and specify a default param value.
 
 ```kotlin
@@ -184,6 +185,10 @@ The easiest, most flexible, and recommended way to specify a default for a prope
 The default value will be used if an explicit value is not set on the model.
 
 **Note**: You must annotate the function with `@JvmOverloads` when using a default param value.
+
+If you would like your model property to be required, then omit a default value for it.
+
+The rest of the default options below mainly apply to Java, and are much more complicated (and older). It is recommended to use Kotlin instead.
 
 ### For Objects
 Props that are a subtype of `Object` (aka non-primitive types) are required by default. They can be made optional by adding a `@Nullable` annotation to the setter parameter. (Any annotation with the name "Nullable" will work)
@@ -219,9 +224,6 @@ The name of the constant must be used instead of referencing the constant direct
 If the prop is an object and has both an `@Nullable` annotation and an explicit `defaultValue` set then the behavior is as follows:
 1. If no value for the prop is set on the model then the custom `defaultValue` will be applied
 2. If `null` is set for the prop value then null will be set on the view.
-
-### Planned Support
-In the future we may support defining default values via method references so defaults can be dynamic and overridden by subclasses. Open an issue if this would be helpful for you.
 
 ## Prop Groups
 Sometimes you may want multiple setters to represent the same prop. This is common for overloaded setters, for example, you may allow setting an image via a url or via a drawable resource. Normally the generated model always sets every prop when the view is bound, but in this case setting both the url and drawable resource would lead to one of the values being overridden.
