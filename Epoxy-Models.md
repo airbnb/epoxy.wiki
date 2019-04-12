@@ -105,3 +105,6 @@ If a model has a property of type `View.OnClickListener` then the generated mode
 This listener is typed with two parameters: the model's type and the model's view type. Implementations must implement `void onClick(T model, V parentView, View clickedView, int position)`. This callback gives you the model whose view was clicked, the top level view (or view holder if you are using EpoxyModelWithHolder), the view that received the clicked, and the position of the model in the adapter.
 
 You should use the position provided by this listener instead of saving a reference to the model's position when it was added to the adapter/controller. This is because if the model is moved RecyclerView does an optimization to not rebind the new model since it knows the data did not change. This also means that the model returned by `onClick` is not necessarily the most recently created model, if the model did not need to be rebound to the view.
+
+### OnCheckedChangeListener
+Similarly, if a model has a property of type `CompoundButton.OnCheckedChangeListener` then an overloaded method will be generated on the model of type `OnModelCheckedChangeListener` - to provide access to the model and position when the listener is triggered.
