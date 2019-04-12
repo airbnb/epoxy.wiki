@@ -169,6 +169,22 @@ For example:
 ## Optional and Default Values
 There are a few options for specifying default values for props in order to make them optional.
 
+### Kotlin Default Parameters
+_(As of 3.4.0)_
+The easiest, most flexible, and recommended way to specify a default for a property is to use Kotlin and specify a default param value.
+
+```kotlin
+    @JvmOverloads
+    @ModelProp
+    fun color(@ColorInt color: Int = Color.RED) {
+        textView.setTextColor(color)
+    }
+```
+
+The default value will be used if an explicit value is not set on the model.
+
+**Note**: You must annotate the function with `@JvmOverloads` when using a default param value.
+
 ### For Objects
 Props that are a subtype of `Object` (aka non-primitive types) are required by default. They can be made optional by adding a `@Nullable` annotation to the setter parameter. (Any annotation with the name "Nullable" will work)
 ```java
