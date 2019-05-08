@@ -1,5 +1,3 @@
-_Will be released in 2.6.0 as a Beta component. Please leave feedback by opening an issue!_
-
 Epoxy provides the `EpoxyRecyclerView` class to enable easy integration between Epoxy and RecyclerView. The goal of this class is to reduce boilerplate in setting up a RecyclerView by applying common defaults. Additionally, several performance optimizations are made.
 
 To get started, simply replace your `RecyclerView` usages with `EpoxyRecyclerView`, and read below for more details.
@@ -21,9 +19,7 @@ To get started, simply replace your `RecyclerView` usages with `EpoxyRecyclerVie
 
 7. Defaults for usage as a nested recyclerview are provided in [Carousel](https://github.com/airbnb/epoxy/wiki/Carousel).
 
-8. [Kotlin Extensions](#kotlin-extensions)
-
-9. `setClipToPadding(boolean)` is set to false by default since that behavior is commonly desired in a scrolling list
+8. `setClipToPadding(boolean)` is set to false by default since that behavior is commonly desired in a scrolling list
 
 ### Shared View Pool
 To maximize view recycling we share the same view pool across all `EpoxyRecyclerView` instances in the same Activity. 
@@ -71,7 +67,21 @@ You may instead directly create a list of models and set them on the recycler vi
 epoxyRecyclerView.setModels(modelsList);
 ```
 
-Or you can build models with a callback
+
+Or you can build models with a callback:
+
+In Kotlin:
+```kotlin
+epoxyRecyclerView.withModels {
+  header {
+     id("header")
+     text("hello world)
+  }
+}
+```
+This leverages Epoxy's [generated extension functions](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin)
+
+Or Java:
 ```java
 epoxyRecyclerView.buildModelsWith((controller) -> {
   new HeaderModel_()
@@ -113,34 +123,6 @@ This is done via an `ItemDecorator` as is common practice; this just removes the
 This only adds spacing between items. If you would like spacing on the outside edges of the RecyclerView you can set padding on the RecyclerView as needed. EpoxyRecyclerView has `setClipToPadding` disabled by default so items will be shown through padding.
 
 Call `setItemSpacingPx` with 0 to disable automatic item spacing. There are also equivalent methods for setting spacing in DP or via a resource.
-
-### Kotlin Extensions
-
-With a Kotlin extension function we can further simplify the model building mentioned above to just
-```kotlin
-epoxyRecyclerView.withModels {
-        header {
-            id("header")
-            title("hello world")
-        }
-    }
-```
-
-This uses the function
-```kotlin
-/** Easily add models to an EpoxyRecyclerView, the same way you would in a buildModels method of EpoxyController. */
-fun EpoxyRecyclerView.withModels(buildModelsCallback: EpoxyController.() -> Unit) {
-    setControllerAndBuildModels(object : EpoxyController() {
-        override fun buildModels() {
-            buildModelsCallback()
-        }
-    })
-}
-```
-
-to let you build models off a RecyclerView as easily as you would in an EpoxyController. This leverages Epoxy's [generated extension functions](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin)
-
-Epoxy does not yet package Kotlin extensions, but you can add this to your own project if needed.
 
 ### Grid Integration
 If you are using a GridLayoutManager you normally have to let Epoxy know what the grid span count is and set up the grid span size look up (as detailed [here](https://github.com/airbnb/epoxy/wiki/Grid-Support)). With EpoxyRecyclerView this span size synchronization is done automatically when you add a GridLayoutManager to the RecyclerView.
