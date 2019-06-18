@@ -16,6 +16,7 @@
 * [Kotlin Models](https://github.com/airbnb/epoxy/wiki/Kotlin-Model-Examples)
 
 #### Add Ons
+* [Prefetching Images](https://github.com/airbnb/epoxy/wiki/Image-Preloading)
 * [Visibility Events](https://github.com/airbnb/epoxy/wiki/Visibility-Events)
 * [Paris (Dynamic Styling)](https://github.com/airbnb/epoxy/wiki/Paris-Integration-(Dynamic-Styling))
 * [EpoxyRecyclerView](https://github.com/airbnb/epoxy/wiki/EpoxyRecyclerView)
