@@ -97,4 +97,8 @@ void myMethodForWatchingVisibility(
 ```
 
 ### Usage with EpoxyModelGroup
-Note that models within an `EpoxyModelGroup` do not currently support registering visibility listeners on them - they will not get any visibility callbacks. Only the top level group model will receive visibility callbacks
+Note that models within an `EpoxyModelGroup` do not currently support registering visibility listeners on them - they will not get any visibility callbacks. Only the top level group model will receive visibility callbacks.
+
+If you do want to register visibility callbacks on `EpoxyModelGroup` then you must use a generated subclass of it, so that the visibility callbacks are generated. Make a subclass of `EpoxyModelGroup` and add the `@EpoxyModelClass` annotation to it to force a generated class to be created - then use the resulting generated class.
+
+EpoxyModelGroup could be modified in the future to have visibility handling built in - pull requests are welcome!
