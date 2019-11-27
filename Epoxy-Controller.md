@@ -106,7 +106,7 @@ Epoxy manages the creation, binding, and recycling of all views for you. View bi
 ## Asynchronous Support
 EpoxyController has a second constructor that takes two `Handler` instances, one for running model building and one for handling diffing. By default these use the main thread, but they can be changed to allow async work for performance improvement.
 
-*Note:* The first time an EpoxyController builds models it will always run on the main thread, even if you have specified an async handler. This is necessary to allow views to synchronously restore saved state when first created. See [EpoxyController#requestModelBuild] for more details.
+_**Note:**_ The first time an EpoxyController builds models it will always run on the main thread, even if you have specified an async handler. This is necessary to allow views to synchronously restore saved state when first created. See Javadoc on `EpoxyController#requestModelBuild` for more details.
 
 To easily use this out of the box, you can override `AsyncEpoxyController`. If you would instead prefer control over which threads Epoxy uses read below.
 
