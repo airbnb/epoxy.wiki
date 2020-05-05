@@ -121,6 +121,8 @@ For example, you can set the global default to async like this
     EpoxyController.defaultModelBuildingHandler = handler;
 ```
 
+Epoxy provides some utils in the class `EpoxyAsyncUtil` for creating async Handlers. For example, you can use the function `EpoxyAsyncUtil#getAsyncBackgroundHandler` to easily get a Handler that uses a dedicated async background thread.
+
 A Handler is used because Epoxy needs to be able to easily work with the main thread as the default. Also, Epoxy doesn't support parallel model building, and a Handler enforces this with its single threaded looping behavior.
 
 Note that if you use async model building you must guarantee that all of your data access is thread safe - Epoxy does not help you with that. This means that your `EpoxyController#buildModels` implementation is thread safe in all of its data access.
