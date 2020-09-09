@@ -99,6 +99,31 @@ Any layout param options set on the view stubs will be transferred to the corres
 view by default. If you want a model to keep the layout params from it's own view you
 can override `useViewStubLayoutParams(EpoxyModel, int)`
 
+### Kotlin DSL
+_Available since version 4.0.0_
+
+A Kotlin function `group` is provided as an extension to the interface `ModelCollector`, which allows you to easily define model groups in your EpoxyController `buildModels `code.
+
+For example:
+```kotlin
+group {
+    id("my model  group")
+    layout(R.layout.vertical_linear_group) // You must provide your own layout file here
+
+    coloredSquareView {
+        id("red square")
+        color(Color.RED)
+    }
+
+    coloredSquareView {
+        id("blue square")
+        color(Color.BLUE)
+    }
+}
+```
+
+This function creates a `GroupModel_`, provides it as a receiver to a lambda where you can add models to it via the normal Epoxy model building Kotlin DSL syntax, and then adds the group to the controller.
+
 ### View IDs
 If you want to override the id used for a model's view you can set `
 ViewStub#setInflatedId(int)` via xml. That id will be transferred over to the view taking that
@@ -106,13 +131,6 @@ stub's place. This is necessary if you want your model to save view state, since
 model's view won't have an id to associate the saved state with.
 
 By default an instance of `EpoxyModelGroup` inherits the same id as the first model in the list. You can manually override the group's id if needed.
-
-### Dynamic Models
-_Starting in 3.2.0 this restriction no longer applies - model groups now support completely dynamic model counts._
-
-The same number of models must always be used for a given layout resource. This is because the
-views are only created once and then the model view is recycled between groups with the same
-layout. If you want to dynamically change what models are shown you can still include the model in the list but use `EpoxyModel#hide()` to have the associated view be set to GONE.
 
 ### Accessing The Root View
 You can access the parent root view that holds all of the model views via the `Holder` param in bind/unbind. Use `Holder#getRootView()` to access it.
