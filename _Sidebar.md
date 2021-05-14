@@ -28,6 +28,7 @@
 * [Paging Support](https://github.com/airbnb/epoxy/wiki/Paging-Support)
 * [Litho Support](https://github.com/airbnb/epoxy/wiki/Litho-Support)
 * [Cyclic Adapters](https://github.com/airbnb/epoxy/wiki/Cyclic-Adapters)
+* [View Binder](https://github.com/airbnb/epoxy/wiki/View-Binder)
 
 #### In Depth
 * [Diffing](https://github.com/airbnb/epoxy/wiki/Diffing)
